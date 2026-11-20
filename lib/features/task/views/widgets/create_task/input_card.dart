@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/task/view_model/create_task_view_model.dart';
 import '../../../../../core/values/colors.dart';
@@ -16,7 +17,7 @@ class InputCard extends GetView<CreateTaskViewModel> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: context.appCardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           // ۱. سایه کارت را هم یک هاله خیلی کمرنگ از رنگ دسته‌بندی دادیم!
@@ -31,10 +32,10 @@ class InputCard extends GetView<CreateTaskViewModel> {
         children: [
           TextField(
             controller: controller.titleController,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.textMainLight),
+                color: context.appTextColor),
             cursorColor: color, // ۲. رنگ نشانگر چشمک‌زن تایپ
             decoration: InputDecoration(
               hintText: 'عنوان کار؛ مثلاً بازبینی قرارداد...',
@@ -62,13 +63,13 @@ class InputCard extends GetView<CreateTaskViewModel> {
           TextField(
             controller: controller.descController,
             maxLines: 3,
-            style: const TextStyle(fontSize: 13, color: AppColors.textMainLight),
+            style: TextStyle(fontSize: 13, color: context.appTextColor),
             cursorColor: color,
             decoration: InputDecoration(
               hintText: 'توضیحات و جزییات، پیوندها یا یادداشت‌ها...',
               hintStyle: const TextStyle(fontSize: 12, color: Colors.grey),
               filled: true,
-              fillColor: AppColors.backgroundLight.withValues(alpha: 0.5),
+              fillColor: context.appBackgroundColor.withValues(alpha: 0.5),
               contentPadding: const EdgeInsets.all(12),
               // ۴. بوردر دور تا دور با رنگ دسته در زمان فوکوس
               focusedBorder: OutlineInputBorder(

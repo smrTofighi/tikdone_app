@@ -42,6 +42,7 @@ dependencies:
   fl_chart: ^1.2.0
   image_picker: ^1.1.2
   fluentui_system_icons: ^1.1.273
+  shamsi_date: ^1.1.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

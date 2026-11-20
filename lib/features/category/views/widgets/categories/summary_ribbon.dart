@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import '../../../../../core/values/colors.dart';
@@ -12,7 +13,7 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: context.appCardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -25,9 +26,8 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
 
       // ۱. مدیریت وضعیت لودینگ با controller.obx
       child: controller.obx(
-
         // حالت Success (زمانی که دیتا از سرور دریافت شده)
-            (state) => Row(
+        (state) => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
@@ -37,38 +37,43 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
                 // ۲. استفاده از Obx داخلی فقط برای آپدیت اعداد
                 // نکته: length به جای متغیر اضافی استفاده شد تا خطا ندهد
                 Obx(() => Text(
-                  '${controller.allCategories.length} دسته‌بندی فعال',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textMainLight,
-                  ),
-                )),
+                      '${controller.allCategories.length} دسته‌بندی فعال',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: context.appTextColor,
+                      ),
+                    )),
               ],
             ),
             Row(
               children: [
-                const Icon(Icons.task_alt_rounded, size: 16, color: AppColors.primary),
+                const Icon(Icons.task_alt_rounded,
+                    size: 16, color: AppColors.primary),
                 const SizedBox(width: 4),
                 // حذف .value چون totalActiveTasksCount یک Getter است
                 Obx(() => Text(
-                  '${controller.totalActiveTasksCount} تسک در جریان',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textMutedLight,
-                  ),
-                )),
+                      '${controller.totalActiveTasksCount} تسک در جریان',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.appMutedTextColor,
+                      ),
+                    )),
               ],
             ),
           ],
         ),
 
         // ۳. حالت Loading (زمانی که منتظر سرور هستیم)
-        onLoading: const Row(
+        onLoading: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('درحال دریافت دسته‌ها...', style: TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
-            Text('درحال محاسبه تسک‌ها...', style: TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+            Text('درحال دریافت دسته‌ها...',
+                style:
+                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
+            Text('درحال محاسبه تسک‌ها...',
+                style:
+                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           ],
         ),
       ),

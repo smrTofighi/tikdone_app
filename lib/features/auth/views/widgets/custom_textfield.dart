@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 
@@ -25,24 +26,24 @@ class CustomTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: AppColors.textMainLight),
+              color: context.appTextColor),
         ),
         const SizedBox(height: 8),
         isPassword && isPasswordHidden != null
             ? Obx(() {
                 // متغیر کمکی برای اطمینان از رجیستر شدن استیت پسورد
                 final obscure = isPasswordHidden!.value;
-                return _buildInput(obscure, true);
+                return _buildInput(context, obscure, true);
               })
-            : _buildInput(false, false),
+            : _buildInput(context, false, false),
       ],
     );
   }
 
-  Widget _buildInput(bool obscure, bool showEyeIcon) {
+  Widget _buildInput(BuildContext context, bool obscure, bool showEyeIcon) {
     return TextFormField(
       controller: controller,
       obscureText: obscure,
@@ -50,7 +51,7 @@ class CustomTextField extends StatelessWidget {
           value == null || value.isEmpty ? 'این فیلد الزامی است' : null,
       decoration: InputDecoration(
         filled: true,
-        fillColor: AppColors.backgroundLight,
+        fillColor: context.appBackgroundColor,
         prefixIcon: Icon(icon, color: Colors.grey.shade400, size: 20),
         suffixIcon: showEyeIcon
             ? IconButton(

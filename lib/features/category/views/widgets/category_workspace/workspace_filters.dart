@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 // import 'package:tikdone_app/core/utils/theme_helper.dart';
@@ -22,8 +23,9 @@ class WorkspaceFilters extends GetView<CategoryWorkspaceViewModel> {
       child: Obx(() {
         // ۱. خواندن رنگ زنده از دسته‌بندی
         // چون category.value را اینجا می‌خوانیم، هر بار که دسته ویرایش شود این ویجت آپدیت می‌شود
-        final categoryColor = ThemeHelper.parsePrimaryColor(controller.category.value.theme);
-        
+        final categoryColor =
+            ThemeHelper.parsePrimaryColor(controller.category.value.theme);
+
         // ۲. خواندن فیلترِ فعال
         final activeFilter = controller.activeFilter.value;
 
@@ -42,17 +44,21 @@ class WorkspaceFilters extends GetView<CategoryWorkspaceViewModel> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     // استفاده از رنگِ زنده دسته‌بندی
-                    color: isSelected ? categoryColor : AppColors.cardLight,
+                    color: isSelected ? categoryColor : context.appCardColor,
                     borderRadius: BorderRadius.circular(20),
-                    border: isSelected ? null : Border.all(color: Colors.grey.shade200),
+                    border: isSelected
+                        ? null
+                        : Border.all(color: Colors.grey.shade200),
                   ),
                   child: Text(
-                    filter['title']!, 
+                    filter['title']!,
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                      color: isSelected ? Colors.white : AppColors.textMutedLight
-                    ),
+                        fontSize: 12,
+                        fontWeight:
+                            isSelected ? FontWeight.bold : FontWeight.normal,
+                        color: isSelected
+                            ? Colors.white
+                            : context.appMutedTextColor),
                   ),
                 ),
               ),

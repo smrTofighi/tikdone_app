@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/task/view_model/create_task_view_model.dart';
 // import 'package:tikdone_app/core/utils/theme_helper.dart';
@@ -16,9 +16,13 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
     final now = DateTime.now();
     final tomorrow = now.add(const Duration(days: 1));
 
-    if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
       return 'امروز';
-    } else if (date.year == tomorrow.year && date.month == tomorrow.month && date.day == tomorrow.day) {
+    } else if (date.year == tomorrow.year &&
+        date.month == tomorrow.month &&
+        date.day == tomorrow.day) {
       return 'فردا';
     } else {
       // اینجا بعداً می‌تونی از پکیج‌های شمسی استفاده کنی (مثلاً shamsi_date)
@@ -30,13 +34,17 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
   bool _isToday(DateTime? date) {
     if (date == null) return false;
     final now = DateTime.now();
-    return date.year == now.year && date.month == now.month && date.day == now.day;
+    return date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day;
   }
 
   bool _isTomorrow(DateTime? date) {
     if (date == null) return false;
     final tomorrow = DateTime.now().add(const Duration(days: 1));
-    return date.year == tomorrow.year && date.month == tomorrow.month && date.day == tomorrow.day;
+    return date.year == tomorrow.year &&
+        date.month == tomorrow.month &&
+        date.day == tomorrow.day;
   }
 
   @override
@@ -47,7 +55,7 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: AppColors.cardLight, borderRadius: BorderRadius.circular(16)),
+          color: context.appCardColor, borderRadius: BorderRadius.circular(16)),
       child: Column(
         children: [
           Row(
@@ -57,21 +65,23 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
                 children: [
                   Icon(Icons.calendar_today_rounded, size: 18, color: color),
                   const SizedBox(width: 6),
-                  const Text('موعد انجام تسک',
+                  Text('موعد انجام تسک',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textMainLight)),
+                          color: context.appTextColor)),
                 ],
               ),
               Row(
                 children: [
                   // ۱. نمایش متنی تاریخ انتخاب شده
                   Obx(() {
-                    if (controller.pickDateEnabled.value && controller.dueDate.value != null) {
+                    if (controller.pickDateEnabled.value &&
+                        controller.dueDate.value != null) {
                       return Container(
                         margin: const EdgeInsets.only(left: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                             color: color.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12)),
@@ -87,10 +97,10 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
                   }),
                   // ۲. سوییچ فعال/غیرفعال کردن بخش تاریخ
                   Obx(() => Switch(
-                    value: controller.pickDateEnabled.value,
-                    onChanged: controller.togglePickDate,
-                    activeColor: color,
-                  )),
+                        value: controller.pickDateEnabled.value,
+                        onChanged: controller.togglePickDate,
+                        activeThumbColor: color,
+                      )),
                 ],
               )
             ],
@@ -98,54 +108,57 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
 
           // ۳. مخفی یا ظاهر شدن نرمِ دکمه‌های انتخاب تاریخ
           Obx(() => AnimatedCrossFade(
-            firstChild: const SizedBox(width: double.infinity, height: 0),
-            secondChild: Padding(
-              padding: const EdgeInsets.only(top:16),
-              child: Row(
-                spacing: AppDimens.small,
-                children: [
-                  DatePill(
-                      title: 'امروز',
-                      isSelected: _isToday(controller.dueDate.value),
-                      onTap:  controller.setDateToday),
-                  DatePill(
-                      title: 'فردا',
-                      isSelected: _isTomorrow(controller.dueDate.value),
-                      onTap: controller.setDateTomorrow),
-                  DatePill(
-                      title: 'آخر هفته',
-                      isSelected: controller.dueDate.value != null && !_isToday(controller.dueDate.value) && !_isTomorrow(controller.dueDate.value),
-                      onTap: controller.setDateWeekend),
-                  Expanded(
-                    child: InkWell(
-                      onTap: () => controller.pickDate(context),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                            color: AppColors.backgroundLight,
-                            borderRadius: BorderRadius.circular(12)),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.edit_calendar_rounded,
-                                size: 14, color: AppColors.textMutedLight),
-                            SizedBox(width: 4),
-                            Text('تقویم',
-                                style: TextStyle(
-                                    fontSize: 12, color: AppColors.textMutedLight)),
-                          ],
+                firstChild: const SizedBox(width: double.infinity, height: 0),
+                secondChild: Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Row(
+                    spacing: AppDimens.small,
+                    children: [
+                      DatePill(
+                          title: 'امروز',
+                          isSelected: _isToday(controller.dueDate.value),
+                          onTap: controller.setDateToday),
+                      DatePill(
+                          title: 'فردا',
+                          isSelected: _isTomorrow(controller.dueDate.value),
+                          onTap: controller.setDateTomorrow),
+                      DatePill(
+                          title: 'آخر هفته',
+                          isSelected: controller.dueDate.value != null &&
+                              !_isToday(controller.dueDate.value) &&
+                              !_isTomorrow(controller.dueDate.value),
+                          onTap: controller.setDateWeekend),
+                      Expanded(
+                        child: InkWell(
+                          onTap: () => controller.pickDate(context),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                                color: context.appBackgroundColor,
+                                borderRadius: BorderRadius.circular(12)),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.edit_calendar_rounded,
+                                    size: 14, color: context.appMutedTextColor),
+                                SizedBox(width: 4),
+                                Text('تقویم',
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: context.appMutedTextColor)),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-            crossFadeState: controller.pickDateEnabled.value
-                ? CrossFadeState.showSecond
-                : CrossFadeState.showFirst,
-            duration: const Duration(milliseconds: 300),
-          )),
+                ),
+                crossFadeState: controller.pickDateEnabled.value
+                    ? CrossFadeState.showSecond
+                    : CrossFadeState.showFirst,
+                duration: const Duration(milliseconds: 300),
+              )),
         ],
       ),
     );
@@ -153,7 +166,11 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
 }
 
 class DatePill extends StatelessWidget {
-  const DatePill({super.key, required this.title, required this.isSelected, required this.onTap});
+  const DatePill(
+      {super.key,
+      required this.title,
+      required this.isSelected,
+      required this.onTap});
 
   final String title;
   final bool isSelected;
@@ -172,17 +189,16 @@ class DatePill extends StatelessWidget {
           duration: const Duration(milliseconds: 200), // انیمیشن تغییر رنگ دکمه
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-              color: isSelected ? color : AppColors.backgroundLight,
+              color: isSelected ? color : context.appBackgroundColor,
               borderRadius: BorderRadius.circular(12)),
           child: Center(
               child: Text(title,
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight:
-                      isSelected ? FontWeight.bold : FontWeight.normal,
-                      color: isSelected
-                          ? Colors.white
-                          : AppColors.textMainLight))),
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                      color:
+                          isSelected ? Colors.white : context.appTextColor))),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/task/view_model/create_task_view_model.dart';
 // import 'package:tikdone_app/core/utils/theme_helper.dart';
@@ -18,13 +19,13 @@ class TaskReminderCard extends GetView<CreateTaskViewModel> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: AppColors.cardLight, borderRadius: BorderRadius.circular(16)),
+          color: context.appCardColor, borderRadius: BorderRadius.circular(16)),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
                   Icon(Icons.notifications_active_rounded,
                       size: 18, color: Colors.amber),
@@ -33,14 +34,14 @@ class TaskReminderCard extends GetView<CreateTaskViewModel> {
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textMainLight)),
+                          color: context.appTextColor)),
                 ],
               ),
               Obx(() => Switch(
-                value: controller.reminderEnabled.value,
-                onChanged: controller.toggleReminder,
-                activeColor: color, // هماهنگی رنگ سوییچ با تم
-              )),
+                    value: controller.reminderEnabled.value,
+                    onChanged: controller.toggleReminder,
+                    activeThumbColor: color, // هماهنگی رنگ سوییچ با تم
+                  )),
             ],
           ),
 
@@ -55,27 +56,32 @@ class TaskReminderCard extends GetView<CreateTaskViewModel> {
             return AnimatedCrossFade(
               firstChild: const SizedBox(width: double.infinity, height: 0),
               secondChild: Padding(
-                padding: const EdgeInsets.only(top:12),
-                child: SingleChildScrollView( // برای جلوگیری از بیرون زدن در گوشی‌های کوچک
+                padding: const EdgeInsets.only(top: 12),
+                child: SingleChildScrollView(
+                  // برای جلوگیری از بیرون زدن در گوشی‌های کوچک
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     // جایگزین ListView با Row و map
                     children: presets.map((item) {
-                      final isSelected = controller.reminderPreset.value == item['key'];
+                      final isSelected =
+                          controller.reminderPreset.value == item['key'];
 
                       return Padding(
-                        padding: const EdgeInsets.only(left: 8), // فاصله بین آیتم‌ها
+                        padding:
+                            const EdgeInsets.only(left: 8), // فاصله بین آیتم‌ها
                         child: InkWell(
-                          onTap: () => controller.selectReminderPreset(item['key']!),
+                          onTap: () =>
+                              controller.selectReminderPreset(item['key']!),
                           borderRadius: BorderRadius.circular(20),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 8),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? Colors.amber.withValues(alpha: 0.15)
-                                  : AppColors.backgroundLight,
+                                  : context.appBackgroundColor,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -84,7 +90,7 @@ class TaskReminderCard extends GetView<CreateTaskViewModel> {
                                 fontSize: 12,
                                 color: isSelected
                                     ? Colors.amber.shade700
-                                    : AppColors.textMainLight,
+                                    : context.appTextColor,
                                 fontWeight: isSelected
                                     ? FontWeight.bold
                                     : FontWeight.normal,

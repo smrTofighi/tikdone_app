@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 
@@ -11,15 +12,15 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final cat = controller
-          .category; // اصلاح: value باید قبل از متغیرها خوانده شود
+      final cat =
+          controller.category; // اصلاح: value باید قبل از متغیرها خوانده شود
       final icon = AppIcons.getIconFromCode(cat.value.icon);
       final color = ThemeHelper.parsePrimaryColor(cat.value.theme);
 
       return Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: AppColors.cardLight.withValues(alpha: 0.85),
+          color: context.appCardColor.withValues(alpha: 0.85),
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -49,10 +50,10 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(cat.value.title,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.textMainLight),
+                                color: context.appTextColor),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis),
                         const SizedBox(height: 4),
@@ -92,10 +93,10 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                     fit: StackFit.expand,
                     children: [
                       // دایره پس‌زمینه (طوسی/خالی)
-                      const CircularProgressIndicator(
+                      CircularProgressIndicator(
                         value: 1.0,
                         strokeWidth: 6,
-                        color: AppColors.backgroundLight,
+                        color: context.appBackgroundColor,
                       ),
                       // دایره اصلی که پر می‌شود (متحرک)
                       CircularProgressIndicator(
@@ -109,10 +110,10 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                       Center(
                         child: Text(
                           '${(animatedValue * 100).toInt()}٪',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.textMainLight,
+                            color: context.appTextColor,
                           ),
                         ),
                       ),

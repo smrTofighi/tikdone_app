@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
-import '../../../../../core/values/colors.dart';
 import '../../../view_model/create_task_view_model.dart'; // اضافه کردن ویومدل
 
 class CreateTaskAppBar extends GetView<CreateTaskViewModel> {
@@ -20,26 +20,25 @@ class CreateTaskAppBar extends GetView<CreateTaskViewModel> {
                 children: [
                   // تغییر هوشمند عنوان
                   Text(controller.isEditing ? 'ویرایش تسک' : 'افزودن تسک جدید',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textMainLight)),
+                          color: context.appTextColor)),
                   // تغییر هوشمند زیرنویس
                   Text(
                       controller.isEditing
                           ? 'جزئیات تسک رو به‌روزرسانی کن!'
                           : 'انجامش بده و ذهنت رو آزاد کن!',
-                      style: const TextStyle(
-                          fontSize: 11, color: AppColors.textMutedLight)),
+                      style: TextStyle(
+                          fontSize: 11, color: context.appMutedTextColor)),
                 ],
               ),
             ],
           ),
           IconButton(
-            icon: const Icon(Icons.close_rounded,
-                color: AppColors.textMutedLight),
+            icon: Icon(Icons.close_rounded, color: context.appMutedTextColor),
             onPressed: () => Get.back(),
-            style: IconButton.styleFrom(backgroundColor: AppColors.cardLight),
+            style: IconButton.styleFrom(backgroundColor: context.appCardColor),
           ),
         ],
       ),

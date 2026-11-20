@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
@@ -20,7 +21,7 @@ class CreateTaskPage extends GetView<CreateTaskViewModel> {
         Get.find<CategoryWorkspaceViewModel>().category.value.theme);
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [

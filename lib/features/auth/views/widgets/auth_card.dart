@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
@@ -9,7 +10,6 @@ import 'package:tikdone_app/features/auth/views/widgets/signup_form.dart';
 import 'package:tikdone_app/features/auth/views/widgets/social_login_button.dart';
 
 class AuthCard extends StatefulWidget {
-
   const AuthCard({
     super.key,
   });
@@ -41,8 +41,6 @@ class _AuthCardState extends State<AuthCard> {
 
   final TextEditingController lastNameCtrl = TextEditingController();
 
-
-  
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
@@ -52,7 +50,7 @@ class _AuthCardState extends State<AuthCard> {
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: AppColors.cardLight.withValues(alpha: 0.85),
+            color: context.appCardColor.withValues(alpha: 0.85),
             borderRadius: BorderRadius.circular(32),
             border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
             boxShadow: [
@@ -146,7 +144,7 @@ class TabSwitcher extends StatelessWidget {
       height: 54,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.backgroundLight,
+        color: context.appBackgroundColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Obx(() {
@@ -163,7 +161,7 @@ class TabSwitcher extends StatelessWidget {
               child: Container(
                 width: (MediaQuery.of(context).size.width - 48 - 48 - 8) / 2,
                 decoration: BoxDecoration(
-                  color: AppColors.cardLight,
+                  color: context.appCardColor,
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
@@ -190,7 +188,7 @@ class TabSwitcher extends StatelessWidget {
                               loginMode ? FontWeight.bold : FontWeight.w500,
                           color: loginMode
                               ? AppColors.primary
-                              : AppColors.textMutedLight,
+                              : context.appMutedTextColor,
                         ),
                       ),
                     ),
@@ -209,7 +207,7 @@ class TabSwitcher extends StatelessWidget {
                               !loginMode ? FontWeight.bold : FontWeight.w500,
                           color: !loginMode
                               ? AppColors.primary
-                              : AppColors.textMutedLight,
+                              : context.appMutedTextColor,
                         ),
                       ),
                     ),

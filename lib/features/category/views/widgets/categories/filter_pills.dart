@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/values/colors.dart';
@@ -36,7 +37,7 @@ class FilterPills extends GetView<CategoriesViewModel> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color:
-                      isActive ? AppColors.primary : AppColors.backgroundLight,
+                      isActive ? AppColors.primary : context.appBackgroundColor,
                   borderRadius: BorderRadius.circular(20),
                   border:
                       isActive ? null : Border.all(color: Colors.grey.shade300),
@@ -48,7 +49,7 @@ class FilterPills extends GetView<CategoriesViewModel> {
                       fontWeight:
                           isActive ? FontWeight.bold : FontWeight.normal,
                       color:
-                          isActive ? Colors.white : AppColors.textMutedLight),
+                          isActive ? Colors.white : context.appMutedTextColor),
                 ),
               ),
             );

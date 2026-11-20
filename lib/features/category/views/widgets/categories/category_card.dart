@@ -2,13 +2,13 @@ import 'dart:developer';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/values/dimens.dart';
 import 'package:tikdone_app/core/values/icons.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
-import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 
 class CategoryCard extends StatelessWidget {
   final CategoryModel category;
@@ -31,7 +31,7 @@ class CategoryCard extends StatelessWidget {
             left: AppDimens.medium,
             bottom: AppDimens.medium),
         decoration: BoxDecoration(
-          color: AppColors.cardLight,
+          color: context.appCardColor,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -92,7 +92,7 @@ class CategoryCard extends StatelessWidget {
                                     style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
-                                        color: AppColors.textMainLight,
+                                        color: context.appTextColor,
                                         decoration: category.isCompleted
                                             ? TextDecoration.lineThrough
                                             : null),
@@ -142,8 +142,8 @@ class CategoryCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_left_rounded,
-                          color: AppColors.textMutedLight),
+                      Icon(Icons.chevron_left_rounded,
+                          color: context.appMutedTextColor),
                     ],
                   ),
 
@@ -153,10 +153,10 @@ class CategoryCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('میزان پیشرفت',
+                      Text('میزان پیشرفت',
                           style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.textMutedLight,
+                              color: context.appMutedTextColor,
                               fontWeight: FontWeight.bold)),
                       Text('${category.progressPercent}٪',
                           style: TextStyle(
@@ -170,7 +170,7 @@ class CategoryCard extends StatelessWidget {
                     height: 6,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                        color: AppColors.backgroundLight,
+                        color: context.appBackgroundColor,
                         borderRadius: BorderRadius.circular(10)),
                     child: Align(
                       alignment: Alignment.centerRight,

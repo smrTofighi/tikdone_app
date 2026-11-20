@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
-import 'package:tikdone_app/features/category/view-model/main_category_view_model.dart';
 import 'package:tikdone_app/features/profile/view_model/profile_view_model.dart';
 
 import 'features/analytics/view_model/analytics_view_model.dart';

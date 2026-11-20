@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/features/auth/views/widgets/amient_glows.dart';
 import 'package:tikdone_app/features/auth/views/widgets/auth_card.dart';
 import 'package:tikdone_app/features/auth/views/widgets/auth_header.dart';
@@ -7,26 +7,22 @@ import 'package:tikdone_app/features/auth/views/widgets/auth_header.dart';
 class AuthPage extends StatelessWidget {
   const AuthPage({super.key});
 
-  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: Stack(
         children: [
           const AmbientGlows(),
           SafeArea(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
               child: Column(
                 children: [
                   AuthHeader(),
                   const SizedBox(height: 32),
-                  AuthCard(
-                   
-                  ),
+                  AuthCard(),
                 ],
               ),
             ),
@@ -40,8 +36,3 @@ class AuthPage extends StatelessWidget {
 // ==========================================
 // ویجت‌های کلاس‌محور (مستقل و Const-Friendly)
 // ==========================================
-
-
-
-
-

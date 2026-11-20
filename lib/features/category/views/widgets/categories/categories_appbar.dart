@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 
-import '../../../../../core/values/colors.dart';
 
 class CategoriesAppBar extends StatelessWidget {
   const CategoriesAppBar({super.key});
@@ -12,20 +12,19 @@ class CategoriesAppBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('دسته‌بندی‌های من',
                   style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textMainLight)),
+                      color: context.appTextColor)),
               Text('مدیریت فضاها، کارها و روتین‌ها',
-                  style:
-                  TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+                  style: TextStyle(
+                      fontSize: 12, color: context.appMutedTextColor)),
             ],
           ),
-
         ],
       ),
     );

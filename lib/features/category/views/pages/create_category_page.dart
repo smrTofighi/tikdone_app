@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/create_category_view_model.dart';
@@ -20,7 +20,7 @@ class CreateCategoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: Stack(
         children: [
           const DynamicBackgroundGlow(),
@@ -92,7 +92,7 @@ class CreateCategoryAction extends GetView<CreateCategoryViewModel> {
                 onTap: controller.isLoading.value
                     ? null
                     : () {
-                       controller.saveCategory(context);
+                        controller.saveCategory(context);
                       },
                 child: controller.isLoading.value
                     ? SizedBox(
@@ -132,7 +132,7 @@ class TitleInputSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Row(
+        Row(
           children: [
             Icon(Icons.edit_square, size: 18, color: AppColors.primary),
             SizedBox(width: 6),
@@ -140,7 +140,7 @@ class TitleInputSection extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textMainLight)),
+                    color: context.appTextColor)),
           ],
         ),
         const SizedBox(height: 8),
@@ -151,7 +151,7 @@ class TitleInputSection extends StatelessWidget {
             hintText: 'مثلاً: پروژه‌های کاری، امور مالی...',
             hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
             filled: true,
-            fillColor: AppColors.backgroundLight,
+            fillColor: context.appBackgroundColor,
             counterText: '', // مخفی کردن شمارنده دیفالت
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -187,13 +187,13 @@ class IconSelectorSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('انتخاب نماد و آیکون',
+        Text('انتخاب نماد و آیکون',
             style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                color: AppColors.textMainLight)),
-        const Text('نماد مرتبط با ماهیت کارهایتان را لمس کنید',
-            style: TextStyle(fontSize: 11, color: AppColors.textMutedLight)),
+                color: context.appTextColor)),
+        Text('نماد مرتبط با ماهیت کارهایتان را لمس کنید',
+            style: TextStyle(fontSize: 11, color: context.appMutedTextColor)),
         const SizedBox(height: 12),
         Wrap(
           spacing: 12,
@@ -210,7 +210,7 @@ class IconSelectorSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.primary.withValues(alpha: 0.15)
-                        : AppColors.backgroundLight,
+                        : context.appBackgroundColor,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: AnimatedScale(
@@ -219,7 +219,7 @@ class IconSelectorSection extends StatelessWidget {
                     child: Icon(icon,
                         color: isSelected
                             ? AppColors.primary
-                            : AppColors.textMutedLight,
+                            : context.appMutedTextColor,
                         size: 24),
                   ),
                 ),

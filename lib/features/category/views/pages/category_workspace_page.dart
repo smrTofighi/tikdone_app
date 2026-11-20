@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
@@ -17,7 +18,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
     // گرفتن رنگ اختصاصی دسته‌بندی از ویومدل
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: Stack(
         children: [
           Obx(
@@ -62,7 +63,8 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
 
                               // اگر لیستی در این فیلتر وجود نداشت، ویجت انیمیشنی را نشان بده
                               if (list.isEmpty) {
-                                return _buildAnimatedEmptyState(activeFilter);
+                                return _buildAnimatedEmptyState(
+                                    context, activeFilter);
                               }
 
                               // نمایش لیست تسک‌ها
@@ -82,7 +84,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
                             ),
                           ),
                           // اگر کل دیتابیسِ این دسته خالی باشد، از حالت all استفاده می‌کنیم
-                          onEmpty: _buildAnimatedEmptyState('all'),
+                          onEmpty: _buildAnimatedEmptyState(context, 'all'),
                         ),
                       ),
                       const SliverToBoxAdapter(
@@ -113,7 +115,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
   // ==========================================
   // متد ساخت Empty State با ایموجی و انیمیشن
   // ==========================================
-  Widget _buildAnimatedEmptyState(String filter) {
+  Widget _buildAnimatedEmptyState(BuildContext context, String filter) {
     String emoji;
     String title;
     String subtitle;
@@ -167,14 +169,14 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
               Text(emoji, style: const TextStyle(fontSize: 64)),
               const SizedBox(height: 16),
               Text(title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textMainLight)),
+                      color: context.appTextColor)),
               const SizedBox(height: 8),
               Text(subtitle,
-                  style: const TextStyle(
-                      fontSize: 12, color: AppColors.textMutedLight)),
+                  style: TextStyle(
+                      fontSize: 12, color: context.appMutedTextColor)),
             ],
           ),
         ),

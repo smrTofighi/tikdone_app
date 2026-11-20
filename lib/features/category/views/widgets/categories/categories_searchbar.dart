@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 
-import '../../../../../core/values/colors.dart';
 import '../../../view-model/categories_view_model.dart';
 
 class CategoriesSearchBar extends GetView<CategoriesViewModel> {
@@ -18,7 +18,7 @@ class CategoriesSearchBar extends GetView<CategoriesViewModel> {
           hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
           prefixIcon: const Icon(Icons.search_rounded, color: Colors.grey),
           filled: true,
-          fillColor: AppColors.cardLight,
+          fillColor: context.appCardColor,
           contentPadding: const EdgeInsets.symmetric(vertical: 0),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),

@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
@@ -11,9 +12,7 @@ import 'package:tikdone_app/features/settings/views/settings_page.dart';
 
 // کنترلر ساده برای مدیریت تب‌های نوار پایین
 
-
 class MainPage extends StatelessWidget {
-
   MainPage({super.key});
   final controller = Get.find<MainViewModel>();
   final List<Widget> pages = [
@@ -28,7 +27,7 @@ class MainPage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.backgroundLight,
+        backgroundColor: context.appBackgroundColor,
         // ExtendBody باعث می‌شود محتوای صفحه زیر نوار شیشه‌ای پایین هم برود
         extendBody: true,
         body: Obx(() => pages[controller.selectedIndex.value]),
@@ -61,7 +60,7 @@ class GlassmorphicBottomNav extends StatelessWidget {
                 filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: AppColors.cardLight.withValues(alpha: 0.9),
+                    color: context.appCardColor.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(35),
                     boxShadow: [
                       BoxShadow(
@@ -74,16 +73,17 @@ class GlassmorphicBottomNav extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildNavItem(controller, 0, Icons.home_rounded, 'خانه'),
                       _buildNavItem(
-                          controller, 1, Icons.folder_open_rounded, 'دسته‌ها'),
+                          context, controller, 0, Icons.home_rounded, 'خانه'),
+                      _buildNavItem(context, controller, 1,
+                          Icons.folder_open_rounded, 'دسته‌ها'),
 
                       // فضای خالی برای دکمه Add که وسط قرار می‌گیرد
                       const SizedBox(width: 60),
 
-                      _buildNavItem(
-                          controller, 2, Icons.donut_large_rounded, 'آمار'),
-                      _buildNavItem(controller, 3,
+                      _buildNavItem(context, controller, 2,
+                          Icons.donut_large_rounded, 'آمار'),
+                      _buildNavItem(context, controller, 3,
                           Icons.manage_accounts_rounded, 'تنظیمات'),
                     ],
                   ),
@@ -138,8 +138,8 @@ class GlassmorphicBottomNav extends StatelessWidget {
   }
 
   // متد سازنده آیتم‌های تب با انیمیشن‌های ترکیبی
-  Widget _buildNavItem(
-      MainViewModel controller, int index, IconData icon, String label) {
+  Widget _buildNavItem(BuildContext context, MainViewModel controller,
+      int index, IconData icon, String label) {
     return GestureDetector(
       onTap: () => controller.changePage(index),
       behavior:
@@ -168,7 +168,7 @@ class GlassmorphicBottomNav extends StatelessWidget {
                         24, // سایز پایه را کمی کوچک کردیم که جا برای Scale باشد
                     color: isSelected
                         ? AppColors.primary
-                        : AppColors.textMutedLight,
+                        : context.appMutedTextColor,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -185,7 +185,7 @@ class GlassmorphicBottomNav extends StatelessWidget {
                           isSelected ? FontWeight.bold : FontWeight.w500,
                       color: isSelected
                           ? AppColors.primary
-                          : AppColors.textMutedLight,
+                          : context.appMutedTextColor,
                     ),
                   ),
                 ),

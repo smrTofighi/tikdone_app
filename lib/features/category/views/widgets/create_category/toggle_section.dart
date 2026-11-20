@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/create_category_view_model.dart';
@@ -12,7 +13,7 @@ class TogglesSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-          color: AppColors.cardLight, borderRadius: BorderRadius.circular(16)),
+          color: context.appCardColor, borderRadius: BorderRadius.circular(16)),
       child: Column(
         children: [
           _buildToggleItem(
@@ -20,6 +21,7 @@ class TogglesSection extends StatelessWidget {
             title: 'سنجاق به اول لیست',
             subtitle: 'دسترسی سریع‌تر در بالای دسته‌ها',
             rxValue: controller.pinToTop,
+            context: context,
           ),
         ],
       ),
@@ -30,14 +32,15 @@ class TogglesSection extends StatelessWidget {
       {required IconData icon,
       required String title,
       required String subtitle,
-      required RxBool rxValue}) {
+      required RxBool rxValue,
+      required BuildContext context}) {
     return Row(
       children: [
         Container(
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-              color: AppColors.backgroundLight,
+              color: context.appBackgroundColor,
               borderRadius: BorderRadius.circular(10)),
           child: Icon(icon, size: 20, color: AppColors.primary),
         ),
@@ -47,13 +50,13 @@ class TogglesSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textMainLight)),
+                      color: context.appTextColor)),
               Text(subtitle,
-                  style: const TextStyle(
-                      fontSize: 11, color: AppColors.textMutedLight)),
+                  style: TextStyle(
+                      fontSize: 11, color: context.appMutedTextColor)),
             ],
           ),
         ),

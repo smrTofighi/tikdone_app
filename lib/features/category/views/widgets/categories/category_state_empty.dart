@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/values/colors.dart';
@@ -16,14 +17,14 @@ class CategoryStateEmpty extends GetView<CategoriesViewModel> {
           Icon(Icons.folder_off_rounded,
               size: 64, color: AppColors.primary.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
-          const Text('دسته‌بندی پیدا نشد',
+          Text('دسته‌بندی پیدا نشد',
               style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textMainLight)),
+                  color: context.appTextColor)),
           const SizedBox(height: 8),
-          const Text('با این فیلتر یا جستجو نتیجه‌ای یافت نشد.',
-              style: TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+          Text('با این فیلتر یا جستجو نتیجه‌ای یافت نشد.',
+              style: TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           const SizedBox(height: 16),
           TextButton(
             onPressed: () {

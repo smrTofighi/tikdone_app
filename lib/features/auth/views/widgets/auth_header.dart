@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/gen/assets.gen.dart';
 
@@ -34,18 +35,18 @@ class AuthHeader extends StatelessWidget {
           child: Image.asset(Assets.images.logo.path),
         ),
         const SizedBox(height: 16),
-        const Text(
+        Text(
           'تیک‌دان',
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.w900,
-            color: AppColors.textMainLight,
+            color: context.appTextColor,
           ),
         ),
         const SizedBox(height: 4),
-        const Text(
+        Text(
           'نظم هوشمند، ذهن آرام؛ همه کارهایت در یک تیک',
-          style: TextStyle(fontSize: 14, color: AppColors.textMutedLight),
+          style: TextStyle(fontSize: 14, color: context.appMutedTextColor),
         ),
       ],
     );

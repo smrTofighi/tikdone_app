@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:fl_chart/fl_chart.dart'; // پکیج رسم نمودار
 import 'package:tikdone_app/core/values/colors.dart';
@@ -12,27 +13,30 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.only(left: 20, right: 20, top: 16, bottom: 100), // فاصله برای باتم نویگیشن
+          padding: const EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 16,
+              bottom: 100), // فاصله برای باتم نویگیشن
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildHeader(),
+              _buildHeader(context),
               const SizedBox(height: 20),
-              _buildTimeRangeSelector(),
+              _buildTimeRangeSelector(context),
               const SizedBox(height: 24),
-              _buildHeroCard(),
+              _buildHeroCard(context),
               const SizedBox(height: 24),
-              _buildBarChartSection(),
+              _buildBarChartSection(context),
               const SizedBox(height: 24),
-              _buildCategoryPieChart(),
+              _buildCategoryPieChart(context),
               const SizedBox(height: 24),
-              _buildSmartInsights(),
+              _buildSmartInsights(context),
               const SizedBox(height: 32),
               _buildActionButtons(),
             ],
@@ -45,19 +49,27 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // =====================================
   // ۱. هدر و انتخاب بازه زمانی
   // =====================================
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Column(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('آمار و بهره‌وری', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
-            Text('گزارش هفتگی و ماهانه تکمیل اهداف', style: TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+            Text('آمار و بهره‌وری',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: context.appTextColor)),
+            Text('گزارش هفتگی و ماهانه تکمیل اهداف',
+                style:
+                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           ],
         ),
         Container(
-          decoration: BoxDecoration(color: AppColors.backgroundLight, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+              color: context.appBackgroundColor,
+              borderRadius: BorderRadius.circular(20)),
           child: IconButton(
             icon: const Icon(Icons.tune_rounded, color: AppColors.primary),
             onPressed: () {},
@@ -67,7 +79,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
     );
   }
 
-  Widget _buildTimeRangeSelector() {
+  Widget _buildTimeRangeSelector(BuildContext context) {
     final ranges = [
       {'key': 'today', 'title': 'امروز'},
       {'key': 'week', 'title': 'این هفته'},
@@ -77,12 +89,15 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
 
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: AppColors.backgroundLight, borderRadius: BorderRadius.circular(30)),
+      decoration: BoxDecoration(
+          color: context.appBackgroundColor,
+          borderRadius: BorderRadius.circular(30)),
       child: Row(
         children: ranges.map((item) {
           return Expanded(
             child: Obx(() {
-              final isSelected = controller.activeTimeRange.value == item['key'];
+              final isSelected =
+                  controller.activeTimeRange.value == item['key'];
               return InkWell(
                 onTap: () => controller.setTimeRange(item['key']!),
                 borderRadius: BorderRadius.circular(24),
@@ -90,7 +105,12 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
-                    gradient: isSelected ? LinearGradient(colors: [AppColors.primary, AppColors.primary.withAlpha(50)]) : null,
+                    gradient: isSelected
+                        ? LinearGradient(colors: [
+                            AppColors.primary,
+                            AppColors.primary.withAlpha(50)
+                          ])
+                        : null,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Text(
@@ -98,8 +118,10 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                      color: isSelected ? Colors.white : AppColors.textMutedLight,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                      color:
+                          isSelected ? Colors.white : context.appMutedTextColor,
                     ),
                   ),
                 ),
@@ -114,22 +136,33 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // =====================================
   // ۲. کارت اصلی پروگرس و استریک
   // =====================================
-  Widget _buildHeroCard() {
+  Widget _buildHeroCard(BuildContext context) {
     return Container(
       clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: context.appCardColor,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 16,
+              offset: const Offset(0, 4))
+        ],
       ),
       child: Stack(
         children: [
           // هاله‌های نوری جذاب
           Positioned(
-            top: -40, left: -40,
+            top: -40,
+            left: -40,
             child: ImageFiltered(
               imageFilter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-              child: Container(width: 140, height: 140, decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.primary.withValues(alpha: 0.2))),
+              child: Container(
+                  width: 140,
+                  height: 140,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.primary.withValues(alpha: 0.2))),
             ),
           ),
 
@@ -144,31 +177,57 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(16)),
                           child: const Row(
                             children: [
-                              Icon(Icons.trending_up_rounded, size: 14, color: AppColors.primary),
+                              Icon(Icons.trending_up_rounded,
+                                  size: 14, color: AppColors.primary),
                               SizedBox(width: 4),
-                              Text('+۱۲٪ نسبت به هفته پیش', style: TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.bold)),
+                              Text('+۱۲٪ نسبت به هفته پیش',
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.bold)),
                             ],
                           ),
                         ),
                         const SizedBox(height: 8),
-                        Text('${controller.completionRate.toInt()}٪', style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w900, color: AppColors.textMainLight)),
-                        Text('${controller.completedTasks} تسک از ${controller.totalTasks} کل', style: const TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+                        Text('${controller.completionRate.toInt()}٪',
+                            style: TextStyle(
+                                fontSize: 36,
+                                fontWeight: FontWeight.w900,
+                                color: context.appTextColor)),
+                        Text(
+                            '${controller.completedTasks} تسک از ${controller.totalTasks} کل',
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: context.appMutedTextColor)),
                       ],
                     ),
 
                     // حلقه پروگرس جذاب
                     SizedBox(
-                      width: 90, height: 90,
+                      width: 90,
+                      height: 90,
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          CircularProgressIndicator(value: 1.0, strokeWidth: 8, color: AppColors.backgroundLight),
-                          CircularProgressIndicator(value: controller.completionRate / 100, strokeWidth: 8, color: AppColors.primary, strokeCap: StrokeCap.round),
-                          const Center(child: Icon(Icons.verified_rounded, size: 32, color: AppColors.primary)),
+                          CircularProgressIndicator(
+                              value: 1.0,
+                              strokeWidth: 8,
+                              color: context.appBackgroundColor),
+                          CircularProgressIndicator(
+                              value: controller.completionRate / 100,
+                              strokeWidth: 8,
+                              color: AppColors.primary,
+                              strokeCap: StrokeCap.round),
+                          const Center(
+                              child: Icon(Icons.verified_rounded,
+                                  size: 32, color: AppColors.primary)),
                         ],
                       ),
                     ),
@@ -178,9 +237,13 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
 
                 // نوار آتش استریک
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [AppColors.backgroundLight, AppColors.backgroundLight.withValues(alpha: 0.5)]),
+                    gradient: LinearGradient(colors: [
+                      context.appBackgroundColor,
+                      context.appBackgroundColor.withValues(alpha: 0.5)
+                    ]),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
@@ -189,24 +252,49 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       Row(
                         children: [
                           Container(
-                            width: 36, height: 36,
-                            decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.15), shape: BoxShape.circle),
-                            child: const Icon(Icons.local_fire_department_rounded, color: Colors.red, size: 20),
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                                color: Colors.red.withValues(alpha: 0.15),
+                                shape: BoxShape.circle),
+                            child: const Icon(
+                                Icons.local_fire_department_rounded,
+                                color: Colors.red,
+                                size: 20),
                           ),
                           const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${controller.currentStreak} روز متوالی', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
-                              const Text('عالی، روی دور افتادی! 🔥', style: TextStyle(fontSize: 11, color: AppColors.textMutedLight)),
+                              Text('${controller.currentStreak} روز متوالی',
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: context.appTextColor)),
+                              Text('عالی، روی دور افتادی! 🔥',
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      color: context.appMutedTextColor)),
                             ],
                           ),
                         ],
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(color: AppColors.cardLight, borderRadius: BorderRadius.circular(12), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4)]),
-                        child: Text('سطح ${controller.currentLevel}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.amber)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                            color: context.appCardColor,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 4)
+                            ]),
+                        child: Text('سطح ${controller.currentLevel}',
+                            style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.amber)),
                       ),
                     ],
                   ),
@@ -222,26 +310,40 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // =====================================
   // ۳. نمودار میله‌ای (فعالیت هفتگی)
   // =====================================
-  Widget _buildBarChartSection() {
+  Widget _buildBarChartSection(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: AppColors.cardLight, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)]),
+      decoration: BoxDecoration(
+          color: context.appCardColor,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)
+          ]),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
                   Icon(Icons.bar_chart_rounded, color: AppColors.primary),
                   SizedBox(width: 6),
-                  Text('فعالیت هفتگی', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
+                  Text('فعالیت هفتگی',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: context.appTextColor)),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(color: AppColors.backgroundLight, borderRadius: BorderRadius.circular(12)),
-                child: Text('میانگین: ${controller.averageTasksPerDay} تسک', style: const TextStyle(fontSize: 10, color: AppColors.textMutedLight)),
+                decoration: BoxDecoration(
+                    color: context.appBackgroundColor,
+                    borderRadius: BorderRadius.circular(12)),
+                child: Text('میانگین: ${controller.averageTasksPerDay} تسک',
+                    style: TextStyle(
+                        fontSize: 10, color: context.appMutedTextColor)),
               )
             ],
           ),
@@ -254,32 +356,59 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
                 maxY: 12,
-                barTouchData: BarTouchData(enabled: false), // ساده‌سازی برای دیزاین
+                barTouchData:
+                    BarTouchData(enabled: false), // ساده‌سازی برای دیزاین
                 titlesData: FlTitlesData(
                   show: true,
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (double value, TitleMeta meta) {
-                        const style = TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12);
+                        const style = TextStyle(
+                            color: Colors.grey,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12);
                         Widget text;
                         switch (value.toInt()) {
-                          case 0: text = const Text('ش', style: style); break;
-                          case 1: text = const Text('ی', style: style); break;
-                          case 2: text = const Text('د', style: style); break;
-                          case 3: text = const Text('س', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 14)); break; // روز پیک
-                          case 4: text = const Text('چ', style: style); break;
-                          case 5: text = const Text('پ', style: style); break;
-                          case 6: text = const Text('ج', style: style); break;
-                          default: text = const Text('', style: style); break;
+                          case 0:
+                            text = const Text('ش', style: style);
+                            break;
+                          case 1:
+                            text = const Text('ی', style: style);
+                            break;
+                          case 2:
+                            text = const Text('د', style: style);
+                            break;
+                          case 3:
+                            text = const Text('س',
+                                style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14));
+                            break; // روز پیک
+                          case 4:
+                            text = const Text('چ', style: style);
+                            break;
+                          case 5:
+                            text = const Text('پ', style: style);
+                            break;
+                          case 6:
+                            text = const Text('ج', style: style);
+                            break;
+                          default:
+                            text = const Text('', style: style);
+                            break;
                         }
                         return SideTitleWidget(meta: meta, child: text);
                       },
                     ),
                   ),
-                  leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false)),
                 ),
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
@@ -289,13 +418,16 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     barRods: [
                       BarChartRodData(
                         toY: e.value,
-                        color: e.value == 10 ? AppColors.primary : AppColors.backgroundLight, // روز پیک رنگی است
+                        color: e.value == 10
+                            ? AppColors.primary
+                            : context.appBackgroundColor, // روز پیک رنگی است
                         width: 16,
                         borderRadius: BorderRadius.circular(8),
                         backDrawRodData: BackgroundBarChartRodData(
                           show: true,
                           toY: 12,
-                          color: AppColors.backgroundLight.withValues(alpha: 0.3),
+                          color:
+                              context.appBackgroundColor.withValues(alpha: 0.3),
                         ),
                       )
                     ],
@@ -312,23 +444,37 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // =====================================
   // ۴. نمودار دایره‌ای (تفکیک موضوعی)
   // =====================================
-  Widget _buildCategoryPieChart() {
+  Widget _buildCategoryPieChart(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: AppColors.cardLight, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)]),
+      decoration: BoxDecoration(
+          color: context.appCardColor,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)
+          ]),
       child: Column(
         children: [
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Icon(Icons.pie_chart_rounded, color: AppColors.primary),
                   SizedBox(width: 6),
-                  Text('تفکیک موضوعی دسته‌ها', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
+                  Text('تفکیک موضوعی دسته‌ها',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: context.appTextColor)),
                 ],
               ),
-              Text('۴ دسته فعال', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blue)),
+              Text('۴ دسته فعال',
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blue)),
             ],
           ),
           const SizedBox(height: 24),
@@ -346,7 +492,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       return PieChartSectionData(
                         color: Color(item['color']),
                         value: item['percent'].toDouble(),
-                        title: '', // تایتل داخل نمودار نشان داده نمی‌شود تا شلوغ نشود
+                        title:
+                            '', // تایتل داخل نمودار نشان داده نمی‌شود تا شلوغ نشود
                         radius: 16, // ضخامت حلقه
                       );
                     }).toList(),
@@ -356,8 +503,14 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('${controller.completedTasks}', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
-                      const Text('تسک تکمیل‌شده', style: TextStyle(fontSize: 10, color: AppColors.textMutedLight)),
+                      Text('${controller.completedTasks}',
+                          style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: context.appTextColor)),
+                      Text('تسک تکمیل‌شده',
+                          style: TextStyle(
+                              fontSize: 10, color: context.appMutedTextColor)),
                     ],
                   ),
                 )
@@ -381,25 +534,44 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
               final item = controller.categoryStats[index];
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: AppColors.backgroundLight, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(
+                    color: context.appBackgroundColor,
+                    borderRadius: BorderRadius.circular(16)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
-                        Container(width: 12, height: 12, decoration: BoxDecoration(color: Color(item['color']), shape: BoxShape.circle)),
+                        Container(
+                            width: 12,
+                            height: 12,
+                            decoration: BoxDecoration(
+                                color: Color(item['color']),
+                                shape: BoxShape.circle)),
                         const SizedBox(width: 8),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(item['title'], style: const TextStyle(fontSize: 11, color: AppColors.textMainLight, fontWeight: FontWeight.bold), maxLines: 1),
-                            Text('${item['tasks']} تسک', style: const TextStyle(fontSize: 9, color: AppColors.textMutedLight)),
+                            Text(item['title'],
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    color: context.appTextColor,
+                                    fontWeight: FontWeight.bold),
+                                maxLines: 1),
+                            Text('${item['tasks']} تسک',
+                                style: TextStyle(
+                                    fontSize: 9,
+                                    color: context.appMutedTextColor)),
                           ],
                         ),
                       ],
                     ),
-                    Text('${item['percent']}٪', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(item['color']))),
+                    Text('${item['percent']}٪',
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Color(item['color']))),
                   ],
                 ),
               );
@@ -413,35 +585,60 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // =====================================
   // ۵. بینش‌های هوشمند تیک‌دان
   // =====================================
-  Widget _buildSmartInsights() {
+  Widget _buildSmartInsights(BuildContext context) {
     return Column(
       children: [
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('بینش‌های هوشمند تیک‌دان', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
+            Text('بینش‌های هوشمند تیک‌دان',
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: context.appTextColor)),
             Icon(Icons.auto_awesome_rounded, color: AppColors.primary),
           ],
         ),
         const SizedBox(height: 16),
-        _buildInsightCard(Icons.light_mode_rounded, 'پربازده‌ترین بازه زمانی', 'صبح‌ها بین ساعت ۹ تا ۱۲ بیشترین تمرکز را دارید.', Colors.amber),
+        _buildInsightCard(
+            context,
+            Icons.light_mode_rounded,
+            'پربازده‌ترین بازه زمانی',
+            'صبح‌ها بین ساعت ۹ تا ۱۲ بیشترین تمرکز را دارید.',
+            Colors.amber),
         const SizedBox(height: 12),
-        _buildInsightCard(Icons.timer_rounded, 'سرعت اجرای برنامه‌ها', 'میانگین ۴۵ دقیقه زمان برای تکمیل هر مأموریت.', Colors.blue),
+        _buildInsightCard(context, Icons.timer_rounded, 'سرعت اجرای برنامه‌ها',
+            'میانگین ۴۵ دقیقه زمان برای تکمیل هر مأموریت.', Colors.blue),
         const SizedBox(height: 12),
-        _buildInsightCard(Icons.workspace_premium_rounded, 'دسته‌بندی طلایی', 'پروژه‌های کاری با ۹۴٪ تحقق در صدر قرار دارد.', Colors.purple),
+        _buildInsightCard(
+            context,
+            Icons.workspace_premium_rounded,
+            'دسته‌بندی طلایی',
+            'پروژه‌های کاری با ۹۴٪ تحقق در صدر قرار دارد.',
+            Colors.purple),
       ],
     );
   }
 
-  Widget _buildInsightCard(IconData icon, String title, String desc, Color color) {
+  Widget _buildInsightCard(BuildContext context, IconData icon, String title,
+      String desc, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: AppColors.cardLight, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 8)]),
+      decoration: BoxDecoration(
+          color: context.appCardColor,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03), blurRadius: 8)
+          ]),
       child: Row(
         children: [
           Container(
-            width: 48, height: 48,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(16)),
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(16)),
             child: Icon(icon, color: color, size: 24),
           ),
           const SizedBox(width: 16),
@@ -449,9 +646,15 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.textMainLight)),
+                Text(title,
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: context.appTextColor)),
                 const SizedBox(height: 4),
-                Text(desc, style: const TextStyle(fontSize: 11, color: AppColors.textMutedLight)),
+                Text(desc,
+                    style: TextStyle(
+                        fontSize: 11, color: context.appMutedTextColor)),
               ],
             ),
           )
@@ -472,16 +675,26 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
           child: Container(
             height: 56,
             decoration: BoxDecoration(
-              gradient:  LinearGradient(colors: [AppColors.primary, AppColors.primary.withAlpha(50)]),
+              gradient: LinearGradient(
+                  colors: [AppColors.primary, AppColors.primary.withAlpha(50)]),
               borderRadius: BorderRadius.circular(16),
-              boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 16, offset: const Offset(0, 8))],
+              boxShadow: [
+                BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.3),
+                    blurRadius: 16,
+                    offset: const Offset(0, 8))
+              ],
             ),
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.ios_share_rounded, color: Colors.white, size: 20),
                 SizedBox(width: 8),
-                Text('اشتراک‌گذاری کارنامه موفقیت', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
+                Text('اشتراک‌گذاری کارنامه موفقیت',
+                    style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white)),
               ],
             ),
           ),
@@ -490,7 +703,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
         TextButton.icon(
           onPressed: () {},
           icon: const Icon(Icons.download_rounded, color: Colors.blue),
-          label: const Text('دریافت خروجی گزارش PDF', style: TextStyle(color: Colors.blue)),
+          label: const Text('دریافت خروجی گزارش PDF',
+              style: TextStyle(color: Colors.blue)),
         )
       ],
     );

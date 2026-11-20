@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 
 import '../../../../../core/values/colors.dart';
@@ -14,7 +15,7 @@ class QuickAddTask extends GetView<CategoryWorkspaceViewModel> {
         ThemeHelper.parsePrimaryColor(controller.category.value.theme);
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardLight,
+        color: context.appCardColor,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 10)
@@ -28,7 +29,7 @@ class QuickAddTask extends GetView<CategoryWorkspaceViewModel> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-                color: AppColors.backgroundLight,
+                color: context.appBackgroundColor,
                 borderRadius: BorderRadius.circular(14)),
             child: Icon(Icons.add_task_rounded, color: color, size: 20),
           ),

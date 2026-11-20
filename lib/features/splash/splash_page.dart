@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
@@ -37,7 +38,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: context.appBackgroundColor,
       body: Stack(
         children: [
           // ==========================================
@@ -108,22 +109,22 @@ class _SplashPageState extends State<SplashPage> {
                   const SizedBox(height: 32),
 
                   // تایپوگرافی نام اپلیکیشن
-                  const Text(
+                  Text(
                     'TickDone',
                     style: TextStyle(
                       fontSize: 38,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.textMainLight,
+                      color: context.appTextColor,
                       letterSpacing: 1.5,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     'تیک‌دان',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textMutedLight,
+                      color: context.appMutedTextColor,
                     ),
                   ),
                 ],
@@ -138,7 +139,7 @@ class _SplashPageState extends State<SplashPage> {
             duration: const Duration(milliseconds: 1200),
             curve: Curves.easeInExpo,
             opacity: _opacity,
-            child: const Align(
+            child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
                 padding: EdgeInsets.only(bottom: 48.0),
@@ -152,7 +153,7 @@ class _SplashPageState extends State<SplashPage> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.textMutedLight,
+                        color: context.appMutedTextColor,
                       ),
                     ),
                   ],

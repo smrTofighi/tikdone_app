@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/create_category_view_model.dart';
@@ -14,12 +15,12 @@ class LivePreviewCard extends StatelessWidget {
 
     return Column(
       children: [
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('پیش‌نمایش زنده کارت',
                 style:
-                    TextStyle(fontSize: 12, color: AppColors.textMutedLight)),
+                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           ],
         ),
         const SizedBox(height: 8),
@@ -34,7 +35,7 @@ class LivePreviewCard extends StatelessWidget {
             clipBehavior: Clip
                 .hardEdge, // برای جلوگیری از بیرون زدن هاله و نوار از گوشه‌های گرد
             decoration: BoxDecoration(
-              color: AppColors.cardLight,
+              color: context.appCardColor,
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
@@ -58,7 +59,8 @@ class LivePreviewCard extends StatelessWidget {
                       height: 120,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: color.withValues(alpha: 0.25), // شفافیت کمی بیشتر شد
+                        color: color.withValues(
+                            alpha: 0.25), // شفافیت کمی بیشتر شد
                       ),
                     ),
                   ),
@@ -101,10 +103,10 @@ class LivePreviewCard extends StatelessWidget {
                               children: [
                                 Text(
                                   title,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.textMainLight),
+                                      color: context.appTextColor),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -120,34 +122,34 @@ class LivePreviewCard extends StatelessWidget {
                                             color: color,
                                             shape: BoxShape.circle)),
                                     const SizedBox(width: 4),
-                                    const Text('۰ تسک فعال',
+                                    Text('۰ تسک فعال',
                                         style: TextStyle(
                                             fontSize: 11,
-                                            color: AppColors.textMutedLight)),
+                                            color: context.appMutedTextColor)),
                                     const SizedBox(width: 8),
                                   ],
                                 ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right_rounded,
-                              color: AppColors.textMutedLight),
+                          Icon(Icons.chevron_right_rounded,
+                              color: context.appMutedTextColor),
                         ],
                       ),
                       const SizedBox(height: 16),
                       // مینی پروگرس‌بار
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('میزان پیشرفت',
                               style: TextStyle(
                                   fontSize: 11,
-                                  color: AppColors.textMutedLight)),
+                                  color: context.appMutedTextColor)),
                           Text('۰٪',
                               style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: AppColors.textMainLight)),
+                                  color: context.appTextColor)),
                         ],
                       ),
                       const SizedBox(height: 6),

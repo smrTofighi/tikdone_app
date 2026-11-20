@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:tikdone_app/features/search/search_task_widget.dart';
 import '../../../core/styles/text_styles.dart';
-import '../../../core/values/colors.dart';
 import '../../../core/values/dimens.dart';
 
 class SearchView extends StatelessWidget {
@@ -12,9 +12,14 @@ class SearchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backGround,
+      backgroundColor: context.appBackgroundColor,
       appBar: AppBar(
-        title: const Text('جستجو', style: AppTextStyles.titleOfAppBar),
+        title: Text(
+          'جستجو',
+          style: AppTextStyles.titleOfAppBar.copyWith(
+            color: context.appTextColor,
+          ),
+        ),
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.transparent,
@@ -22,7 +27,7 @@ class SearchView extends StatelessWidget {
           onPressed: () {
             Get.back();
           },
-          color: Colors.black,
+          color: context.appTextColor,
           icon: Icon(
             FluentIcons.arrow_left_24_regular,
             size: 22,

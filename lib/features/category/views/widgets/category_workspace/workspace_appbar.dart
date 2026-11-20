@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
@@ -10,7 +11,6 @@ class WorkspaceAppBar extends GetView<CategoryWorkspaceViewModel> {
 
   @override
   Widget build(BuildContext context) {
-    
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
@@ -19,27 +19,30 @@ class WorkspaceAppBar extends GetView<CategoryWorkspaceViewModel> {
           Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.arrow_back_rounded,
-                    color: AppColors.textMainLight),
+                icon:
+                    Icon(Icons.arrow_back_rounded, color: context.appTextColor),
                 onPressed: () => Get.back(),
               ),
               Obx(
-                () =>  Container(
+                () => Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.cardLight.withValues(alpha: 0.7),
+                    color: context.appCardColor.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.circle, size: 8, color: ThemeHelper.parsePrimaryColor(controller.category.value.theme)),
+                      Icon(Icons.circle,
+                          size: 8,
+                          color: ThemeHelper.parsePrimaryColor(
+                              controller.category.value.theme)),
                       const SizedBox(width: 6),
-                      const Text('فضای اختصاصی',
+                      Text('فضای اختصاصی',
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.textMutedLight)),
+                              color: context.appMutedTextColor)),
                     ],
                   ),
                 ),
@@ -48,10 +51,12 @@ class WorkspaceAppBar extends GetView<CategoryWorkspaceViewModel> {
           ),
           // منوی ویرایش و حذف
           Obx(
-            () =>  PopupMenuButton<String>(
-              icon: Icon(Icons.more_vert_rounded, color: ThemeHelper.parsePrimaryColor(controller.category.value.theme)),
-              shape:
-                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            () => PopupMenuButton<String>(
+              icon: Icon(Icons.more_vert_rounded,
+                  color: ThemeHelper.parsePrimaryColor(
+                      controller.category.value.theme)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               onSelected: (value) {
                 if (value == 'edit') {
                   Get.toNamed(AppPages.createCategory,

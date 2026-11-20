@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
-import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/create_category_view_model.dart';
 
 class CreateCategoryHeader extends GetView<CreateCategoryViewModel> {
@@ -14,22 +14,20 @@ class CreateCategoryHeader extends GetView<CreateCategoryViewModel> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            icon: const Icon(Icons.close_rounded,
-                color: AppColors.textMutedLight),
+            icon: Icon(Icons.close_rounded, color: context.appMutedTextColor),
             onPressed: () => Get.back(),
           ),
-           Text(
+          Text(
             controller.isEditing ? 'ویرایش دسته‌بندی' : 'ساخت دسته‌بندی',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.textMainLight,
+              color: context.appTextColor,
             ),
           ),
           const SizedBox(width: 48), // برای وسط‌چین ماندن تایتل
         ],
       ),
     );
-    
   }
 }

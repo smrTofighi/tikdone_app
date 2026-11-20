@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/data/models/todo_model.dart';
@@ -52,7 +53,7 @@ class _TaskItemState extends State<TaskItem> {
       duration: const Duration(milliseconds: 300),
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: AppColors.cardLight.withValues(alpha: completed ? 0.4 : 1.0),
+        color: context.appCardColor.withValues(alpha: completed ? 0.4 : 1.0),
         borderRadius: BorderRadius.circular(16),
         boxShadow: isExpanded && !completed
             ? [
@@ -88,7 +89,7 @@ class _TaskItemState extends State<TaskItem> {
                       width: 24,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: completed ? color : AppColors.backgroundLight,
+                        color: completed ? color : context.appBackgroundColor,
                         borderRadius: BorderRadius.circular(8),
                         border: completed
                             ? null
@@ -115,8 +116,8 @@ class _TaskItemState extends State<TaskItem> {
                             fontWeight:
                                 completed ? FontWeight.normal : FontWeight.bold,
                             color: completed
-                                ? AppColors.textMutedLight
-                                : AppColors.textMainLight,
+                                ? context.appMutedTextColor
+                                : context.appTextColor,
                             decoration:
                                 completed ? TextDecoration.lineThrough : null,
                           ),
@@ -138,7 +139,7 @@ class _TaskItemState extends State<TaskItem> {
                                     : Icons.calendar_today_rounded,
                                 size: 11,
                                 color: completed
-                                    ? AppColors.textMutedLight
+                                    ? context.appMutedTextColor
                                     : color.withValues(alpha: 0.8),
                               ),
                               const SizedBox(width: 4),
@@ -148,7 +149,7 @@ class _TaskItemState extends State<TaskItem> {
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                   color: completed
-                                      ? AppColors.textMutedLight
+                                      ? context.appMutedTextColor
                                       : color.withValues(alpha: 0.8),
                                   decoration: completed
                                       ? TextDecoration.lineThrough
@@ -199,13 +200,13 @@ class _TaskItemState extends State<TaskItem> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Divider(height: 1, color: AppColors.backgroundLight),
+          Divider(height: 1, color: context.appBackgroundColor),
           const SizedBox(height: 12),
           if (widget.task.description!.isNotEmpty) ...[
             Text(
               widget.task.description ?? "توضیحاتی نوشته نشده است.",
-              style: const TextStyle(
-                  fontSize: 12, height: 1.5, color: AppColors.textMutedLight),
+              style: TextStyle(
+                  fontSize: 12, height: 1.5, color: context.appMutedTextColor),
             ),
             const SizedBox(height: 12),
           ],
@@ -252,7 +253,8 @@ class _TaskItemState extends State<TaskItem> {
                         size: 20, color: Colors.redAccent),
                     visualDensity: VisualDensity.compact,
                     onPressed: () {
-                      // TODO: صدا زدن متد حذف از ViewModel
+                      // اتصال به متد حذف تسک در کنترلر
+                      controller.deleteTask(widget.task);
                     },
                   ),
                 ],

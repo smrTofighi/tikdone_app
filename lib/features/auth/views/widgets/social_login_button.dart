@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 
 class SocialLoginButton extends StatelessWidget {
   final IconData icon;
@@ -18,8 +18,8 @@ class SocialLoginButton extends StatelessWidget {
     return ElevatedButton.icon(
       onPressed: () {},
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.backgroundLight,
-        foregroundColor: AppColors.textMainLight,
+        backgroundColor: context.appBackgroundColor,
+        foregroundColor: context.appTextColor,
         elevation: 0,
         padding: const EdgeInsets.symmetric(vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

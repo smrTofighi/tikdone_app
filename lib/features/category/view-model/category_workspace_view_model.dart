@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
@@ -187,20 +188,35 @@ class CategoryWorkspaceViewModel extends GetxController
   }
 
   void addTodoLocal(TodoModel newTodo) {
+    // ۱. آپدیت استیتِ دسته‌بندی به صورت زنده
     category.update((val) {
       if (val == null) return;
-
       val.activeTodos ??= [];
-
-      // ۱. اضافه کردن به لیست فعال‌های این دسته
       val.activeTodos!.insert(0, newTodo);
-
-      // ۲. اضافه شدن به تعداد کل (باعث افتِ طبیعیِ درصد پیشرفت میشه چون کار جدید اضافه شده)
       val.totalTodos += 1;
     });
 
-    // ۳. اضافه کردن به لیست اصلی برای رندر شدن در UI
+    // ۲. اضافه کردن تسک به لیست برای رندر شدن در UI
     allTasks.insert(0, newTodo);
+
+    // ۳. رفع باگ اول: اگر صفحه روی حالت "خالی" (Empty) بود،
+    // حالا که تسک داریم باید وضعیت صفحه را به "موفقیت" (Success) تغییر دهیم
+    if (status.isEmpty) {
+      change(allTasks, status: RxStatus.success());
+    }
+
+    // ۴. رفع باگ دوم: آپدیت آمار در صفحه اصلی دسته‌بندی‌ها
+    if (Get.isRegistered<CategoriesViewModel>()) {
+      final categoriesVM = Get.find<CategoriesViewModel>();
+      // پیدا کردن این دسته‌بندی در لیست صفحه اصلی
+      final index = categoriesVM.allCategories
+          .indexWhere((c) => c.id == category.value.id);
+      if (index != -1) {
+        // جایگزین کردن دیتای جدید و ارسال سیگنال رفرش به صفحه اصلی
+        categoriesVM.allCategories[index] = category.value;
+        categoriesVM.allCategories.refresh();
+      }
+    }
   }
 
   // آپدیت زنده تسکِ ویرایش شده در رابط کاربری
@@ -225,5 +241,113 @@ class CategoryWorkspaceViewModel extends GetxController
         if (i != -1) val.activeTodos![i] = updatedTask;
       }
     });
+  }
+
+  // ==========================================
+  // متدهای حذف تسک (Optimistic Delete)
+  // ==========================================
+  void deleteTask(TodoModel task) {
+    Get.defaultDialog(
+      title: 'حذف تسک',
+      titleStyle:
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
+      middleText: 'آیا از حذف "${task.title}" مطمئن هستید؟',
+      textConfirm: 'بله، حذف کن',
+      textCancel: 'انصراف',
+      confirmTextColor: Colors.white,
+      buttonColor: Colors.red,
+      cancelTextColor: Colors.black54,
+      onConfirm: () {
+        Get.back(); // بستن دیالوگ
+        _executeDeleteTask(task);
+      },
+    );
+  }
+
+  void _executeDeleteTask(TodoModel task) async {
+    // ۱. ذخیره وضعیت قبل برای رول‌بک (بازگشت) احتمالی در صورت قطعی اینترنت
+    final bool wasCompleted = task.completed;
+    final int previousIndex = allTasks.indexOf(task);
+
+    // ۲. حذف خوش‌بینانه از لیست اصلی UI
+    allTasks.removeWhere((t) => t.id == task.id);
+
+    // ۳. آپدیت مقادیر دسته‌بندی به صورت زنده
+    category.update((val) {
+      if (val == null) return;
+      val.totalTodos = (val.totalTodos > 0) ? val.totalTodos - 1 : 0;
+
+      if (wasCompleted) {
+        val.completedTodos =
+            (val.completedTodos > 0) ? val.completedTodos - 1 : 0;
+        val.unActiveTodos?.removeWhere((t) => t.id == task.id);
+      } else {
+        val.activeTodos?.removeWhere((t) => t.id == task.id);
+      }
+    });
+
+    // ۴. آپدیت زنده آمار در صفحه اصلی
+    _syncWithMainCategories();
+
+    // ۵. مدیریت حالت Empty (اگر آخرین تسک را پاک کردیم، صفحه باید پیام خالی بودن بدهد)
+    if (allTasks.isEmpty) {
+      change(allTasks, status: RxStatus.empty());
+    }
+
+    // ۶. ارسال درخواست واقعی به سرور در پس‌زمینه
+    final result = await _taskRepository.deleteTask(id: task.id);
+
+    result.fold(
+      (failure) {
+        // ۷. رول‌بک در صورت خطا
+        if (previousIndex != -1) {
+          allTasks.insert(previousIndex, task);
+        } else {
+          allTasks.add(task);
+        }
+
+        category.update((val) {
+          if (val == null) return;
+          val.totalTodos += 1;
+
+          if (wasCompleted) {
+            val.completedTodos += 1;
+            val.unActiveTodos?.add(task);
+          } else {
+            val.activeTodos?.add(task);
+          }
+        });
+
+        _syncWithMainCategories();
+
+        if (allTasks.isNotEmpty && status.isEmpty) {
+          change(allTasks, status: RxStatus.success());
+        }
+
+        Get.snackbar(
+          'خطا در حذف',
+          'ارتباط با سرور برقرار نشد و تسک برگردانده شد.',
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
+          colorText: Colors.white,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
+      (success) {
+        // عملیات کاملاً موفقیت‌آمیز بود و نیازی به کار اضافه نیست
+      },
+    );
+  }
+
+  // متد کمکی برای یکپارچه‌سازی وضعیت این دسته با صفحه اصلی (رفع باگ آپدیت نشدن)
+  void _syncWithMainCategories() {
+    if (Get.isRegistered<CategoriesViewModel>()) {
+      final categoriesVM = Get.find<CategoriesViewModel>();
+      final index = categoriesVM.allCategories
+          .indexWhere((c) => c.id == category.value.id);
+      if (index != -1) {
+        categoriesVM.allCategories[index] = category.value;
+        categoriesVM.allCategories.refresh();
+      }
+    }
   }
 }

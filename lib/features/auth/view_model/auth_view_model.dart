@@ -18,24 +18,26 @@ class AuthViewModel extends GetxController {
   }
   RxBool isLoading = RxBool(false);
   late Session userSession;
-  void checkSession() async {
+  Future<void> checkSession() async {
     var userId =
         await locator<StorageService>().getValue(StorageKey.userId) ?? '';
-    if (userId.isNotEmpty) {
-      var res = await _model.checkSession();
-      res.fold(
-        (failure) {
-          log(failure.message);
-        },
-        (session) {
-          userSession = session;
-        },
-      );
-      //Get.put(MainCategoryViewModel());
-      Get.offNamed(AppPages.main);
-    } else {
+        log(userId);
+    if (userId.isEmpty) {
       Get.offNamed(AppPages.auth);
+      return;
     }
+
+    final res = await _model.checkSession();
+    res.fold(
+      (failure) {
+        log(failure.message);
+        Get.offNamed(AppPages.auth);
+      },
+      (session) {
+        userSession = session;
+        Get.offNamed(AppPages.main);
+      },
+    );
   }
 
   void signUpUser({

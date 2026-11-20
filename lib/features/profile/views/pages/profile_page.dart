@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -18,9 +19,10 @@ class ProfilePage extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
+          title: Text(
             'حساب کاربری',
-            style: AppTextStyles.titleOfAppBar,
+            style: AppTextStyles.titleOfAppBar
+                .copyWith(color: context.appTextColor),
           ),
           centerTitle: true,
           elevation: 0,
@@ -29,7 +31,7 @@ class ProfilePage extends StatelessWidget {
             onPressed: () {
               Get.back();
             },
-            color: Colors.black,
+            color: context.appTextColor,
             icon: const Icon(
               FluentIcons.arrow_left_24_regular,
               size: 22,
@@ -141,7 +143,7 @@ class ProfileEmail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       email,
-      style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+      style: TextStyle(color: context.appMutedTextColor, fontSize: 14),
     );
   }
 }
@@ -156,8 +158,8 @@ class ProfileName extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       name,
-      style: const TextStyle(
-        color: Colors.black,
+      style: TextStyle(
+        color: context.appTextColor,
         fontSize: 18,
         fontWeight: FontWeight.bold,
       ),

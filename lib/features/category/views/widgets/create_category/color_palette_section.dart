@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/create_category_view_model.dart';
@@ -24,17 +25,17 @@ class ColorPaletteSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Column(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('رنگ اختصاصی',
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textMainLight)),
+                    color: context.appTextColor)),
             Text('هنگام ورود، هاله با این رنگ جان می‌گیرد',
                 style:
-                    TextStyle(fontSize: 11, color: AppColors.textMutedLight)),
+                    TextStyle(fontSize: 11, color: context.appMutedTextColor)),
           ],
         ),
         const SizedBox(height: 12),
