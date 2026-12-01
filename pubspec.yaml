@@ -20,9 +20,9 @@ dependencies:
   cupertino_icons: ^2.0.0
   expandable: ^5.0.1
   persian_datetime_picker: ^3.2.0
-  dropdown_button2: ^3.1.0
+  dropdown_button2: ^4.0.0
   flutter_screenutil: ^5.7.0
-  flutter_slidable: ^4.0.3
+  flutter_slidable: ^5.2.0
   toastification: ^3.2.0
   animated_bottom_navigation_bar: ^1.2.0
   dio: ^5.2.0+1
@@ -31,7 +31,7 @@ dependencies:
   device_preview: ^3.0.0
   encrypt: ^5.0.3
   gap: ^3.0.1
-  appwrite: ^27.0.0
+  appwrite: ^28.4.0
   flutter_animate: ^4.5.2
   get_it: ^9.3.0
   internet_connection_checker: ^3.0.1
@@ -43,6 +43,7 @@ dependencies:
   image_picker: ^1.1.2
   fluentui_system_icons: ^1.1.273
   shamsi_date: ^1.1.1
+  material_ui: ^1.11.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

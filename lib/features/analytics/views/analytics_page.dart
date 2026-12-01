@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:fl_chart/fl_chart.dart'; // پکیج رسم نمودار
@@ -182,7 +182,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                           decoration: BoxDecoration(
                               color: AppColors.primary.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(16)),
-                          child: const Row(
+                          child: Row(
                             children: [
                               Icon(Icons.trending_up_rounded,
                                   size: 14, color: AppColors.primary),
@@ -685,7 +685,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     offset: const Offset(0, 8))
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.ios_share_rounded, color: Colors.white, size: 20),

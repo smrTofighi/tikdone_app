@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
       darkTheme: darkTheme(), // تم تاریک
       themeMode: getInitialTheme(), // خواندن ایمن تم از استوریج در لحظه استارت
 
-      localizationsDelegates: const [
+      localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,

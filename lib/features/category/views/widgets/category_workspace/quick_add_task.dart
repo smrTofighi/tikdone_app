@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 
@@ -54,7 +54,7 @@ class QuickAddTask extends GetView<CategoryWorkspaceViewModel> {
                     colors: [color, color.withValues(alpha: 0.8)]),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(Icons.send_rounded, color: Colors.white, size: 16),
                 ],
