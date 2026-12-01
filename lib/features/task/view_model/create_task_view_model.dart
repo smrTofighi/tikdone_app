@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
-import '../../../data/models/todo_model.dart';
+import '../../../data/models/task_model.dart';
 import '../../category/view-model/category_workspace_view_model.dart';
 // import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 
@@ -29,14 +29,14 @@ class CreateTaskViewModel extends GetxController {
 
   // متغیرهای حالت ویرایش
   bool isEditing = false;
-  TodoModel? existingTask;
+  TaskModel? existingTask;
 
   @override
   void onInit() {
     super.onInit();
 
     // تشخیص حالت ویرایش و پر کردن تمام فیلدها
-    if (Get.arguments != null && Get.arguments is TodoModel) {
+    if (Get.arguments != null && Get.arguments is TaskModel) {
       isEditing = true;
       existingTask = Get.arguments;
 
@@ -194,7 +194,7 @@ class CreateTaskViewModel extends GetxController {
       result.fold(
         (failure) => Get.snackbar('خطا', failure.message),
         (document) {
-          final updatedTodo = TodoModel.fromJson(document.data);
+          final updatedTodo = TaskModel.fromJson(document.data);
           // کپی کردن وضعیت قبلی چک‌باکس چون در متد ویرایش تغییر نمی‌کند
           updatedTodo.completed = existingTask!.completed;
 
@@ -219,7 +219,7 @@ class CreateTaskViewModel extends GetxController {
       result.fold(
         (failure) => Get.snackbar('خطا', failure.message),
         (document) {
-          final newTodo = TodoModel.fromJson(document.data);
+          final newTodo = TaskModel.fromJson(document.data);
           if (Get.isRegistered<CategoryWorkspaceViewModel>()) {
             Get.find<CategoryWorkspaceViewModel>().addTodoLocal(newTodo);
           }

@@ -1,4 +1,4 @@
-class TodoModel {
+class TaskModel {
   String id;
   String categoryId;
   String userId;
@@ -9,7 +9,7 @@ class TodoModel {
   DateTime? dueDate; // جدید: تاریخ سررسید
   DateTime? remindAt; // جدید: ساعت یادآوری
 
-  TodoModel({
+  TaskModel({
     required this.id,
     required this.categoryId,
     required this.userId,
@@ -21,8 +21,8 @@ class TodoModel {
     this.remindAt,
   });
 
-  factory TodoModel.fromJson(Map<String, dynamic> json) {
-    return TodoModel(
+  factory TaskModel.fromJson(Map<String, dynamic> json) {
+    return TaskModel(
       id: json['id'] ?? json['\$id'] ?? '',
       categoryId: json['categoryId'] ?? '',
       userId: json['userId'] ?? '',

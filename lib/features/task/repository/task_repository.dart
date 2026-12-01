@@ -9,7 +9,7 @@ import 'package:tikdone_app/core/errors/failure.dart';
 import 'package:tikdone_app/core/errors/server_exception.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
-import 'package:tikdone_app/data/models/todo_model.dart';
+import 'package:tikdone_app/data/models/task_model.dart';
 import 'package:tikdone_app/data/providers/appwrite_provider.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 
@@ -63,7 +63,7 @@ class TaskRepository {
   // ==========================================
   // متد واکشی تسک‌های فقط امروز (برای صفحه خانه)
   // ==========================================
-  Future<Either<Failure, List<TodoModel>>> getTodayTasks() async {
+  Future<Either<Failure, List<TaskModel>>> getTodayTasks() async {
     try {
       if (await _connectionChecker.hasConnection) {
         final now = DateTime.now();
@@ -84,8 +84,8 @@ class TaskRepository {
           ],
         );
 
-        final List<TodoModel> tasks = response.documents
-            .map((doc) => TodoModel.fromJson(doc.data))
+        final List<TaskModel> tasks = response.documents
+            .map((doc) => TaskModel.fromJson(doc.data))
             .toList();
 
         return right(tasks);
@@ -128,7 +128,7 @@ class TaskRepository {
     }
   }
 
-  Future<Either<Failure, List<TodoModel>>> getTasksByCategory(
+  Future<Either<Failure, List<TaskModel>>> getTasksByCategory(
       String categoryId) async {
     try {
       if (await _connectionChecker.hasConnection) {
@@ -145,8 +145,8 @@ class TaskRepository {
         );
 
         // تبدیل دیتای خام (JSON) سرور به لیست مدل‌های دارت
-        final List<TodoModel> tasks = response.documents
-            .map((doc) => TodoModel.fromJson(doc.data))
+        final List<TaskModel> tasks = response.documents
+            .map((doc) => TaskModel.fromJson(doc.data))
             .toList();
 
         return right(tasks);

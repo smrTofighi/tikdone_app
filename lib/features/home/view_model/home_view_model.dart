@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:persian_datetime_picker/persian_datetime_picker.dart';
-import 'package:tikdone_app/data/models/todo_model.dart';
+import 'package:tikdone_app/data/models/task_model.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
-class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
+class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
   late TaskRepository _taskRepository;
 
   HomeViewModel() {
@@ -20,7 +20,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
       isCompletedExpanded.value = !isCompletedExpanded.value;
 
   // لیست زنده تسک‌های امروز
-  final RxList<TodoModel> todayTasks = <TodoModel>[].obs;
+  final RxList<TaskModel> todayTasks = <TaskModel>[].obs;
 
   @override
   void onInit() {
@@ -28,11 +28,6 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
     fetchTodayTasks();
   }
 
-  // ==========================================
-  // فیلترها و اطلاعات محاسبه‌شونده (بدون نیاز به سرور)
-  // ==========================================
-
-  // ۱. خواندن نام کاربر مستقیماً از حافظه (کش لاگین)
   String get userName {
     if (Get.isRegistered<AuthViewModel>()) {
       final fullName = Get.find<AuthViewModel>().model.userModel.name;
@@ -41,33 +36,27 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
     return "کاربر";
   }
 
-  // ۲. تاریخ امروز (موقتاً میلادی، بعداً با shamsi_date تبدیل می‌کنیم)
   String get todayDate {
     final jalali = Jalali.now();
     final f = jalali.formatter;
-    return "امروز، ${f.d} ${f.mN}"; // خروجی: امروز، ۱۸ اردیبهشت
+    return "امروز، ${f.d} ${f.mN}"; 
   }
-
-  // ۳. خواندن دسته‌بندی‌ها مستقیماً از رم (بدون ریکوئست جدید)
   List<CategoryModel> get topCategories {
     if (Get.isRegistered<CategoriesViewModel>()) {
       final cats = Get.find<CategoriesViewModel>().allCategories.toList();
-      // مرتب‌سازی: دسته‌هایی که تسک فعال بیشتری دارند اول باشند
       cats.sort((a, b) => b.activeTasks.compareTo(a.activeTasks));
-      return cats.take(4).toList(); // نمایش حداکثر ۴ دسته برتر
+      return cats.take(3).toList(); 
     }
     return [];
   }
 
-  // ۴. فیلتر کردن تسک‌های ناتمام امروز و مرتب‌سازی بر اساس اولویت
-  List<TodoModel> get pendingTasks {
+  List<TaskModel> get pendingTasks {
     final pending = todayTasks.where((t) => !t.completed).toList();
     pending.sort((a, b) => b.priority.compareTo(a.priority));
     return pending;
   }
 
-  // ۵. فیلتر تسک‌های تکمیل‌شده امروز
-  List<TodoModel> get completedTasks =>
+  List<TaskModel> get completedTasks =>
       todayTasks.where((t) => t.completed).toList();
 
   int get completedTasksCount => completedTasks.length;
@@ -77,9 +66,6 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
       totalTasksCount == 0 ? 0 : completedTasksCount / totalTasksCount;
   int get progressPercentInt => (progressPercent * 100).toInt();
 
-  // ==========================================
-  // متد واکشی اطلاعات از سرور
-  // ==========================================
   void fetchTodayTasks() async {
     change(null, status: RxStatus.loading());
 
@@ -97,28 +83,23 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
       },
     );
   }
-  // ==========================================
-  // متد تغییر وضعیت تسک در صفحه خانه
-  // ==========================================
-  void toggleTaskStatus(TodoModel task) async {
+
+  void toggleTaskStatus(TaskModel task) async {
     final bool originalStatus = task.completed;
     final int previousIndex = todayTasks.indexOf(task);
 
-    // ۱. آپدیت خوش‌بینانه در حافظه لوکال
-    todayTasks.remove(task); // حذف موقت
-    task.completed = !originalStatus; // تغییر وضعیت
-    todayTasks.insert(previousIndex != -1 ? previousIndex : 0,
-        task); // برگرداندن به لیست با وضعیت جدید
 
-    // رفرش کردن لیست برای اعمال تغییرات در UI
+    todayTasks.remove(task); 
+    task.completed = !originalStatus;
+    todayTasks.insert(previousIndex != -1 ? previousIndex : 0,
+        task); 
+
     todayTasks.refresh();
 
-    // اگر صفحه اصلی دسته‌بندی‌ها باز باشه، اونجا هم باید آپدیت بشه
     if (Get.isRegistered<CategoriesViewModel>()) {
       // ... (منطق آپدیت متقاطع، فعلا ساده‌سازی میکنیم)
     }
 
-    // ۲. ارسال درخواست به سرور
     final result = await _taskRepository.updateCompleted(
       id: task.id,
       completed: task.completed,
@@ -126,7 +107,6 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
 
     result.fold(
       (failure) {
-        // ۳. در صورت خطا (مثلا قطعی اینترنت)، تغییرات رو برمی‌گردونیم
         todayTasks.remove(task);
         task.completed = originalStatus;
         todayTasks.insert(previousIndex != -1 ? previousIndex : 0, task);
@@ -141,7 +121,6 @@ class HomeViewModel extends GetxController with StateMixin<List<TodoModel>> {
         );
       },
       (success) {
-        // موفقیت‌آمیز
       },
     );
   }

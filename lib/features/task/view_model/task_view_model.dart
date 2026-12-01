@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
-import 'package:tikdone_app/data/models/todo_model.dart';
+import 'package:tikdone_app/data/models/task_model.dart';
 
 import '../repository/task_repository.dart';
 
@@ -15,14 +15,14 @@ class TaskViewModel extends GetxController {
   final TextEditingController descEditingController = TextEditingController();
   late TaskRepository _model;
   int todoIndex = 0;
-  late TodoModel todoModel;
+  late TaskModel todoModel;
   TaskRepository get model => _model;
 
   TaskViewModel() {
     _model = TaskRepository();
   }
 
-  void deleteTodo(TodoModel todo) async {
+  void deleteTodo(TaskModel todo) async {
     isLoadingUpdate(true);
 
   }
@@ -44,7 +44,7 @@ class TaskViewModel extends GetxController {
     update();
   }
 
-  void setTodo(TodoModel todo, int index) {
+  void setTodo(TaskModel todo, int index) {
     todoModel = todo;
     todoIndex = index;
     todoEditingController.text = todoModel.title;

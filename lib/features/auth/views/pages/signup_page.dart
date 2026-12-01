@@ -6,7 +6,7 @@ import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/values/strings.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
-import 'package:tikdone_app/features/main/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/loading.dart';
 import 'package:validators/validators.dart';
 
 class SignUpPage extends StatefulWidget {

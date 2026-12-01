@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
-import 'package:tikdone_app/data/models/todo_model.dart';
+import 'package:tikdone_app/data/models/task_model.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 
 import '../../../../../core/values/colors.dart';
 
 class TaskItem extends StatefulWidget {
-  final TodoModel task;
+  final TaskModel task;
   const TaskItem({super.key, required this.task});
 
   @override

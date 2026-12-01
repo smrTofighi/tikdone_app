@@ -5,7 +5,7 @@ import 'package:tikdone_app/features/category/view-model/categories_view_model.d
 import 'package:tikdone_app/features/category/views/widgets/categories/categories_appbar.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/categories_searchbar.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/category_card.dart';
-import 'package:tikdone_app/features/main/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/loading.dart';
 
 import '../widgets/categories/category_state_empty.dart';
 import '../widgets/categories/summary_ribbon.dart';

@@ -26,7 +26,7 @@ ThemeMode getInitialTheme() {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GetStorage.init(); // صبر کردن برای لود کامل استوریج
+  await GetStorage.init();
   setUpLocator();
   runApp(
     const MyApp(),
@@ -41,14 +41,9 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'ToDo Infinity',
       debugShowCheckedModeBanner: false,
-
-      // =====================================
-      // تنظیمات هسته تم‌ها
-      // =====================================
-      theme: lightTheme(), // تم روشن
-      darkTheme: darkTheme(), // تم تاریک
-      themeMode: getInitialTheme(), // خواندن ایمن تم از استوریج در لحظه استارت
-
+      theme: lightTheme(), 
+      darkTheme: darkTheme(), 
+      themeMode: getInitialTheme(),
       localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

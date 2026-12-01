@@ -24,17 +24,12 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: context.appBackgroundColor,
-        // ExtendBody باعث می‌شود محتوای صفحه زیر نوار شیشه‌ای پایین هم برود
-        extendBody: true,
-        body: Obx(() => pages[controller.selectedIndex.value]),
-
-        // قرار دادن نوار سفارشی ما در پایین صفحه
-        bottomNavigationBar: const GlassmorphicBottomNav(),
-      ),
+    return Scaffold(
+      backgroundColor: context.appBackgroundColor,
+      extendBody: true,
+      body: Obx(() => pages[controller.selectedIndex.value]),
+    
+      bottomNavigationBar: const GlassmorphicBottomNav(),
     );
   }
 }

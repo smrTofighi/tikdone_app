@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/auth/view_model/auth_view_model.dart';
 import 'package:tikdone_app/gen/assets.gen.dart';
-import '../main/widgets/loading.dart';
+import '../../core/widgets/loading.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

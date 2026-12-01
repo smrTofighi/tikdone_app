@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.todo_infinity_app"
+    namespace = "com.vornacode.tikdone"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.todo_infinity_app"
+        applicationId = "com.vornacode.tikdone"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

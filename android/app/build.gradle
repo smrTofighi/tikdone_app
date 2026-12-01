@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace = "com.example.todo_infinity_app" // در صورت نیاز به com.vornacode.tikdone تغییر دهید
+    namespace = "com.vornacode.tikdone" // در صورت نیاز به com.vornacode.tikdone تغییر دهید
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -38,7 +38,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.todo_infinity_app" // در صورت نیاز به com.vornacode.tikdone تغییر دهید
+        applicationId = "com.vornacode.tikdone" // در صورت نیاز به com.vornacode.tikdone تغییر دهید
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()

@@ -1,5 +1,5 @@
 class Failure {
   final String message;
 
-  Failure([this.message = "Enternal error server"]);
+  Failure([this.message = "خطای داخلی سرور"]);
  }

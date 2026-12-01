@@ -8,7 +8,7 @@ import 'package:tikdone_app/features/category/views/widgets/create_category/crea
 import 'package:tikdone_app/features/category/views/widgets/create_category/dynamic_background_glow.dart';
 import 'package:tikdone_app/features/category/views/widgets/create_category/list_preview_card.dart';
 import 'package:tikdone_app/features/category/views/widgets/create_category/toggle_section.dart';
-import 'package:tikdone_app/features/main/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/loading.dart';
 
 import '../../../../core/values/icons.dart';
 

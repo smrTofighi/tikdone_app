@@ -4,22 +4,22 @@ import 'package:tikdone_app/features/category/view-model/categories_view_model.d
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
-import '../../../data/models/todo_model.dart';
+import '../../../data/models/task_model.dart';
 // import 'package:tikdone_app/data/models/todo_model.dart'; // مدل تسک‌های شما
 
 class CategoryWorkspaceViewModel extends GetxController
-    with StateMixin<List<TodoModel>> {
+    with StateMixin<List<TaskModel>> {
   late TaskRepository _taskRepository;
   TaskRepository get taskRepository => _taskRepository;
   CategoryWorkspaceViewModel() {
     _taskRepository = TaskRepository();
   }
   // استخراج تسک‌ها بر اساس فیلتر انتخاب شده
-  final RxList<TodoModel> allTasks = <TodoModel>[].obs;
+  final RxList<TaskModel> allTasks = <TaskModel>[].obs;
 
   // استخراج تسک‌ها بر اساس فیلتر انتخاب شده همراه با مرتب‌سازی هوشمند
-  List<TodoModel> get filteredTasks {
-    List<TodoModel> result;
+  List<TaskModel> get filteredTasks {
+    List<TaskModel> result;
 
     if (activeFilter.value == 'in_progress') {
       // فقط تسک‌های ناتمام
@@ -105,7 +105,7 @@ class CategoryWorkspaceViewModel extends GetxController
   }
 
 // تغییر وضعیت تسک (Optimistic Update)
-  void toggleTaskStatus(TodoModel task) async {
+  void toggleTaskStatus(TaskModel task) async {
     // ۱. ذخیره وضعیت قبلی برای حالت خطا (Rollback)
     final bool originalStatus = task.completed;
 
@@ -187,7 +187,7 @@ class CategoryWorkspaceViewModel extends GetxController
     );
   }
 
-  void addTodoLocal(TodoModel newTodo) {
+  void addTodoLocal(TaskModel newTodo) {
     // ۱. آپدیت استیتِ دسته‌بندی به صورت زنده
     category.update((val) {
       if (val == null) return;
@@ -220,7 +220,7 @@ class CategoryWorkspaceViewModel extends GetxController
   }
 
   // آپدیت زنده تسکِ ویرایش شده در رابط کاربری
-  void updateTodoLocal(TodoModel updatedTask) {
+  void updateTodoLocal(TaskModel updatedTask) {
     // ۱. آپدیت در لیست اصلی (برای رندر شدن سریع در UI)
     final index = allTasks.indexWhere((t) => t.id == updatedTask.id);
     if (index != -1) {
@@ -246,7 +246,7 @@ class CategoryWorkspaceViewModel extends GetxController
   // ==========================================
   // متدهای حذف تسک (Optimistic Delete)
   // ==========================================
-  void deleteTask(TodoModel task) {
+  void deleteTask(TaskModel task) {
     Get.defaultDialog(
       title: 'حذف تسک',
       titleStyle:
@@ -264,7 +264,7 @@ class CategoryWorkspaceViewModel extends GetxController
     );
   }
 
-  void _executeDeleteTask(TodoModel task) async {
+  void _executeDeleteTask(TaskModel task) async {
     // ۱. ذخیره وضعیت قبل برای رول‌بک (بازگشت) احتمالی در صورت قطعی اینترنت
     final bool wasCompleted = task.completed;
     final int previousIndex = allTasks.indexOf(task);
