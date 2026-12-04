@@ -70,12 +70,14 @@ class GreetingBanner extends GetView<HomeViewModel> {
       children: [
         Row(
           children: [
-            Text(
-              'سلام، ${controller.userName} عزیز',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: context.appTextColor,
+            Obx(
+              () => Text(
+                'سلام، ${controller.userName} عزیز',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: context.appTextColor,
+                ),
               ),
             ),
             const SizedBox(width: 6),

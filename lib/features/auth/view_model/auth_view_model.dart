@@ -8,6 +8,7 @@ import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 import 'package:tikdone_app/core/utils/custom_snackbar.dart';
+import 'package:tikdone_app/data/models/user_model.dart';
 import 'package:tikdone_app/features/auth/model/auth_model.dart';
 
 class AuthViewModel extends GetxController {
@@ -17,7 +18,14 @@ class AuthViewModel extends GetxController {
     _model = AuthModel();
   }
   RxBool isLoading = RxBool(false);
+  final Rxn<UserModel> currentUser = Rxn<UserModel>();
   late Session userSession;
+
+  void updateCurrentUser(UserModel updatedUser) {
+    _model.userModel = updatedUser;
+    currentUser.value = updatedUser;
+  }
+
   Future<void> checkSession() async {
     var userId =
         await locator<StorageService>().getValue(StorageKey.userId) ?? '';
@@ -35,6 +43,7 @@ class AuthViewModel extends GetxController {
       },
       (session) {
         userSession = session;
+        currentUser.value = _model.userModel;
         Get.offNamed(AppPages.main);
       },
     );
@@ -84,9 +93,10 @@ class AuthViewModel extends GetxController {
       },
       (session) {
         isLoading(false);
+        userSession = session;
+        currentUser.value = _model.userModel;
         Get.offNamed(AppPages.main);
         CustomSnackbar.showSuccess(context, session.userId);
-        userSession = session;
       },
     );
   }

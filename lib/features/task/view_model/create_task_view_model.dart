@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/core/locator/locator.dart';
+import 'package:tikdone_app/data/services/notification_service.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
@@ -70,24 +72,22 @@ class CreateTaskViewModel extends GetxController {
     }
   }
 
-
   void selectCategory(String id) => selectedCategoryId.value = id;
   void selectPriority(int level) => priorityLevel.value = level;
   void toggleReminder(bool val) {
     if (val && (!pickDateEnabled.value || dueDate.value == null)) {
       // اگر کاربر خواست یادآور رو روشن کنه ولی تاریخی نبود، جلوش رو می‌گیریم
-      Get.snackbar(
-          'توجه',
+      Get.snackbar('توجه',
           'برای تنظیم یادآور، ابتدا باید "موعد انجام تسک" را فعال کنید.',
           backgroundColor: Colors.orange.withValues(alpha: 0.9),
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,
-          margin: const EdgeInsets.all(16)
-      );
+          margin: const EdgeInsets.all(16));
       return; // توقف عملیات، سوییچ روشن نمیشه
     }
     reminderEnabled.value = val;
   }
+
   void selectReminderPreset(String preset) => reminderPreset.value = preset;
   void togglePickDate(bool val) {
     pickDateEnabled.value = val;
@@ -97,7 +97,8 @@ class CreateTaskViewModel extends GetxController {
       toggleReminder(false);
       clearDate();
     }
-  }  // تنظیم روی امروز
+  } // تنظیم روی امروز
+
   void setDateToday() {
     final now = DateTime.now();
     dueDate.value = DateTime(now.year, now.month, now.day, 23, 59);
@@ -118,10 +119,12 @@ class CreateTaskViewModel extends GetxController {
     final friday = now.add(Duration(days: daysToFriday));
     dueDate.value = DateTime(friday.year, friday.month, friday.day, 9, 0);
   }
+
   void clearDate() {
     dueDate.value = null;
     reminderEnabled.value = false; // اگر تاریخی نیست، یادآور هم بی‌معنی است
   }
+
   Future<void> pickDate(BuildContext context) async {
     // ۱. اول تاریخ را می‌گیریم
     final pickedDate = await showDatePicker(
@@ -161,6 +164,7 @@ class CreateTaskViewModel extends GetxController {
       }
     }
   }
+
   void saveTask() async {
     final title = titleController.text.trim();
     if (title.isEmpty) {
@@ -193,10 +197,22 @@ class CreateTaskViewModel extends GetxController {
 
       result.fold(
         (failure) => Get.snackbar('خطا', failure.message),
-        (document) {
+        (document) async {
           final updatedTodo = TaskModel.fromJson(document.data);
           // کپی کردن وضعیت قبلی چک‌باکس چون در متد ویرایش تغییر نمی‌کند
           updatedTodo.completed = existingTask!.completed;
+
+          final notifService = locator<NotificationService>();
+          await notifService
+              .cancelTaskNotification(updatedTodo.id); // لغو آلارم قبلی
+          if (finalRemindAt != null && !updatedTodo.completed) {
+            await notifService.scheduleTaskNotification(
+              taskId: updatedTodo.id,
+              title: updatedTodo.title,
+              body: updatedTodo.description ?? '',
+              scheduledTime: finalRemindAt,
+            );
+          }
 
           if (Get.isRegistered<CategoryWorkspaceViewModel>()) {
             Get.find<CategoryWorkspaceViewModel>().updateTodoLocal(updatedTodo);
@@ -218,8 +234,16 @@ class CreateTaskViewModel extends GetxController {
 
       result.fold(
         (failure) => Get.snackbar('خطا', failure.message),
-        (document) {
+        (document) async {
           final newTodo = TaskModel.fromJson(document.data);
+          if (finalRemindAt != null) {
+            await locator<NotificationService>().scheduleTaskNotification(
+              taskId: newTodo.id,
+              title: newTodo.title,
+              body: newTodo.description ?? '',
+              scheduledTime: finalRemindAt,
+            );
+          }
           if (Get.isRegistered<CategoryWorkspaceViewModel>()) {
             Get.find<CategoryWorkspaceViewModel>().addTodoLocal(newTodo);
           }

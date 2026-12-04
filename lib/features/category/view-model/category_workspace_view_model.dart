@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/core/locator/locator.dart';
+import 'package:tikdone_app/data/services/notification_service.dart';
+import 'package:tikdone_app/features/analytics/view_model/analytics_view_model.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
+import 'package:tikdone_app/features/home/view_model/home_view_model.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
@@ -9,10 +13,28 @@ import '../../../data/models/task_model.dart';
 
 class CategoryWorkspaceViewModel extends GetxController
     with StateMixin<List<TaskModel>> {
-  late TaskRepository _taskRepository;
+  late final TaskRepository _taskRepository;
+  final NotificationService? _notificationServiceOverride;
+  final CategoryModel? _initialCategory;
   TaskRepository get taskRepository => _taskRepository;
-  CategoryWorkspaceViewModel() {
-    _taskRepository = TaskRepository();
+
+  CategoryWorkspaceViewModel({
+    TaskRepository? taskRepository,
+    NotificationService? notificationService,
+    CategoryModel? initialCategory,
+  })  : _notificationServiceOverride = notificationService,
+        _initialCategory = initialCategory {
+    _taskRepository = taskRepository ?? TaskRepository();
+  }
+
+  NotificationService? get _notifService {
+    if (_notificationServiceOverride != null) {
+      return _notificationServiceOverride;
+    }
+    if (locator.isRegistered<NotificationService>()) {
+      return locator<NotificationService>();
+    }
+    return null;
   }
   // استخراج تسک‌ها بر اساس فیلتر انتخاب شده
   final RxList<TaskModel> allTasks = <TaskModel>[].obs;
@@ -55,7 +77,7 @@ class CategoryWorkspaceViewModel extends GetxController
   void onInit() {
     super.onInit();
     // دریافت دیتای پاس داده شده از صفحه قبل
-    final CategoryModel args = Get.arguments;
+    final CategoryModel args = _initialCategory ?? Get.arguments;
     category = args.obs;
 
     fetchCategoryTasks();
@@ -138,6 +160,8 @@ class CategoryWorkspaceViewModel extends GetxController
 
     // ۴. اعمال تغییرات در لیست تسک‌ها به صورت آنی
     allTasks.refresh();
+    _syncWithMainCategories();
+    _syncHomeTaskToggled(task);
 
     // ۵. ارسال درخواست واقعی به سرور در پس‌زمینه
     final result = await _taskRepository.updateCompleted(
@@ -150,7 +174,6 @@ class CategoryWorkspaceViewModel extends GetxController
       (failure) {
         // اگر سرور خطا داد (اینترنت قطع بود)، تغییرات را برمی‌گردانیم (Rollback)
         task.completed = originalStatus;
-
         category.update((val) {
           if (val == null) return;
           val.activeTodos ??= [];
@@ -171,6 +194,8 @@ class CategoryWorkspaceViewModel extends GetxController
         });
 
         allTasks.refresh();
+        _syncWithMainCategories();
+        _syncHomeTaskToggled(task);
 
         // نمایش اخطار به کاربر
         Get.snackbar(
@@ -182,7 +207,21 @@ class CategoryWorkspaceViewModel extends GetxController
         );
       },
       (success) {
-        // موفقیت‌آمیز بود
+        // مدیریت نوتیفیکیشن هنگام موفقیت تغییر وضعیت چک‌باکس
+        final notifService = _notifService;
+        if (notifService != null) {
+          if (task.completed) {
+            notifService.cancelTaskNotification(task.id);
+          } else if (task.remindAt != null) {
+            notifService.scheduleTaskNotification(
+              taskId: task.id,
+              title: task.title,
+              body: task.description ?? '',
+              scheduledTime: task.remindAt!,
+            );
+          }
+        }
+        _refreshAnalyticsIfActive();
       },
     );
   }
@@ -205,18 +244,10 @@ class CategoryWorkspaceViewModel extends GetxController
       change(allTasks, status: RxStatus.success());
     }
 
-    // ۴. رفع باگ دوم: آپدیت آمار در صفحه اصلی دسته‌بندی‌ها
-    if (Get.isRegistered<CategoriesViewModel>()) {
-      final categoriesVM = Get.find<CategoriesViewModel>();
-      // پیدا کردن این دسته‌بندی در لیست صفحه اصلی
-      final index = categoriesVM.allCategories
-          .indexWhere((c) => c.id == category.value.id);
-      if (index != -1) {
-        // جایگزین کردن دیتای جدید و ارسال سیگنال رفرش به صفحه اصلی
-        categoriesVM.allCategories[index] = category.value;
-        categoriesVM.allCategories.refresh();
-      }
-    }
+    // ۴. آپدیت آمار در صفحه اصلی دسته‌بندی‌ها، صفحه خانه و آنالیتیکس
+    _syncWithMainCategories();
+    _syncHomeTaskAdded(newTodo);
+    _refreshAnalyticsIfActive();
   }
 
   // آپدیت زنده تسکِ ویرایش شده در رابط کاربری
@@ -241,6 +272,10 @@ class CategoryWorkspaceViewModel extends GetxController
         if (i != -1) val.activeTodos![i] = updatedTask;
       }
     });
+
+    _syncWithMainCategories();
+    _syncHomeTaskUpdated(updatedTask);
+    _refreshAnalyticsIfActive();
   }
 
   // ==========================================
@@ -286,8 +321,9 @@ class CategoryWorkspaceViewModel extends GetxController
       }
     });
 
-    // ۴. آپدیت زنده آمار در صفحه اصلی
+    // ۴. آپدیت زنده آمار در صفحه اصلی و صفحه خانه
     _syncWithMainCategories();
+    _syncHomeTaskDeleted(task.id);
 
     // ۵. مدیریت حالت Empty (اگر آخرین تسک را پاک کردیم، صفحه باید پیام خالی بودن بدهد)
     if (allTasks.isEmpty) {
@@ -319,6 +355,7 @@ class CategoryWorkspaceViewModel extends GetxController
         });
 
         _syncWithMainCategories();
+        _syncHomeTaskAdded(task);
 
         if (allTasks.isNotEmpty && status.isEmpty) {
           change(allTasks, status: RxStatus.success());
@@ -333,12 +370,13 @@ class CategoryWorkspaceViewModel extends GetxController
         );
       },
       (success) {
-        // عملیات کاملاً موفقیت‌آمیز بود و نیازی به کار اضافه نیست
+        _notifService?.cancelTaskNotification(task.id);
+        _refreshAnalyticsIfActive();
       },
     );
   }
 
-  // متد کمکی برای یکپارچه‌سازی وضعیت این دسته با صفحه اصلی (رفع باگ آپدیت نشدن)
+  // متدهای کمکی برای یکپارچه‌سازی وضعیت با صفحه دسته‌بندی‌ها، صفحه خانه و آنالیتیکس
   void _syncWithMainCategories() {
     if (Get.isRegistered<CategoriesViewModel>()) {
       final categoriesVM = Get.find<CategoriesViewModel>();
@@ -348,6 +386,41 @@ class CategoryWorkspaceViewModel extends GetxController
         categoriesVM.allCategories[index] = category.value;
         categoriesVM.allCategories.refresh();
       }
+    }
+  }
+
+  void _syncHomeTaskAdded(TaskModel task) {
+    if (Get.isRegistered<HomeViewModel>() &&
+        !Get.isPrepared<HomeViewModel>()) {
+      Get.find<HomeViewModel>().syncTaskAdded(task);
+    }
+  }
+
+  void _syncHomeTaskUpdated(TaskModel task) {
+    if (Get.isRegistered<HomeViewModel>() &&
+        !Get.isPrepared<HomeViewModel>()) {
+      Get.find<HomeViewModel>().syncTaskUpdated(task);
+    }
+  }
+
+  void _syncHomeTaskToggled(TaskModel task) {
+    if (Get.isRegistered<HomeViewModel>() &&
+        !Get.isPrepared<HomeViewModel>()) {
+      Get.find<HomeViewModel>().syncTaskStatusToggled(task);
+    }
+  }
+
+  void _syncHomeTaskDeleted(String taskId) {
+    if (Get.isRegistered<HomeViewModel>() &&
+        !Get.isPrepared<HomeViewModel>()) {
+      Get.find<HomeViewModel>().syncTaskDeleted(taskId);
+    }
+  }
+
+  void _refreshAnalyticsIfActive() {
+    if (Get.isRegistered<AnalyticsViewModel>() &&
+        !Get.isPrepared<AnalyticsViewModel>()) {
+      Get.find<AnalyticsViewModel>().fetchAnalyticsData();
     }
   }
 }

@@ -5,6 +5,7 @@ class AppwriteProvider {
   Client client = Client();
   Account? account;
   Databases? databases;
+  Storage? storage;
 
   AppwriteProvider() {
     client
@@ -13,5 +14,6 @@ class AppwriteProvider {
         .setSelfSigned(status: true);
     account = Account(client);
     databases = Databases(client);
+    storage = Storage(client);
   }
 }

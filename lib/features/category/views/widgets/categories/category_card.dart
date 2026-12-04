@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
@@ -142,7 +141,7 @@ class CategoryCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Icon(Icons.chevron_left_rounded,
+                      Icon(Icons.chevron_right_rounded,
                           color: context.appMutedTextColor),
                     ],
                   ),

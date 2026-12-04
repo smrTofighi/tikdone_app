@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/data/models/task_model.dart';
 
 import '../../view_model/home_view_model.dart';
@@ -14,8 +15,6 @@ class ActiveTaskItem extends GetView<HomeViewModel> {
 
   @override
   Widget build(BuildContext context) {
-    const String catName = 'بدون دسته';
-    const Color catColor = Colors.grey;
     final String timeStr = formatTaskRemindTime(task.remindAt);
 
     return Container(
@@ -59,51 +58,30 @@ class ActiveTaskItem extends GetView<HomeViewModel> {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    const _TaskTag(text: catName, color: catColor),
-                    if (task.priority > 0)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.red.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.priority_high_rounded,
-                              size: 10,
-                              color: Colors.red,
-                            ),
-                            SizedBox(width: 2),
-                            Text(
-                              'فوری',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    Obx(() {
+                      final cat = controller.findCategoryById(task.categoryId);
+                      final String catName = cat?.title ?? 'بدون دسته';
+                      final Color catColor = cat != null
+                          ? ThemeHelper.parsePrimaryColor(cat.theme)
+                          : Colors.grey;
+                      return _TaskTag(text: catName, color: catColor);
+                    }),
+                    if (task.priority > 0) _PriorityTag(priority: task.priority),
                     if (timeStr.isNotEmpty)
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.schedule_rounded,
+                            Icons.notifications_active_rounded,
                             size: 12,
-                            color: context.appMutedTextColor,
+                            color: Colors.amber.shade700,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             timeStr,
                             style: TextStyle(
                               fontSize: 10,
+                              fontWeight: FontWeight.w600,
                               color: context.appMutedTextColor,
                             ),
                           ),
@@ -112,6 +90,67 @@ class ActiveTaskItem extends GetView<HomeViewModel> {
                   ],
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PriorityTag extends StatelessWidget {
+  final int priority;
+
+  const _PriorityTag({required this.priority});
+
+  String _label() {
+    switch (priority) {
+      case 1:
+        return 'فوری';
+      case 2:
+        return 'معمولی';
+      case 3:
+        return 'کم‌اهمیت';
+      default:
+        return 'فوری';
+    }
+  }
+
+  Color _color() {
+    switch (priority) {
+      case 1:
+        return Colors.red;
+      case 2:
+        return Colors.blue;
+      case 3:
+        return Colors.grey;
+      default:
+        return Colors.red;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String label = _label();
+    final Color color = _color();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.flag_rounded, size: 10, color: color),
+          const SizedBox(width: 2),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              color: color,
             ),
           ),
         ],

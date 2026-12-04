@@ -1,8 +1,7 @@
-import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/features/home/views/widgets/home_quick_add_task_sheet.dart';
 
 /// Empty-state view displayed when there are no tasks scheduled for today.
 class HomeEmptyState extends StatelessWidget {
@@ -34,7 +33,7 @@ class HomeEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: () => Get.toNamed(AppPages.createTask),
+            onPressed: () => HomeQuickAddTaskSheet.show(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(
