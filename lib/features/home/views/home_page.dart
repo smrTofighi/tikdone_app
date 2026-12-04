@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
@@ -31,9 +31,8 @@ class HomePage extends GetView<HomeViewModel> {
               const CategoriesSlider(),
               const SizedBox(height: 24),
 
-              // مدیریت لودینگ و خطا برای لیست تسک‌ها با controller.obx
               controller.obx(
-                (state) => const Column(
+                (state) => Column(
                   children: [
                     ActiveTasksSection(),
                     SizedBox(height: 24),
@@ -62,3 +61,4 @@ class HomePage extends GetView<HomeViewModel> {
     );
   }
 }
+ 

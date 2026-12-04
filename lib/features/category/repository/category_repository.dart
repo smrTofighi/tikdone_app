@@ -31,7 +31,7 @@ class CategoryRepository {
         );
         final todosResponse = await _appwriteProvider.databases!.listDocuments(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           queries: [
             Query.equal('categoryId', categoryId),
           ],
@@ -39,7 +39,7 @@ class CategoryRepository {
         for (var todo in todosResponse.documents) {
           await _appwriteProvider.databases!.deleteDocument(
             databaseId: AppwriteConfig.databaseId,
-            collectionId: AppwriteConfig.todoCollectionId,
+            collectionId: AppwriteConfig.taskCollectionId,
             documentId: todo.$id,
           );
         }
@@ -78,7 +78,7 @@ class CategoryRepository {
         DocumentList todoDocs =
             await _appwriteProvider.databases!.listDocuments(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           queries: [Query.equal('userId', userId)],
         );
 

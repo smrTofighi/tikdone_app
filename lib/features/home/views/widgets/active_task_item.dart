@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/data/models/task_model.dart';
 
@@ -70,7 +70,7 @@ class ActiveTaskItem extends GetView<HomeViewModel> {
                           color: Colors.red.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(

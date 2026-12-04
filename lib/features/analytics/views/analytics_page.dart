@@ -1,12 +1,12 @@
 import 'dart:ui';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
-import 'package:fl_chart/fl_chart.dart'; // پکیج رسم نمودار
+import 'package:fl_chart/fl_chart.dart';
 import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/widgets/loading.dart';
 
 import '../view_model/analytics_view_model.dart';
-// import 'package:tikdone_app/features/analytics/view-model/analytics_view_model.dart';
 
 class AnalyticsPage extends GetView<AnalyticsViewModel> {
   const AnalyticsPage({super.key});
@@ -16,30 +16,93 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
     return Scaffold(
       backgroundColor: context.appBackgroundColor,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.only(
+        child: RefreshIndicator(
+          color: AppColors.primary,
+          onRefresh: () => controller.fetchAnalyticsData(),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
+            padding: const EdgeInsets.only(
               left: 20,
               right: 20,
               top: 16,
-              bottom: 100), // فاصله برای باتم نویگیشن
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildHeader(context),
-              const SizedBox(height: 20),
-              _buildTimeRangeSelector(context),
-              const SizedBox(height: 24),
-              _buildHeroCard(context),
-              const SizedBox(height: 24),
-              _buildBarChartSection(context),
-              const SizedBox(height: 24),
-              _buildCategoryPieChart(context),
-              const SizedBox(height: 24),
-              _buildSmartInsights(context),
-              const SizedBox(height: 32),
-              _buildActionButtons(),
-            ],
+              bottom: 100,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildHeader(context),
+                const SizedBox(height: 20),
+                _buildTimeRangeSelector(context),
+                const SizedBox(height: 24),
+
+                // مدیریت وضعیت لودینگ، خطا و نمایش داده‌های واقعی
+                controller.obx(
+                  (state) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildHeroCard(context),
+                      const SizedBox(height: 24),
+                      _buildBarChartSection(context),
+                      const SizedBox(height: 24),
+                      _buildCategoryPieChart(context),
+                      const SizedBox(height: 24),
+                      _buildSmartInsights(context),
+                      const SizedBox(height: 32),
+                      _buildActionButtons(),
+                    ],
+                  ),
+                  onLoading: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 80.0),
+                    child: Center(child: Loading(color: AppColors.primary)),
+                  ),
+                  onError: (error) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 60.0),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.error_outline_rounded,
+                            size: 48, color: Colors.redAccent),
+                        const SizedBox(height: 12),
+                        Text(error ?? 'خطا در دریافت اطلاعات آماری',
+                            style: const TextStyle(color: Colors.redAccent)),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: () => controller.fetchAnalyticsData(),
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary),
+                          child: const Text('تلاش مجدد',
+                              style: TextStyle(color: Colors.white)),
+                        )
+                      ],
+                    ),
+                  ),
+                  onEmpty: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 80.0),
+                    child: Column(
+                      children: [
+                        const Text('📊', style: TextStyle(fontSize: 48)),
+                        const SizedBox(height: 16),
+                        Text(
+                          'هنوز آماری برای نمایش وجود ندارد!',
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: context.appTextColor),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'با ساخت و تکمیل اولین تسک‌ها، نمودارهای پیشرفتت اینجا ظاهر میشن.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: context.appMutedTextColor),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -61,18 +124,19 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: context.appTextColor)),
-            Text('گزارش هفتگی و ماهانه تکمیل اهداف',
+            Text('گزارش عملکرد و تکمیل اهداف شما',
                 style:
                     TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           ],
         ),
         Container(
           decoration: BoxDecoration(
-              color: context.appBackgroundColor,
-              borderRadius: BorderRadius.circular(20)),
+              color: context.appCardColor,
+              borderRadius: BorderRadius.circular(16)),
           child: IconButton(
-            icon: const Icon(Icons.tune_rounded, color: AppColors.primary),
-            onPressed: () {},
+            icon: const Icon(Icons.refresh_rounded, color: AppColors.primary),
+            onPressed: () => controller.fetchAnalyticsData(),
+            tooltip: 'به‌روزرسانی آمار',
           ),
         )
       ],
@@ -90,8 +154,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-          color: context.appBackgroundColor,
-          borderRadius: BorderRadius.circular(30)),
+          color: context.appCardColor, borderRadius: BorderRadius.circular(30)),
       child: Row(
         children: ranges.map((item) {
           return Expanded(
@@ -108,7 +171,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     gradient: isSelected
                         ? LinearGradient(colors: [
                             AppColors.primary,
-                            AppColors.primary.withAlpha(50)
+                            AppColors.primary.withValues(alpha: 0.7)
                           ])
                         : null,
                     borderRadius: BorderRadius.circular(24),
@@ -151,7 +214,6 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
       ),
       child: Stack(
         children: [
-          // هاله‌های نوری جذاب
           Positioned(
             top: -40,
             left: -40,
@@ -165,142 +227,158 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       color: AppColors.primary.withValues(alpha: 0.2))),
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Obx(() => Column(
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(16)),
-                          child: Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(16)),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.trending_up_rounded,
+                                      size: 14, color: AppColors.primary),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                      controller.compeletionRate >= 50
+                                          ? 'عملکرد فوق‌العاده!'
+                                          : 'ادامه بده، عالی پیش میری!',
+                                      style: const TextStyle(
+                                          fontSize: 10,
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.bold)),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text('${controller.compeletionRate.toInt()}٪',
+                                style: TextStyle(
+                                    fontSize: 36,
+                                    fontWeight: FontWeight.w900,
+                                    color: context.appTextColor)),
+                            Text(
+                                '${controller.completedTasks.value} تسک از ${controller.totalTasks.value} کل',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.appMutedTextColor)),
+                          ],
+                        ),
+
+                        // حلقه پروگرس واکنش‌گرا
+                        SizedBox(
+                          width: 90,
+                          height: 90,
+                          child: Stack(
+                            fit: StackFit.expand,
                             children: [
-                              Icon(Icons.trending_up_rounded,
-                                  size: 14, color: AppColors.primary),
-                              SizedBox(width: 4),
-                              Text('+۱۲٪ نسبت به هفته پیش',
-                                  style: TextStyle(
-                                      fontSize: 10,
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.bold)),
+                              CircularProgressIndicator(
+                                  value: 1.0,
+                                  strokeWidth: 8,
+                                  color: context.appBackgroundColor),
+                              TweenAnimationBuilder<double>(
+                                tween: Tween<double>(
+                                    begin: 0,
+                                    end: controller.compeletionRate / 100),
+                                duration: const Duration(milliseconds: 600),
+                                builder: (context, value, _) =>
+                                    CircularProgressIndicator(
+                                  value: value,
+                                  strokeWidth: 8,
+                                  color: AppColors.primary,
+                                  strokeCap: StrokeCap.round,
+                                ),
+                              ),
+                              const Center(
+                                  child: Icon(Icons.verified_rounded,
+                                      size: 32, color: AppColors.primary)),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Text('${controller.completionRate.toInt()}٪',
-                            style: TextStyle(
-                                fontSize: 36,
-                                fontWeight: FontWeight.w900,
-                                color: context.appTextColor)),
-                        Text(
-                            '${controller.completedTasks} تسک از ${controller.totalTasks} کل',
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: context.appMutedTextColor)),
                       ],
                     ),
+                    const SizedBox(height: 20),
 
-                    // حلقه پروگرس جذاب
-                    SizedBox(
-                      width: 90,
-                      height: 90,
-                      child: Stack(
-                        fit: StackFit.expand,
+                    // نوار آتش استریک
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [
+                          context.appBackgroundColor,
+                          context.appBackgroundColor.withValues(alpha: 0.5)
+                        ]),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CircularProgressIndicator(
-                              value: 1.0,
-                              strokeWidth: 8,
-                              color: context.appBackgroundColor),
-                          CircularProgressIndicator(
-                              value: controller.completionRate / 100,
-                              strokeWidth: 8,
-                              color: AppColors.primary,
-                              strokeCap: StrokeCap.round),
-                          const Center(
-                              child: Icon(Icons.verified_rounded,
-                                  size: 32, color: AppColors.primary)),
+                          Row(
+                            children: [
+                              Container(
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                    color: Colors.red.withValues(alpha: 0.15),
+                                    shape: BoxShape.circle),
+                                child: const Icon(
+                                    Icons.local_fire_department_rounded,
+                                    color: Colors.red,
+                                    size: 20),
+                              ),
+                              const SizedBox(width: 12),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                      '${controller.currentStreak.value} روز متوالی',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          color: context.appTextColor)),
+                                  Text(
+                                      controller.currentStreak.value > 0
+                                          ? 'عالی، روی دور افتادی! 🔥'
+                                          : 'امروز اولین تسک رو تیک بزن!',
+                                      style: TextStyle(
+                                          fontSize: 11,
+                                          color: context.appMutedTextColor)),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                                color: context.appCardColor,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: [
+                                  BoxShadow(
+                                      color:
+                                          Colors.black.withValues(alpha: 0.05),
+                                      blurRadius: 4)
+                                ]),
+                            child: Text('سطح ${controller.currentLevel.value}',
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amber)),
+                          ),
                         ],
                       ),
                     ),
                   ],
-                ),
-                const SizedBox(height: 20),
-
-                // نوار آتش استریک
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [
-                      context.appBackgroundColor,
-                      context.appBackgroundColor.withValues(alpha: 0.5)
-                    ]),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                                color: Colors.red.withValues(alpha: 0.15),
-                                shape: BoxShape.circle),
-                            child: const Icon(
-                                Icons.local_fire_department_rounded,
-                                color: Colors.red,
-                                size: 20),
-                          ),
-                          const SizedBox(width: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('${controller.currentStreak} روز متوالی',
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                      color: context.appTextColor)),
-                              Text('عالی، روی دور افتادی! 🔥',
-                                  style: TextStyle(
-                                      fontSize: 11,
-                                      color: context.appMutedTextColor)),
-                            ],
-                          ),
-                        ],
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                            color: context.appCardColor,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.05),
-                                  blurRadius: 4)
-                            ]),
-                        child: Text('سطح ${controller.currentLevel}',
-                            style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.amber)),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+                )),
           ),
         ],
       ),
@@ -320,124 +398,128 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
             BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)
           ]),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.bar_chart_rounded, color: AppColors.primary),
-                  SizedBox(width: 6),
-                  Text('فعالیت هفتگی',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: context.appTextColor)),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                    color: context.appBackgroundColor,
-                    borderRadius: BorderRadius.circular(12)),
-                child: Text('میانگین: ${controller.averageTasksPerDay} تسک',
-                    style: TextStyle(
-                        fontSize: 10, color: context.appMutedTextColor)),
-              )
-            ],
-          ),
-          const SizedBox(height: 24),
+      child: Obx(() {
+        final data = controller.weeklyData;
+        // پیدا کردن بیشترین مقدار برای تنظیم سقف نمودار و تشخیص روز پیک
+        double maxVal = data.isEmpty ? 5 : data.reduce((a, b) => a > b ? a : b);
+        double chartMaxY = maxVal < 5 ? 6 : maxVal + 2;
 
-          // استفاده از پکیج fl_chart
-          SizedBox(
-            height: 160,
-            child: BarChart(
-              BarChartData(
-                alignment: BarChartAlignment.spaceAround,
-                maxY: 12,
-                barTouchData:
-                    BarTouchData(enabled: false), // ساده‌سازی برای دیزاین
-                titlesData: FlTitlesData(
-                  show: true,
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (double value, TitleMeta meta) {
-                        const style = TextStyle(
-                            color: Colors.grey,
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.bar_chart_rounded,
+                        color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Text('توزیع روزهای هفته',
+                        style: TextStyle(
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            fontSize: 12);
-                        Widget text;
-                        switch (value.toInt()) {
-                          case 0:
-                            text = const Text('ش', style: style);
-                            break;
-                          case 1:
-                            text = const Text('ی', style: style);
-                            break;
-                          case 2:
-                            text = const Text('د', style: style);
-                            break;
-                          case 3:
-                            text = const Text('س',
-                                style: TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14));
-                            break; // روز پیک
-                          case 4:
-                            text = const Text('چ', style: style);
-                            break;
-                          case 5:
-                            text = const Text('پ', style: style);
-                            break;
-                          case 6:
-                            text = const Text('ج', style: style);
-                            break;
-                          default:
-                            text = const Text('', style: style);
-                            break;
-                        }
-                        return SideTitleWidget(meta: meta, child: text);
+                            color: context.appTextColor)),
+                  ],
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: context.appBackgroundColor,
+                      borderRadius: BorderRadius.circular(12)),
+                  child: Text(
+                      'میانگین: ${controller.averageTasksPerDay.value} تسک',
+                      style: TextStyle(
+                          fontSize: 10, color: context.appMutedTextColor)),
+                )
+              ],
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              height: 160,
+              child: BarChart(
+                BarChartData(
+                  alignment: BarChartAlignment.spaceAround,
+                  maxY: chartMaxY,
+                  barTouchData: BarTouchData(
+                    enabled: true,
+                    touchTooltipData: BarTouchTooltipData(
+                      getTooltipColor: (_) => AppColors.primary,
+                      getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                        return BarTooltipItem(
+                          '${rod.toY.toInt()} تسک',
+                          const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 11,
+                          ),
+                        );
                       },
                     ),
                   ),
-                  leftTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
-                  topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false)),
+                  titlesData: FlTitlesData(
+                    show: true,
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget: (double value, TitleMeta meta) {
+                          const days = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+                          int idx = value.toInt();
+                          if (idx < 0 || idx >= days.length)
+                            return const SizedBox();
+
+                          bool isPeakDay = maxVal > 0 && data[idx] == maxVal;
+                          return SideTitleWidget(
+                            meta: meta,
+                            child: Text(
+                              days[idx],
+                              style: TextStyle(
+                                color:
+                                    isPeakDay ? AppColors.primary : Colors.grey,
+                                fontWeight: FontWeight.bold,
+                                fontSize: isPeakDay ? 14 : 12,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    leftTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                    topTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                    rightTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                  ),
+                  gridData: const FlGridData(show: false),
+                  borderData: FlBorderData(show: false),
+                  barGroups: data.asMap().entries.map((e) {
+                    bool isPeak = maxVal > 0 && e.value == maxVal;
+                    return BarChartGroupData(
+                      x: e.key,
+                      barRods: [
+                        BarChartRodData(
+                          toY: e.value,
+                          color: isPeak
+                              ? AppColors.primary
+                              : AppColors.primary.withValues(alpha: 0.35),
+                          width: 16,
+                          borderRadius: BorderRadius.circular(8),
+                          backDrawRodData: BackgroundBarChartRodData(
+                            show: true,
+                            toY: chartMaxY,
+                            color: context.appBackgroundColor,
+                          ),
+                        )
+                      ],
+                    );
+                  }).toList(),
                 ),
-                gridData: const FlGridData(show: false),
-                borderData: FlBorderData(show: false),
-                barGroups: controller.weeklyData.asMap().entries.map((e) {
-                  return BarChartGroupData(
-                    x: e.key,
-                    barRods: [
-                      BarChartRodData(
-                        toY: e.value,
-                        color: e.value == 10
-                            ? AppColors.primary
-                            : context.appBackgroundColor, // روز پیک رنگی است
-                        width: 16,
-                        borderRadius: BorderRadius.circular(8),
-                        backDrawRodData: BackgroundBarChartRodData(
-                          show: true,
-                          toY: 12,
-                          color:
-                              context.appBackgroundColor.withValues(alpha: 0.3),
-                        ),
-                      )
-                    ],
-                  );
-                }).toList(),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 
@@ -454,131 +536,152 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
             BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04), blurRadius: 16)
           ]),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.pie_chart_rounded, color: AppColors.primary),
-                  SizedBox(width: 6),
-                  Text('تفکیک موضوعی دسته‌ها',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: context.appTextColor)),
-                ],
-              ),
-              Text('۴ دسته فعال',
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue)),
-            ],
-          ),
-          const SizedBox(height: 24),
+      child: Obx(() {
+        final stats = controller.categoryStats;
 
-          SizedBox(
-            height: 180,
-            child: Stack(
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                PieChart(
-                  PieChartData(
-                    sectionsSpace: 4,
-                    centerSpaceRadius: 60,
-                    startDegreeOffset: -90,
-                    sections: controller.categoryStats.map((item) {
-                      return PieChartSectionData(
-                        color: Color(item['color']),
-                        value: item['percent'].toDouble(),
-                        title:
-                            '', // تایتل داخل نمودار نشان داده نمی‌شود تا شلوغ نشود
-                        radius: 16, // ضخامت حلقه
-                      );
-                    }).toList(),
-                  ),
-                ),
-                Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('${controller.completedTasks}',
-                          style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: context.appTextColor)),
-                      Text('تسک تکمیل‌شده',
-                          style: TextStyle(
-                              fontSize: 10, color: context.appMutedTextColor)),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // لیست راهنما (Legends)
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 2.8,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-            ),
-            itemCount: controller.categoryStats.length,
-            itemBuilder: (context, index) {
-              final item = controller.categoryStats[index];
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                    color: context.appBackgroundColor,
-                    borderRadius: BorderRadius.circular(16)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                            width: 12,
-                            height: 12,
-                            decoration: BoxDecoration(
-                                color: Color(item['color']),
-                                shape: BoxShape.circle)),
-                        const SizedBox(width: 8),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(item['title'],
-                                style: TextStyle(
-                                    fontSize: 11,
-                                    color: context.appTextColor,
-                                    fontWeight: FontWeight.bold),
-                                maxLines: 1),
-                            Text('${item['tasks']} تسک',
-                                style: TextStyle(
-                                    fontSize: 9,
-                                    color: context.appMutedTextColor)),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Text('${item['percent']}٪',
+                    const Icon(Icons.pie_chart_rounded,
+                        color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Text('تفکیک موضوعی دسته‌ها',
                         style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(item['color']))),
+                            color: context.appTextColor)),
                   ],
                 ),
-              );
-            },
-          ),
-        ],
-      ),
+                Text('${stats.length} دسته فعال',
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue)),
+              ],
+            ),
+            const SizedBox(height: 24),
+            if (stats.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 32.0),
+                child: Text(
+                  'در این بازه زمانی تسکی برای نمایش وجود ندارد.',
+                  style:
+                      TextStyle(fontSize: 12, color: context.appMutedTextColor),
+                ),
+              )
+            else ...[
+              SizedBox(
+                height: 180,
+                child: Stack(
+                  children: [
+                    PieChart(
+                      PieChartData(
+                        sectionsSpace: 4,
+                        centerSpaceRadius: 60,
+                        startDegreeOffset: -90,
+                        sections: stats.map((item) {
+                          return PieChartSectionData(
+                            color: Color(item['color']),
+                            value: (item['percent'] as int).toDouble(),
+                            title: '',
+                            radius: 16,
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                    Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('${controller.totalTasks.value}',
+                              style: TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.bold,
+                                  color: context.appTextColor)),
+                          Text('کل تسک‌های بازه',
+                              style: TextStyle(
+                                  fontSize: 10,
+                                  color: context.appMutedTextColor)),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // لیست راهنما (Legends)
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 2.8,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                ),
+                itemCount: stats.length,
+                itemBuilder: (context, index) {
+                  final item = stats[index];
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                        color: context.appBackgroundColor,
+                        borderRadius: BorderRadius.circular(16)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: BoxDecoration(
+                                      color: Color(item['color']),
+                                      shape: BoxShape.circle)),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(item['title'],
+                                        style: TextStyle(
+                                            fontSize: 11,
+                                            color: context.appTextColor,
+                                            fontWeight: FontWeight.bold),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis),
+                                    Text('${item['tasks']} تسک',
+                                        style: TextStyle(
+                                            fontSize: 9,
+                                            color: context.appMutedTextColor)),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text('${item['percent']}٪',
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Color(item['color']))),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ]
+          ],
+        );
+      }),
     );
   }
 
@@ -586,38 +689,38 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
   // ۵. بینش‌های هوشمند تیک‌دان
   // =====================================
   Widget _buildSmartInsights(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Obx(() => Column(
           children: [
-            Text('بینش‌های هوشمند تیک‌دان',
-                style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: context.appTextColor)),
-            Icon(Icons.auto_awesome_rounded, color: AppColors.primary),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('بینش‌های هوشمند تیک‌دان',
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: context.appTextColor)),
+                const Icon(Icons.auto_awesome_rounded,
+                    color: AppColors.primary),
+              ],
+            ),
+            const SizedBox(height: 16),
+            _buildInsightCard(
+                context,
+                Icons.workspace_premium_rounded,
+                'دسته‌بندی طلایی شما',
+                'بخش «${controller.bestCategoryName.value}» با ${controller.bestCategoryPercent.value}٪ نرخ تکمیل در صدر قرار دارد.',
+                Colors.purple),
+            const SizedBox(height: 12),
+            _buildInsightCard(
+                context,
+                Icons.local_fire_department_rounded,
+                'تداوم و نظم روزانه',
+                controller.currentStreak.value > 0
+                    ? 'شما ${controller.currentStreak.value} روز متوالی است که تسک‌هایتان را پیش می‌برید.'
+                    : 'با تکمیل منظم کارهای روزانه، زنجیره موفقیت خود را بسازید.',
+                Colors.amber),
           ],
-        ),
-        const SizedBox(height: 16),
-        _buildInsightCard(
-            context,
-            Icons.light_mode_rounded,
-            'پربازده‌ترین بازه زمانی',
-            'صبح‌ها بین ساعت ۹ تا ۱۲ بیشترین تمرکز را دارید.',
-            Colors.amber),
-        const SizedBox(height: 12),
-        _buildInsightCard(context, Icons.timer_rounded, 'سرعت اجرای برنامه‌ها',
-            'میانگین ۴۵ دقیقه زمان برای تکمیل هر مأموریت.', Colors.blue),
-        const SizedBox(height: 12),
-        _buildInsightCard(
-            context,
-            Icons.workspace_premium_rounded,
-            'دسته‌بندی طلایی',
-            'پروژه‌های کاری با ۹۴٪ تحقق در صدر قرار دارد.',
-            Colors.purple),
-      ],
-    );
+        ));
   }
 
   Widget _buildInsightCard(BuildContext context, IconData icon, String title,
@@ -670,13 +773,21 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
     return Column(
       children: [
         InkWell(
-          onTap: () {},
+          onTap: () {
+            Get.snackbar(
+              'به‌زودی',
+              'قابلیت اشتراک‌گذاری تصویری کارنامه در نسخه بعدی اضافه می‌شود.',
+              snackPosition: SnackPosition.BOTTOM,
+            );
+          },
           borderRadius: BorderRadius.circular(16),
           child: Container(
             height: 56,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [AppColors.primary, AppColors.primary.withAlpha(50)]),
+              gradient: LinearGradient(colors: [
+                AppColors.primary,
+                AppColors.primary.withValues(alpha: 0.7)
+              ]),
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
@@ -699,13 +810,6 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        TextButton.icon(
-          onPressed: () {},
-          icon: const Icon(Icons.download_rounded, color: Colors.blue),
-          label: const Text('دریافت خروجی گزارش PDF',
-              style: TextStyle(color: Colors.blue)),
-        )
       ],
     );
   }

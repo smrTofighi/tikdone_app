@@ -1,4 +1,3 @@
-
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart';
 import 'package:fpdart/fpdart.dart';
@@ -34,7 +33,7 @@ class TaskRepository {
 
         Document document = await _appwrite.databases!.createDocument(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           documentId: documentId,
           data: {
             "userId": _storageService.getValue(StorageKey.userId),
@@ -73,7 +72,7 @@ class TaskRepository {
 
         final response = await _appwrite.databases!.listDocuments(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           queries: [
             Query.equal('userId', _storageService.getValue(StorageKey.userId)),
             // فقط تسک‌هایی که موعد انجامشان در بازه امروز است
@@ -109,7 +108,7 @@ class TaskRepository {
       if (await _connectionChecker.hasConnection) {
         final document = await _appwrite.databases!.updateDocument(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           documentId: id,
           data: {
             'completed': completed,
@@ -135,7 +134,7 @@ class TaskRepository {
         // دریافت داکیومنت‌ها از سرور بر اساس categoryId
         final response = await _appwrite.databases!.listDocuments(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           queries: [
             Query.equal('categoryId', categoryId),
             Query.equal('userId', _storageService.box.read(StorageKey.userId)),
@@ -177,7 +176,7 @@ class TaskRepository {
       if (await _connectionChecker.hasConnection) {
         final document = await _appwrite.databases!.updateDocument(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           documentId: id,
           data: {
             "title": title,
@@ -208,7 +207,7 @@ class TaskRepository {
       if (await _connectionChecker.hasConnection) {
         await _appwrite.databases!.deleteDocument(
           databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.todoCollectionId,
+          collectionId: AppwriteConfig.taskCollectionId,
           documentId: id,
         );
         return right(null);
@@ -217,6 +216,38 @@ class TaskRepository {
       }
     } on AppwriteException catch (e) {
       return left(Failure(e.message!));
+    } on ServerException catch (e) {
+      return left(Failure(e.message));
+    } catch (e) {
+      return left(Failure('خطای نامشخص: ${e.toString()}'));
+    }
+  }
+
+  Future<Either<Failure, List<TaskModel>>> getAllUserTasks() async {
+    try {
+      if (await _connectionChecker.hasConnection) {
+        final response = await _appwrite.databases!.listDocuments(
+            databaseId: AppwriteConfig.databaseId,
+            collectionId: AppwriteConfig.taskCollectionId,
+            queries: [
+              Query.equal(
+                  'userId',
+                  _storageService.box.read(StorageKey.userId) ??
+                      _storageService.getValue(StorageKey.userId)),
+              Query.limit(500),
+              Query.orderDesc('\$createdAt')
+            ]);
+
+        final List<TaskModel> tasks = response.documents
+            .map((doc) => TaskModel.fromJson(doc.data))
+            .toList();
+
+        return right(tasks);
+      } else {
+        return left(Failure('لطفاً اتصال اینترنت خود را بررسی کنید'));
+      }
+    } on AppwriteException catch (e) {
+      return left(Failure(e.message ?? 'خطای سرور'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {

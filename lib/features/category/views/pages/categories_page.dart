@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
@@ -6,7 +6,6 @@ import 'package:tikdone_app/features/category/views/widgets/categories/categorie
 import 'package:tikdone_app/features/category/views/widgets/categories/categories_searchbar.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/category_card.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
-
 import '../widgets/categories/category_state_empty.dart';
 import '../widgets/categories/summary_ribbon.dart';
 import '../widgets/categories/filter_pills.dart';

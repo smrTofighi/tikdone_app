@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/main/view_model/main_view_model.dart';
@@ -26,7 +26,7 @@ class CategoriesSlider extends GetView<HomeViewModel> {
                 Get.find<MainViewModel>().changePage(1);
               }
             },
-            child: const Row(
+            child: Row(
               children: [
                 Text(
                   'مشاهده همه',

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/gen/fonts.gen.dart';
 

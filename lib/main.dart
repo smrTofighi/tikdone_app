@@ -6,12 +6,9 @@ import 'package:tikdone_app/binding.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/routes/routes.dart';
-
-// ایمپورت کردن هر دو تم
 import 'core/themes/light_theme.dart';
 import 'core/themes/dark_theme.dart';
 
-// متد کمکی برای خواندن تم قبل از ران شدن اپ
 ThemeMode getInitialTheme() {
   final box = GetStorage();
   final savedTheme = box.read('themeMode') ?? 'light';
