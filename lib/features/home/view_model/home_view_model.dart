@@ -13,13 +13,11 @@ import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
   late final TaskRepository _taskRepository;
-  final NotificationService? _notificationServiceOverride;
+  late final NotificationService? _notificationServiceOverride;
 
-  HomeViewModel({
-    TaskRepository? taskRepository,
-    NotificationService? notificationService,
-  }) : _notificationServiceOverride = notificationService {
-    _taskRepository = taskRepository ?? TaskRepository();
+  HomeViewModel(){
+    _taskRepository = TaskRepository();
+    _notificationServiceOverride = locator<NotificationService>();
   }
 
   NotificationService? get _notifService {
@@ -31,8 +29,6 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
     }
     return null;
   }
-
-  // مدیریت باز و بسته شدن تسک‌های تکمیل شده
   final RxBool isCompletedExpanded = true.obs;
   void toggleCompleted() =>
       isCompletedExpanded.value = !isCompletedExpanded.value;
