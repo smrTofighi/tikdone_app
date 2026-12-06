@@ -19,8 +19,9 @@ class AuthCard extends StatefulWidget {
 }
 
 class _AuthCardState extends State<AuthCard> {
-  final AuthViewModel authVM = Get.put(AuthViewModel());
-  final RxBool isLogin = true.obs;
+  final AuthViewModel authVM = Get.isRegistered<AuthViewModel>()
+      ? Get.find<AuthViewModel>()
+      : Get.put(AuthViewModel());
 
   final RxBool isPasswordHidden = true.obs;
 
@@ -40,6 +41,15 @@ class _AuthCardState extends State<AuthCard> {
   final TextEditingController firstNameCtrl = TextEditingController();
 
   final TextEditingController lastNameCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    emailCtrl.dispose();
+    passCtrl.dispose();
+    firstNameCtrl.dispose();
+    lastNameCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,11 +74,10 @@ class _AuthCardState extends State<AuthCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TabSwitcher(isLogin: isLogin),
+              TabSwitcher(authVM: authVM),
               const SizedBox(height: 24),
               Obx(() {
-                // متغیر کمکی برای اطمینان از خوانده شدن RxBool
-                final loginMode = isLogin.value;
+                final loginMode = authVM.isLogin.value;
                 return AnimatedCrossFade(
                   firstChild: LoginForm(
                     authVM: authVM,
@@ -109,23 +118,14 @@ class _AuthCardState extends State<AuthCard> {
                 ],
               ),
               const SizedBox(height: 20),
-              Row(
-                children: [
-                  const Expanded(
-                    child: SocialLoginButton(
-                        icon: Icons.g_mobiledata_rounded,
-                        title: 'گوگل',
-                        iconColor: Colors.redAccent),
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(
-                    child: SocialLoginButton(
-                        icon: Icons.apple_rounded,
-                        title: 'اپل آیدی',
-                        iconColor: Colors.black),
-                  ),
-                ],
-              )
+              SocialLoginButton(
+                icon: Icons.g_mobiledata_rounded,
+                title: 'گوگل',
+                iconColor: Colors.redAccent,
+                isLoading: authVM.isGoogleLoading,
+                onTap: () => authVM.logInWithGoogle(context),
+              ),
+                  
             ],
           ),
         ),
@@ -135,8 +135,8 @@ class _AuthCardState extends State<AuthCard> {
 }
 
 class TabSwitcher extends StatelessWidget {
-  final RxBool isLogin;
-  const TabSwitcher({super.key, required this.isLogin});
+  final AuthViewModel authVM;
+  const TabSwitcher({super.key, required this.authVM});
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +149,7 @@ class TabSwitcher extends StatelessWidget {
       ),
       child: Obx(() {
         // متغیر کمکی برای اطمینان از خوانده شدن در GetX
-        final loginMode = isLogin.value;
+        final loginMode = authVM.isLogin.value;
         return Stack(
           children: [
             AnimatedAlign(
@@ -177,7 +177,7 @@ class TabSwitcher extends StatelessWidget {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => isLogin.value = true,
+                    onTap: () => authVM.setAuthMode(true),
                     behavior: HitTestBehavior.opaque,
                     child: Center(
                       child: Text(
@@ -196,7 +196,7 @@ class TabSwitcher extends StatelessWidget {
                 ),
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => isLogin.value = false,
+                    onTap: () => authVM.setAuthMode(false),
                     behavior: HitTestBehavior.opaque,
                     child: Center(
                       child: Text(

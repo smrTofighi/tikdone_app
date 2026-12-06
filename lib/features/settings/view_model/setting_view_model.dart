@@ -163,7 +163,7 @@ class SettingsViewModel extends GetxController {
                           }
                         },
                         (_) {
-                          Get.offAllNamed(AppPages.logIn);
+                          Get.offAllNamed(AppPages.auth);
                         },
                       );
                     },

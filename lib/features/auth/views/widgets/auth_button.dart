@@ -51,21 +51,13 @@ class AuthButton extends StatelessWidget {
                       child: CircularProgressIndicator(
                           color: Colors.white, strokeWidth: 2.5),
                     )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
+                  : Text(
                           text,
                           style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
                               fontWeight: FontWeight.bold),
                         ),
-                        const SizedBox(width: 8),
-                        const Icon(Icons.arrow_back_rounded,
-                            color: Colors.white, size: 20),
-                      ],
-                    ),
             ),
           ),
         ),

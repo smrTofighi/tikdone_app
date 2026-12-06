@@ -1,6 +1,8 @@
 import 'dart:developer';
 import 'package:appwrite/appwrite.dart';
+import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart';
+import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:tikdone_app/core/config/appwrite_config.dart';
@@ -43,31 +45,93 @@ class AuthModel {
           email: email,
           password: password,
         );
-        _storageService.setValue(StorageKey.userId, session.userId);
-        _storageService.setValue(StorageKey.sessionId, session.$id);
-        final String userId = session.userId;
-
-        // جستجو در جدول 'user' برای پیدا کردن تصویر پروفایل
-        final Document userDocument = await _appwrite.databases!.getDocument(
-          databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.userCollectionId, // جدول user
-          documentId: userId, // شناسه کاربر
-        );
-
-        final User user = await _appwrite.account!.get();
-        userModel = UserModel(
-            name: user.name,
-            email: user.email,
-            image: userDocument.data['profile_image']);
+        await _loadSessionAndUser(session);
         return right(session);
       } else {
         return left(Failure("Check Your Internet Connection"));
       }
     } on AppwriteException catch (e) {
-      return left(Failure(e.message!));
+      return left(Failure(e.message ?? "خطا در ورود"));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     }
+  }
+
+  /// Signs in the user with Google OAuth2 via Appwrite and loads/creates their profile.
+  Future<Either<Failure, Session>> logInWithGoogle() async {
+    try {
+      if (!await _connectionChecker.hasConnection) {
+        return left(Failure("Check Your Internet Connection"));
+      }
+
+      await _appwrite.account!.createOAuth2Session(
+        provider: OAuthProvider.google,
+      );
+
+      final Session session =
+          await _appwrite.account!.getSession(sessionId: "current");
+      await _loadSessionAndUser(session, createProfileIfMissing: true);
+      return right(session);
+    } on AppwriteException catch (e) {
+      return left(Failure(e.message ?? "خطا در ورود با گوگل"));
+    } on ServerException catch (e) {
+      return left(Failure(e.message));
+    } on PlatformException catch (e) {
+      if (e.code == 'CANCELED') {
+        return left(Failure("ورود با گوگل لغو شد"));
+      }
+      return left(Failure(e.message ?? "خطا در ورود با گوگل"));
+    } catch (e) {
+      return left(Failure("خطا در ورود با گوگل: ${e.toString()}"));
+    }
+  }
+
+  Future<void> _loadSessionAndUser(
+    Session session, {
+    bool createProfileIfMissing = false,
+  }) async {
+    _storageService.setValue(StorageKey.userId, session.userId);
+    _storageService.setValue(StorageKey.sessionId, session.$id);
+
+    final User user = await _appwrite.account!.get();
+    String? profileImage;
+
+    try {
+      final Document userDocument = await _appwrite.databases!.getDocument(
+        databaseId: AppwriteConfig.databaseId,
+        collectionId: AppwriteConfig.userCollectionId,
+        documentId: user.$id,
+      );
+      profileImage = userDocument.data['profile_image'] as String?;
+    } on AppwriteException catch (e) {
+      if (e.code != 404 || !createProfileIfMissing) rethrow;
+
+      final String trimmedName = user.name.trim();
+      final List<String> nameParts =
+          trimmedName.isEmpty ? [] : trimmedName.split(RegExp(r'\s+'));
+      final String firstName = nameParts.isNotEmpty ? nameParts.first : '';
+      final String lastName =
+          nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+
+      await _appwrite.databases!.createDocument(
+        databaseId: AppwriteConfig.databaseId,
+        collectionId: AppwriteConfig.userCollectionId,
+        documentId: user.$id,
+        data: {
+          "id": user.$id,
+          "first_name": firstName,
+          "last_name": lastName,
+          "full_name": trimmedName,
+          "email": user.email,
+        },
+      );
+    }
+
+    userModel = UserModel(
+      name: user.name,
+      email: user.email,
+      image: profileImage,
+    );
   }
 
 
@@ -130,27 +194,15 @@ class AuthModel {
       if (await _connectionChecker.hasConnection) {
         final Session session =
             await _appwrite.account!.getSession(sessionId: "current");
-        final User user = await _appwrite.account!.get();
-        final String userId = session.userId;
-
-        // جستجو در جدول 'user' برای پیدا کردن تصویر پروفایل
-        final Document userDocument = await _appwrite.databases!.getDocument(
-          databaseId: AppwriteConfig.databaseId,
-          collectionId: AppwriteConfig.userCollectionId, // جدول user
-          documentId: userId, // شناسه کاربر
-        );
-        userModel = UserModel(
-            name: user.name,
-            email: user.email,
-            image: userDocument.data['profile_image']);
+        await _loadSessionAndUser(session, createProfileIfMissing: true);
         log("${userModel.name} ${userModel.email} ${userModel.image}");
         return right(session);
       } else {
         return left(Failure("Check Your Internet Connection"));
       }
     } on AppwriteException catch (e) {
-      log(e.message!);
-      return left(Failure(e.message!));
+      log(e.message ?? '');
+      return left(Failure(e.message ?? "خطا در بررسی نشست"));
     } on ServerException catch (e) {
       log(e.message);
       return left(Failure(e.message));

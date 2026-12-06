@@ -18,8 +18,14 @@ class AuthViewModel extends GetxController {
     _model = AuthModel();
   }
   RxBool isLoading = RxBool(false);
+  final RxBool isGoogleLoading = false.obs;
+  final RxBool isLogin = true.obs;
   final Rxn<UserModel> currentUser = Rxn<UserModel>();
   late Session userSession;
+
+  void setAuthMode(bool loginMode) {
+    isLogin.value = loginMode;
+  }
 
   void updateCurrentUser(UserModel updatedUser) {
     _model.userModel = updatedUser;
@@ -72,8 +78,10 @@ class AuthViewModel extends GetxController {
       (user) {
         log(user.email);
         isLoading(false);
-        Get.offNamed(AppPages.logIn);
-        CustomSnackbar.showSuccess(context, 'Created: ${user.email}');
+        setAuthMode(true);
+        if (context.mounted) {
+          CustomSnackbar.showSuccess(context, 'Created: ${user.email}');
+        }
       },
     );
   }
@@ -97,6 +105,33 @@ class AuthViewModel extends GetxController {
         currentUser.value = _model.userModel;
         Get.offNamed(AppPages.main);
         CustomSnackbar.showSuccess(context, session.userId);
+      },
+    );
+  }
+
+  Future<void> logInWithGoogle(BuildContext context) async {
+    if (isLoading.value || isGoogleLoading.value) return;
+    isGoogleLoading(true);
+    final res = await _model.logInWithGoogle();
+    res.fold(
+      (failure) {
+        log(failure.message);
+        isGoogleLoading(false);
+        if (context.mounted) {
+          CustomSnackbar.showError(context, failure.message);
+        }
+      },
+      (session) {
+        isGoogleLoading(false);
+        userSession = session;
+        currentUser.value = _model.userModel;
+        if (context.mounted) {
+          CustomSnackbar.showSuccess(
+            context,
+            'خوش آمدید ${_model.userModel.name}',
+          );
+        }
+        Get.offNamed(AppPages.main);
       },
     );
   }

@@ -62,22 +62,22 @@ class SignupForm extends StatelessWidget {
               isPassword: true,
               isPasswordHidden: isPasswordHidden),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Obx(() {
-                final checked = agreeTerms.value;
-                return Checkbox(
-                  value: checked,
-                  onChanged: (val) => agreeTerms.value = val!,
-                  activeColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4)),
-                );
-              }),
-              const Text('قوانین و حریم خصوصی را می‌پذیرم',
-                  style: TextStyle(fontSize: 13)),
-            ],
-          ),
+              Row(
+                children: [
+                  Obx(() {
+                    final checked = agreeTerms.value;
+                    return Checkbox(
+                      value: checked,
+                      onChanged: (val) => agreeTerms.value = val!,
+                      activeColor: AppColors.primary,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4)),
+                    );
+                  }),
+                  const Text('قوانین و حریم خصوصی را می‌پذیرم',
+                      style: TextStyle(fontSize: 13)),
+                ],
+              ),
           const SizedBox(height: 16),
           AuthButton(
             text: 'ایجاد حساب کاربری',

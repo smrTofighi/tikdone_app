@@ -42,31 +42,13 @@ class LoginForm extends StatelessWidget {
               isPassword: true,
               isPasswordHidden: isPasswordHidden),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Obx(() {
-                    final checked = rememberMe.value;
-                    return Checkbox(
-                      value: checked,
-                      onChanged: (val) => rememberMe.value = val!,
-                      activeColor: AppColors.primary,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4)),
-                    );
-                  }),
-                  const Text('مرا به خاطر بسپار',
-                      style: TextStyle(fontSize: 13)),
-                ],
-              ),
-              TextButton(
-                onPressed: () {},
-                child: const Text('فراموشی رمز؟',
-                    style: TextStyle(fontSize: 13, color: AppColors.secondary)),
-              )
-            ],
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+                  onPressed: () {},
+                  child: const Text('فراموشی رمز',
+                      style: TextStyle(fontSize: 13, color: AppColors.secondary)),
+                ),
           ),
           const SizedBox(height: 16),
           AuthButton(
