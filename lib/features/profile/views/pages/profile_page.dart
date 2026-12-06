@@ -8,6 +8,7 @@ import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/widgets/ambient_glow.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/profile/view_model/profile_view_model.dart';
 
 class ProfilePage extends GetView<ProfileViewModel> {
@@ -48,16 +49,37 @@ class ProfilePage extends GetView<ProfileViewModel> {
                     ),
                     child: Form(
                       key: controller.formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildAvatarHeroCard(context),
-                          const SizedBox(height: 20),
-                          _buildAccountFormCard(context),
-                          const SizedBox(height: 28),
-                          _buildActionButtons(context),
-                          const SizedBox(height: 20),
-                        ],
+                      child: Obx(
+                        () => controller.isFetching.value
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: const [
+                                  AppShimmer(
+                                    child: ShimmerBox(
+                                      height: 220,
+                                      borderRadius: 24,
+                                    ),
+                                  ),
+                                  SizedBox(height: 20),
+                                  AppShimmer(
+                                    child: ShimmerBox(
+                                      height: 210,
+                                      borderRadius: 20,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _buildAvatarHeroCard(context),
+                                  const SizedBox(height: 20),
+                                  _buildAccountFormCard(context),
+                                  const SizedBox(height: 28),
+                                  _buildActionButtons(context),
+                                  const SizedBox(height: 20),
+                                ],
+                              ),
                       ),
                     ),
                   ),
@@ -293,6 +315,10 @@ class ProfilePage extends GetView<ProfileViewModel> {
       return Image.network(
         networkUrl,
         fit: BoxFit.cover,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return const AvatarShimmer(size: 108);
+        },
         errorBuilder: (_, __, ___) => const Icon(
           Icons.person_rounded,
           size: 52,

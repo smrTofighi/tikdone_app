@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
+import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/main/view_model/main_view_model.dart';
 
 import '../../view_model/home_view_model.dart';
@@ -48,35 +50,49 @@ class CategoriesSlider extends GetView<HomeViewModel> {
         const SizedBox(height: 12),
         SizedBox(
           height: 110,
-          child: Obx(() {
-            final categories = controller.topCategories;
-
-            if (categories.isEmpty) {
-              return Center(
-                child: TextButton.icon(
-                  onPressed: () => Get.toNamed(AppPages.createCategory),
-                  icon: const Icon(Icons.add_rounded, color: AppColors.primary),
-                  label: const Text(
-                    'ساخت اولین دسته‌بندی',
-                    style: TextStyle(color: AppColors.primary),
+          child: Get.isRegistered<CategoriesViewModel>()
+              ? GetBuilder<CategoriesViewModel>(
+                  builder: (catVM) => Obx(
+                    () => _buildCategoriesContent(
+                      isLoading: catVM.status.isLoading,
+                    ),
                   ),
-                ),
-              );
-            }
-
-            return ListView.separated(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              clipBehavior: Clip.none,
-              itemCount: categories.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 12),
-              itemBuilder: (context, index) {
-                return HomeCategoryCard(category: categories[index]);
-              },
-            );
-          }),
+                )
+              : Obx(() => _buildCategoriesContent()),
         ),
       ],
+    );
+  }
+
+  Widget _buildCategoriesContent({bool isLoading = false}) {
+    final categories = controller.topCategories;
+
+    if (isLoading && categories.isEmpty) {
+      return const HomeCategoriesSliderShimmer();
+    }
+
+    if (categories.isEmpty) {
+      return Center(
+        child: TextButton.icon(
+          onPressed: () => Get.toNamed(AppPages.createCategory),
+          icon: const Icon(Icons.add_rounded, color: AppColors.primary),
+          label: const Text(
+            'ساخت اولین دسته‌بندی',
+            style: TextStyle(color: AppColors.primary),
+          ),
+        ),
+      );
+    }
+
+    return ListView.separated(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      clipBehavior: Clip.none,
+      itemCount: categories.length,
+      separatorBuilder: (context, index) => const SizedBox(width: 12),
+      itemBuilder: (context, index) {
+        return HomeCategoryCard(category: categories[index]);
+      },
     );
   }
 }

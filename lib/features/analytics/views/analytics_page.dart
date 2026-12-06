@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
-import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 
 import '../view_model/analytics_view_model.dart';
 
@@ -53,10 +54,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       _buildActionButtons(),
                     ],
                   ),
-                  onLoading: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 80.0),
-                    child: Center(child: Loading(color: AppColors.primary)),
-                  ),
+                  onLoading: const AnalyticsShimmer(),
                   onError: (error) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 60.0),
                     child: Column(
@@ -261,13 +259,16 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Text('${controller.compeletionRate.toInt()}٪',
+                            Text(
+                                toPersianNumber(
+                                    '${controller.compeletionRate.toInt()}٪'),
                                 style: TextStyle(
                                     fontSize: 36,
                                     fontWeight: FontWeight.w900,
                                     color: context.appTextColor)),
                             Text(
-                                '${controller.completedTasks.value} تسک از ${controller.totalTasks.value} کل',
+                                toPersianNumber(
+                                    '${controller.completedTasks.value} تسک از ${controller.totalTasks.value} کل'),
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: context.appMutedTextColor)),
@@ -340,7 +341,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                      '${controller.currentStreak.value} روز متوالی',
+                                      toPersianNumber(
+                                          '${controller.currentStreak.value} روز متوالی'),
                                       style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold,
@@ -368,7 +370,9 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                                           Colors.black.withValues(alpha: 0.05),
                                       blurRadius: 4)
                                 ]),
-                            child: Text('سطح ${controller.currentLevel.value}',
+                            child: Text(
+                                toPersianNumber(
+                                    'سطح ${controller.currentLevel.value}'),
                                 style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
@@ -428,7 +432,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       color: context.appBackgroundColor,
                       borderRadius: BorderRadius.circular(12)),
                   child: Text(
-                      'میانگین: ${controller.averageTasksPerDay.value} تسک',
+                      toPersianNumber(
+                          'میانگین: ${controller.averageTasksPerDay.value} تسک'),
                       style: TextStyle(
                           fontSize: 10, color: context.appMutedTextColor)),
                 )
@@ -447,7 +452,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       getTooltipColor: (_) => AppColors.primary,
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
                         return BarTooltipItem(
-                          '${rod.toY.toInt()} تسک',
+                          toPersianNumber('${rod.toY.toInt()} تسک'),
                           const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -556,7 +561,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                             color: context.appTextColor)),
                   ],
                 ),
-                Text('${stats.length} دسته فعال',
+                Text(toPersianNumber('${stats.length} دسته فعال'),
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -597,7 +602,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('${controller.totalTasks.value}',
+                          Text(toPersianNumber(controller.totalTasks.value),
                               style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.bold,
@@ -657,7 +662,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                                             fontWeight: FontWeight.bold),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis),
-                                    Text('${item['tasks']} تسک',
+                                    Text(toPersianNumber('${item['tasks']} تسک'),
                                         style: TextStyle(
                                             fontSize: 9,
                                             color: context.appMutedTextColor)),
@@ -668,7 +673,7 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Text('${item['percent']}٪',
+                        Text(toPersianNumber('${item['percent']}٪'),
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
@@ -708,7 +713,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                 context,
                 Icons.workspace_premium_rounded,
                 'دسته‌بندی طلایی شما',
-                'بخش «${controller.bestCategoryName.value}» با ${controller.bestCategoryPercent.value}٪ نرخ تکمیل در صدر قرار دارد.',
+                toPersianNumber(
+                    'بخش «${controller.bestCategoryName.value}» با ${controller.bestCategoryPercent.value}٪ نرخ تکمیل در صدر قرار دارد.'),
                 Colors.purple),
             const SizedBox(height: 12),
             _buildInsightCard(
@@ -716,7 +722,8 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                 Icons.local_fire_department_rounded,
                 'تداوم و نظم روزانه',
                 controller.currentStreak.value > 0
-                    ? 'شما ${controller.currentStreak.value} روز متوالی است که تسک‌هایتان را پیش می‌برید.'
+                    ? toPersianNumber(
+                        'شما ${controller.currentStreak.value} روز متوالی است که تسک‌هایتان را پیش می‌برید.')
                     : 'با تکمیل منظم کارهای روزانه، زنجیره موفقیت خود را بسازید.',
                 Colors.amber),
           ],

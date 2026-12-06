@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/widgets/ambient_glow.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/category/views/widgets/category_workspace/hero_card.dart';
 import 'package:tikdone_app/features/category/views/widgets/category_workspace/workspace_appbar.dart';
 import '../../view-model/category_workspace_view_model.dart';
@@ -78,10 +79,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
                             });
                           },
                           onLoading: const SliverToBoxAdapter(
-                            child: Padding(
-                              padding: EdgeInsets.all(32.0),
-                              child: Center(child: CircularProgressIndicator()),
-                            ),
+                            child: CategoryWorkspaceTasksShimmer(),
                           ),
                           // اگر کل دیتابیسِ این دسته خالی باشد، از حالت all استفاده می‌کنیم
                           onEmpty: _buildAnimatedEmptyState(context, 'all'),

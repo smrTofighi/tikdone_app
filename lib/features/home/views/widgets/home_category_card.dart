@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/values/icons.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
@@ -81,7 +82,7 @@ class HomeCategoryCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        '${category.activeTasks} تسک فعال',
+                        toPersianNumber('${category.activeTasks} تسک فعال'),
                         style: TextStyle(
                           fontSize: 10,
                           color: context.appMutedTextColor,

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 
 import '../../view_model/home_view_model.dart';
 import 'active_task_item.dart';
@@ -25,7 +26,7 @@ class ActiveTasksSection extends GetView<HomeViewModel> {
             ),
             child: Obx(
               () => Text(
-                '${controller.pendingTasks.length}',
+                toPersianNumber(controller.pendingTasks.length),
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,

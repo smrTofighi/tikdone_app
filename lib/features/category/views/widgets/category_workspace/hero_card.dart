@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 
 import '../../../../../core/values/colors.dart';
@@ -63,7 +64,9 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                           decoration: BoxDecoration(
                               color: color.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12)),
-                          child: Text('${cat.value.activeTasks} تسک فعال',
+                          child: Text(
+                              toPersianNumber(
+                                  '${cat.value.activeTasks} تسک فعال'),
                               style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
@@ -109,7 +112,7 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                       // عدد درصد که هماهنگ با دایره تغییر می‌کند
                       Center(
                         child: Text(
-                          '${(animatedValue * 100).toInt()}٪',
+                          toPersianNumber('${(animatedValue * 100).toInt()}٪'),
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,

@@ -1,8 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
-import 'package:tikdone_app/core/values/colors.dart';
-import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 
 import '../view_model/home_view_model.dart';
 import 'widgets/active_tasks_section.dart';
@@ -39,10 +38,7 @@ class HomePage extends GetView<HomeViewModel> {
                     CompletedTasksSection(),
                   ],
                 ),
-                onLoading: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40.0),
-                  child: Center(child: Loading(color: AppColors.primary)),
-                ),
+                onLoading: const HomeTasksShimmer(),
                 onError: (error) => Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Center(

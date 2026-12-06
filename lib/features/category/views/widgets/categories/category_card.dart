@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/values/dimens.dart';
 import 'package:tikdone_app/core/values/icons.dart';
@@ -128,7 +129,9 @@ class CategoryCard extends StatelessWidget {
                                     children: [
                                       Icon(Icons.circle, size: 6, color: color),
                                       const SizedBox(width: 4),
-                                      Text('${category.activeTasks} تسک فعال',
+                                      Text(
+                                          toPersianNumber(
+                                              '${category.activeTasks} تسک فعال'),
                                           style: TextStyle(
                                               fontSize: 10,
                                               color: color,
@@ -157,7 +160,7 @@ class CategoryCard extends StatelessWidget {
                               fontSize: 11,
                               color: context.appMutedTextColor,
                               fontWeight: FontWeight.bold)),
-                      Text('${category.progressPercent}٪',
+                      Text(toPersianNumber('${category.progressPercent}٪'),
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,

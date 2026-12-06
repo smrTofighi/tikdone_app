@@ -4,8 +4,10 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/utils/custom_snackbar.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/settings/view_model/setting_view_model.dart';
 
 class SettingsPage extends GetView<SettingsViewModel> {
@@ -111,6 +113,11 @@ class SettingsPage extends GetView<SettingsViewModel> {
                               ? Image.network(
                                   avatar,
                                   fit: BoxFit.cover,
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return const AvatarShimmer(size: 64);
+                                  },
                                   errorBuilder: (_, __, ___) => const Icon(
                                     Icons.person_rounded,
                                     size: 32,
@@ -464,7 +471,7 @@ class SettingsPage extends GetView<SettingsViewModel> {
         ),
         const SizedBox(height: 4),
         Text(
-          'نسخه ${controller.appVersion}',
+          toPersianNumber('نسخه ${controller.appVersion}'),
           style: TextStyle(
             fontSize: 11,
             color: context.appMutedTextColor.withValues(alpha: 0.8),

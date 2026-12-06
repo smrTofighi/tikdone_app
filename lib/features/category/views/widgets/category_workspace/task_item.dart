@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/data/models/task_model.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 
@@ -32,13 +33,14 @@ class _TaskItemState extends State<TaskItem> {
     if (date.year == now.year &&
         date.month == now.month &&
         date.day == now.day) {
-      return 'امروز، $timeStr';
+      return toPersianNumber('امروز، $timeStr');
     } else if (date.year == tomorrow.year &&
         date.month == tomorrow.month &&
         date.day == tomorrow.day) {
-      return 'فردا، $timeStr';
+      return toPersianNumber('فردا، $timeStr');
     } else {
-      return '${date.year}/${date.month}/${date.day}، $timeStr';
+      return toPersianNumber(
+          '${date.year}/${date.month}/${date.day}، $timeStr');
     }
   }
 

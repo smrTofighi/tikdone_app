@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/features/task/view_model/create_task_view_model.dart';
 // import 'package:tikdone_app/core/utils/theme_helper.dart';
 
@@ -26,7 +27,7 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
       return 'فردا';
     } else {
       // اینجا بعداً می‌تونی از پکیج‌های شمسی استفاده کنی (مثلاً shamsi_date)
-      return '${date.year}/${date.month}/${date.day}';
+      return toPersianNumber('${date.year}/${date.month}/${date.day}');
     }
   }
 

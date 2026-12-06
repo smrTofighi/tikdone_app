@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 
 import '../../view_model/home_view_model.dart';
@@ -60,7 +61,7 @@ class CompletedTasksSection extends GetView<HomeViewModel> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          '${tasks.length}',
+                          toPersianNumber(tasks.length),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,

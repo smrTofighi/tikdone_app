@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 
 /// Formats a nullable reminder [DateTime] into `HH:mm`, returning an empty string if null.
@@ -7,7 +8,7 @@ String formatTaskRemindTime(DateTime? remindAt) {
   if (remindAt == null) return '';
   final hour = remindAt.hour.toString().padLeft(2, '0');
   final minute = remindAt.minute.toString().padLeft(2, '0');
-  return '$hour:$minute';
+  return toPersianNumber('$hour:$minute');
 }
 
 /// Interactive square checkbox used by both active and completed task items on the Homepage.

@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/utils/custom_snackbar.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/values/icons.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/home/view_model/home_view_model.dart';
@@ -96,13 +98,13 @@ class _HomeQuickAddTaskSheetState extends State<HomeQuickAddTaskSheet> {
   String _formatTime(TimeOfDay time) {
     final h = time.hour.toString().padLeft(2, '0');
     final m = time.minute.toString().padLeft(2, '0');
-    return '$h:$m';
+    return toPersianNumber('$h:$m');
   }
 
   String _formatDateTimeClock(DateTime dt) {
     final h = dt.hour.toString().padLeft(2, '0');
     final m = dt.minute.toString().padLeft(2, '0');
-    return '$h:$m';
+    return toPersianNumber('$h:$m');
   }
 
   Future<void> _pickTime() async {
@@ -321,10 +323,7 @@ class _HomeQuickAddTaskSheetState extends State<HomeQuickAddTaskSheet> {
             ),
             const SizedBox(height: 10),
             if (isLoadingCategories && categories.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
-                child: Center(child: Loading(color: AppColors.primary)),
-              )
+              const CategoryChipsShimmer()
             else if (categories.isEmpty)
               Container(
                 padding: const EdgeInsets.all(14),

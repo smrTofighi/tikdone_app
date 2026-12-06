@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/categories_appbar.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/categories_searchbar.dart';
 import 'package:tikdone_app/features/category/views/widgets/categories/category_card.dart';
-import 'package:tikdone_app/core/widgets/loading.dart';
 import '../widgets/categories/category_state_empty.dart';
 import '../widgets/categories/summary_ribbon.dart';
 import '../widgets/categories/filter_pills.dart';
@@ -42,7 +41,7 @@ class CategoriesPage extends GetView<CategoriesViewModel> {
                   );
                 });
               },
-              onLoading: const Loading(color: AppColors.primary),
+              onLoading: const CategoriesListShimmer(),
               onError: (errorText) => Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

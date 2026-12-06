@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
+import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import '../../../../../core/values/colors.dart';
 
@@ -37,7 +39,8 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
                 // ۲. استفاده از Obx داخلی فقط برای آپدیت اعداد
                 // نکته: length به جای متغیر اضافی استفاده شد تا خطا ندهد
                 Obx(() => Text(
-                      '${controller.allCategories.length} دسته‌بندی فعال',
+                      toPersianNumber(
+                          '${controller.allCategories.length} دسته‌بندی فعال'),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -53,7 +56,8 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
                 const SizedBox(width: 4),
                 // حذف .value چون totalActiveTasksCount یک Getter است
                 Obx(() => Text(
-                      '${controller.totalActiveTasksCount} تسک در جریان',
+                      toPersianNumber(
+                          '${controller.totalActiveTasksCount} تسک در جریان'),
                       style: TextStyle(
                         fontSize: 12,
                         color: context.appMutedTextColor,
@@ -65,17 +69,7 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
         ),
 
         // ۳. حالت Loading (زمانی که منتظر سرور هستیم)
-        onLoading: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('درحال دریافت دسته‌ها...',
-                style:
-                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
-            Text('درحال محاسبه تسک‌ها...',
-                style:
-                    TextStyle(fontSize: 12, color: context.appMutedTextColor)),
-          ],
-        ),
+        onLoading: const CategoriesSummaryShimmer(),
       ),
     );
   }

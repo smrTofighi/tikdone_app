@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 
 import '../../view_model/home_view_model.dart';
@@ -138,7 +139,7 @@ class GreetingBanner extends GetView<HomeViewModel> {
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: '${controller.completedTasksCount}',
+                            text: toPersianNumber(controller.completedTasksCount),
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               color: AppColors.primary,
@@ -146,7 +147,8 @@ class GreetingBanner extends GetView<HomeViewModel> {
                           ),
                           const TextSpan(text: ' تسک انجام شده از '),
                           TextSpan(
-                            text: '${controller.totalTasksCount} کار امروز',
+                            text: toPersianNumber(
+                                '${controller.totalTasksCount} کار امروز'),
                           ),
                         ],
                       ),
@@ -160,7 +162,7 @@ class GreetingBanner extends GetView<HomeViewModel> {
               ),
               Obx(
                 () => Text(
-                  '${controller.progressPercentInt}٪',
+                  toPersianNumber('${controller.progressPercentInt}٪'),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 
 import '../../../core/values/dimens.dart';
 
@@ -62,9 +63,9 @@ class SearchTaskWidget extends StatelessWidget {
                       const SizedBox(
                         width: 4.0,
                       ),
-                      const Text(
-                        '1401/01/01',
-                        style: TextStyle(color: Colors.red, fontSize: 12),
+                      Text(
+                        toPersianNumber('1401/01/01'),
+                        style: const TextStyle(color: Colors.red, fontSize: 12),
                       ),
                       const SizedBox(
                         width: 24.0,
@@ -77,9 +78,9 @@ class SearchTaskWidget extends StatelessWidget {
                       const SizedBox(
                         width: 4.0,
                       ),
-                      const Text(
-                        '10:30',
-                        style: TextStyle(color: Colors.red, fontSize: 12),
+                      Text(
+                        toPersianNumber('10:30'),
+                        style: const TextStyle(color: Colors.red, fontSize: 12),
                       ),
                     ],
                   )

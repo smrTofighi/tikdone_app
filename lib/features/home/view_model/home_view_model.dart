@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:persian_datetime_picker/persian_datetime_picker.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/core/utils/custom_snackbar.dart';
+import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/data/models/category_model.dart';
 import 'package:tikdone_app/data/models/task_model.dart';
 import 'package:tikdone_app/data/services/notification_service.dart';
@@ -57,7 +58,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
   String get todayDate {
     final jalali = Jalali.now();
     final f = jalali.formatter;
-    return 'امروز، ${f.d} ${f.mN}';
+    return toPersianNumber('امروز، ${f.d} ${f.mN}');
   }
 
   List<CategoryModel> get availableCategories {
