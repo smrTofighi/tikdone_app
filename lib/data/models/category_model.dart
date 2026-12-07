@@ -55,6 +55,8 @@ class CategoryModel {
           ? int.tryParse(json['icon'].toString()) ?? 58272
           : 58272,
       pinToTop: json['pinToTop'] ?? false,
+      totalTodos: (json['totalTodos'] as num?)?.toInt() ?? 0,
+      completedTodos: (json['completedTodos'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -66,6 +68,8 @@ class CategoryModel {
       'theme': theme,
       'icon': icon,
       'pinToTop': pinToTop,
+      'totalTodos': totalTodos,
+      'completedTodos': completedTodos,
     };
   }
 }

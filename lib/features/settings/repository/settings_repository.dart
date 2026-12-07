@@ -6,6 +6,8 @@ import 'package:tikdone_app/core/errors/failure.dart';
 import 'package:tikdone_app/core/errors/server_exception.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/data/providers/appwrite_provider.dart';
+import 'package:tikdone_app/data/services/local_cache_service.dart';
+import 'package:tikdone_app/data/services/offline_sync_service.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 
 class SettingsRepository {
@@ -14,6 +16,8 @@ class SettingsRepository {
   final _storage = locator<StorageService>();
   final _appwrite = locator<AppwriteProvider>();
   final _connectionChecker = locator<InternetConnectionChecker>();
+  final _localCache = locator<LocalCacheService>();
+  final _syncService = locator<OfflineSyncService>();
 
   String getAppVersion() => appVersion;
 
@@ -65,6 +69,8 @@ class SettingsRepository {
 
       await _storage.box.remove(StorageKey.userId);
       await _storage.box.remove(StorageKey.sessionId);
+      await _localCache.clearAllCache();
+      _syncService.refreshPendingCount();
 
       return right(null);
     } on AppwriteException catch (e) {

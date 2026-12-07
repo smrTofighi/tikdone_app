@@ -4,6 +4,7 @@ import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/features/auth/views/pages/auth_page.dart';
 import 'package:tikdone_app/features/category/views/pages/create_category_page.dart';
 import 'package:tikdone_app/features/main/views/main_page.dart';
+import 'package:tikdone_app/features/offline/views/no_internet_page.dart';
 import 'package:tikdone_app/features/profile/views/pages/profile_page.dart';
 import 'package:tikdone_app/features/search/search_view.dart';
 import 'package:tikdone_app/features/splash/splash_page.dart';
@@ -47,5 +48,9 @@ List<GetPage> routes = [
       GetPage(
         name: AppPages.createCategory,
         page: () => CreateCategoryPage(),
-      )
+      ),
+      GetPage(
+        name: AppPages.noInternet,
+        page: () => const NoInternetPage(),
+      ),
 ];

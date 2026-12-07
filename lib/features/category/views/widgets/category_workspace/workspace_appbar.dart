@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
+import 'package:tikdone_app/core/widgets/offline_status_icon.dart';
 import 'package:tikdone_app/features/category/view-model/category_workspace_view_model.dart';
 
 import '../../../../../core/values/colors.dart';
@@ -49,9 +50,13 @@ class WorkspaceAppBar extends GetView<CategoryWorkspaceViewModel> {
               ),
             ],
           ),
-          // منوی ویرایش و حذف
-          Obx(
-            () => PopupMenuButton<String>(
+          // وضعیت آفلاین و منوی ویرایش و حذف
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const OfflineStatusIcon(compact: true),
+              Obx(
+                () => PopupMenuButton<String>(
               icon: Icon(Icons.more_vert_rounded,
                   color: ThemeHelper.parsePrimaryColor(
                       controller.category.value.theme)),
@@ -82,6 +87,8 @@ class WorkspaceAppBar extends GetView<CategoryWorkspaceViewModel> {
                     ])),
               ],
             ),
+          ),
+            ],
           ),
         ],
       ),

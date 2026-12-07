@@ -7,6 +7,7 @@ import 'package:tikdone_app/core/utils/custom_snackbar.dart';
 import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/core/widgets/loading.dart';
+import 'package:tikdone_app/core/widgets/offline_status_icon.dart';
 import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 import 'package:tikdone_app/features/settings/view_model/setting_view_model.dart';
 
@@ -42,13 +43,19 @@ class SettingsPage extends GetView<SettingsViewModel> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Text(
-      'تنظیمات',
-      style: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
-        color: context.appTextColor,
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          'تنظیمات',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: context.appTextColor,
+          ),
+        ),
+        const OfflineStatusIcon(),
+      ],
     );
   }
 

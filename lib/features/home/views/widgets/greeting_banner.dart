@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/widgets/offline_status_icon.dart';
 
 import '../../view_model/home_view_model.dart';
 
@@ -69,46 +70,60 @@ class GreetingBanner extends GetView<HomeViewModel> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Obx(
-              () => Text(
-                'سلام، ${controller.userName} عزیز',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: context.appTextColor,
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            const Text('👋', style: TextStyle(fontSize: 18)),
-          ],
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
+        Expanded(
           child: Row(
             children: [
-              const Icon(
-                Icons.calendar_today_rounded,
-                size: 14,
-                color: AppColors.primary,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                controller.todayDate,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+              Flexible(
+                child: Obx(
+                  () => Text(
+                    'سلام، ${controller.userName} عزیز',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: context.appTextColor,
+                    ),
+                  ),
                 ),
               ),
+              const SizedBox(width: 6),
+              const Text('👋', style: TextStyle(fontSize: 18)),
             ],
           ),
+        ),
+        const SizedBox(width: 8),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const OfflineStatusIcon(compact: true),
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.calendar_today_rounded,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    controller.todayDate,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );

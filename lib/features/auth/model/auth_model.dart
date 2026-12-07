@@ -8,17 +8,20 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:tikdone_app/core/config/appwrite_config.dart';
 import 'package:tikdone_app/core/config/storage_key.dart';
 import 'package:tikdone_app/core/errors/failure.dart';
+import 'package:tikdone_app/core/errors/network_error_helper.dart';
 import 'package:tikdone_app/core/errors/server_exception.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/data/models/user_model.dart';
 import 'package:tikdone_app/data/providers/appwrite_provider.dart';
+import 'package:tikdone_app/data/services/local_cache_service.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 
 class AuthModel {
   final _connectionChecker = locator<InternetConnectionChecker>();
   final _appwrite = locator<AppwriteProvider>();
   final _storageService = locator<StorageService>();
-  late UserModel userModel;
+  final _localCache = locator<LocalCacheService>();
+  UserModel userModel = UserModel(name: 'کاربر تیک‌دان', email: '');
 
 
 
@@ -132,6 +135,7 @@ class AuthModel {
       email: user.email,
       image: profileImage,
     );
+    await _localCache.saveUser(userModel);
   }
 
 
@@ -198,14 +202,22 @@ class AuthModel {
         log("${userModel.name} ${userModel.email} ${userModel.image}");
         return right(session);
       } else {
-        return left(Failure("Check Your Internet Connection"));
+        return left(Failure("NETWORK_ERROR"));
       }
     } on AppwriteException catch (e) {
       log(e.message ?? '');
+      if (isNetworkException(e)) {
+        return left(Failure("NETWORK_ERROR"));
+      }
       return left(Failure(e.message ?? "خطا در بررسی نشست"));
     } on ServerException catch (e) {
       log(e.message);
       return left(Failure(e.message));
+    } catch (e) {
+      if (isNetworkException(e)) {
+        return left(Failure("NETWORK_ERROR"));
+      }
+      return left(Failure(e.toString()));
     }
   }
 }

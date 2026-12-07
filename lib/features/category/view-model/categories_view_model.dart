@@ -101,4 +101,19 @@ class CategoriesViewModel extends GetxController with StateMixin<List<CategoryMo
 
   void updateSearch(String query) => searchText.value = query;
   void setFilter(String filter) => activeFilter.value = filter;
+
+  void addCategoryLocal(CategoryModel category) {
+    allCategories.insert(0, category);
+    if (status.isEmpty) {
+      change(allCategories, status: RxStatus.success());
+    }
+  }
+
+  void removeCategoryLocal(String categoryId) {
+    allCategories.removeWhere((c) => c.id == categoryId);
+    allCategories.refresh();
+    if (allCategories.isEmpty) {
+      change(allCategories, status: RxStatus.empty());
+    }
+  }
 }

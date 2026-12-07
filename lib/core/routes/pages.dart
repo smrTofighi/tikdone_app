@@ -10,4 +10,5 @@ class AppPages {
 
   static const String createTask = '/createTaskPage';
   static const String categoryWorkspace = '/categoryWorkspacePage';
+  static const String noInternet = '/noInternetPage';
 }

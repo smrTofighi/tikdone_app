@@ -51,12 +51,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 #? -------------------------------------------
 flutter:
   uses-material-design: true
 #? -------------------------------------------  
   assets:
-    - assets/icons/
     - assets/images/
 #? -------------------------------------------
   fonts:
@@ -74,3 +74,21 @@ flutter:
           weight: 700
 dependency_overrides:
   flutter_web_auth_2: ^5.0.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0284C7"
+  adaptive_icon_foreground: "assets/images/logo.png"
+  web:
+    generate: true
+    image_path: "assets/images/logo.png"
+    background_color: "#0284C7"
+    theme_color: "#0284C7"
+  windows:
+    generate: true
+    image_path: "assets/images/logo.png"
+    icon_size: 48

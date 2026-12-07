@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
-
+import 'package:tikdone_app/core/widgets/offline_status_icon.dart';
 
 class CategoriesAppBar extends StatelessWidget {
   const CategoriesAppBar({super.key});
@@ -25,6 +25,7 @@ class CategoriesAppBar extends StatelessWidget {
                       fontSize: 12, color: context.appMutedTextColor)),
             ],
           ),
+          const OfflineStatusIcon(),
         ],
       ),
     );

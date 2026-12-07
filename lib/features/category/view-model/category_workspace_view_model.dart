@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/data/services/notification_service.dart';
 import 'package:tikdone_app/features/analytics/view_model/analytics_view_model.dart';
+import 'package:tikdone_app/features/category/repository/category_repository.dart';
 import 'package:tikdone_app/features/category/view-model/categories_view_model.dart';
 import 'package:tikdone_app/features/home/view_model/home_view_model.dart';
 import 'package:tikdone_app/features/task/repository/task_repository.dart';
@@ -116,8 +117,62 @@ class CategoryWorkspaceViewModel extends GetxController
   }
 
   void deleteCategory() {
-    // TODO: نمایش دیالوگ تایید و سپس حذف از Appwrite و بازگشت به صفحه قبل
-    Get.back();
+    Get.defaultDialog(
+      title: 'حذف دسته‌بندی',
+      titleStyle:
+          const TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
+      middleText:
+          'آیا از حذف «${category.value.title}» و تمام تسک‌های آن مطمئن هستید؟',
+      textConfirm: 'بله، حذف کن',
+      textCancel: 'انصراف',
+      confirmTextColor: Colors.white,
+      buttonColor: Colors.red,
+      cancelTextColor: Colors.black54,
+      onConfirm: () async {
+        Get.back(); // بستن دیالوگ
+        await _executeDeleteCategory();
+      },
+    );
+  }
+
+  Future<void> _executeDeleteCategory() async {
+    final categoryId = category.value.id;
+    final tasksSnapshot = List<TaskModel>.from(allTasks);
+    final res = await CategoryRepository().deleteCategory(
+      categoryId: categoryId,
+    );
+
+    res.fold(
+      (failure) {
+        Get.snackbar(
+          'خطا در حذف',
+          failure.message,
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
+          colorText: Colors.white,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
+      (_) {
+        for (final t in tasksSnapshot) {
+          _notifService?.cancelTaskNotification(t.id);
+          _syncHomeTaskDeleted(t.id);
+        }
+
+        if (Get.isRegistered<CategoriesViewModel>()) {
+          Get.find<CategoriesViewModel>().removeCategoryLocal(categoryId);
+        }
+
+        _refreshAnalyticsIfActive();
+        Get.back();
+        Get.snackbar(
+          'موفق',
+          'دسته‌بندی با موفقیت حذف شد.',
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
+    );
   }
 
   @override

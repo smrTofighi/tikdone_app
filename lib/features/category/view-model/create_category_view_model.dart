@@ -114,13 +114,16 @@ class CreateCategoryViewModel extends GetxController {
           // آپدیت زنده لیست در صفحه اصلی
           if (Get.isRegistered<CategoriesViewModel>()) {
             final categoriesVM = Get.find<CategoriesViewModel>();
-            final categoryworkVM = Get.find<CategoryWorkspaceViewModel>();
-            categoryworkVM.category.value = updatedCategory; // آپدیت زنده مدل در Workspace
-            
+            if (Get.isRegistered<CategoryWorkspaceViewModel>()) {
+              Get.find<CategoryWorkspaceViewModel>().category.value =
+                  updatedCategory;
+            }
+
             final index = categoriesVM.allCategories
                 .indexWhere((c) => c.id == existingCategory!.id);
             if (index != -1) {
               categoriesVM.allCategories[index] = updatedCategory;
+              categoriesVM.allCategories.refresh();
             }
           }
 
@@ -149,9 +152,7 @@ class CreateCategoryViewModel extends GetxController {
           final newCategory = CategoryModel.fromJson(document.data);
 
           if (Get.isRegistered<CategoriesViewModel>()) {
-            Get.find<CategoriesViewModel>()
-                .allCategories
-                .insert(0, newCategory);
+            Get.find<CategoriesViewModel>().addCategoryLocal(newCategory);
           }
 
           Get.back();

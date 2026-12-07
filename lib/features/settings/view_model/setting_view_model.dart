@@ -163,6 +163,9 @@ class SettingsViewModel extends GetxController {
                           }
                         },
                         (_) {
+                          if (Get.isRegistered<AuthViewModel>()) {
+                            Get.find<AuthViewModel>().clearSessionState();
+                          }
                           Get.offAllNamed(AppPages.auth);
                         },
                       );

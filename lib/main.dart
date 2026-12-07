@@ -7,6 +7,7 @@ import 'package:tikdone_app/core/locator/locator.dart';
 import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/routes/routes.dart';
 import 'package:tikdone_app/core/utils/initial_theme.dart';
+import 'package:tikdone_app/data/services/connectivity_service.dart';
 import 'package:tikdone_app/data/services/notification_service.dart';
 import 'core/themes/light_theme.dart';
 import 'core/themes/dark_theme.dart';
@@ -15,7 +16,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   setUpLocator();
-  await   locator<NotificationService>().init();
+  await locator<NotificationService>().init();
+  await locator<ConnectivityService>().init();
 
   runApp(
     const MyApp(),

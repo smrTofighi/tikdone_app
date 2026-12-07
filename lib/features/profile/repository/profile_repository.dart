@@ -7,22 +7,32 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:tikdone_app/core/config/appwrite_config.dart';
 import 'package:tikdone_app/core/config/storage_key.dart';
 import 'package:tikdone_app/core/errors/failure.dart';
+import 'package:tikdone_app/core/errors/network_error_helper.dart';
 import 'package:tikdone_app/core/errors/server_exception.dart';
 import 'package:tikdone_app/core/locator/locator.dart';
+import 'package:tikdone_app/data/models/sync_operation_model.dart';
 import 'package:tikdone_app/data/models/user_model.dart';
 import 'package:tikdone_app/data/providers/appwrite_provider.dart';
+import 'package:tikdone_app/data/services/local_cache_service.dart';
+import 'package:tikdone_app/data/services/offline_sync_service.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 
 class ProfileRepository {
   final _appwrite = locator<AppwriteProvider>();
   final _connectionChecker = locator<InternetConnectionChecker>();
   final _storageService = locator<StorageService>();
+  final _localCache = locator<LocalCacheService>();
+  final _syncService = locator<OfflineSyncService>();
 
   Future<Either<Failure, UserModel>> getProfile() async {
     try {
       if (!await _connectionChecker.hasConnection) {
+        final cached = _localCache.getCachedUser();
+        if (cached != null) return right(cached);
         return left(Failure('لطفاً اتصال اینترنت خود را بررسی کنید'));
       }
+
+      await _syncService.syncPendingOperations(refreshUI: false);
 
       final appwrite_models.User user = await _appwrite.account!.get();
       String? profileImage;
@@ -39,18 +49,26 @@ class ProfileRepository {
         if (e.code != 404) rethrow;
       }
 
-      return right(
-        UserModel(
-          name: user.name,
-          email: user.email,
-          image: profileImage,
-        ),
+      final fetched = UserModel(
+        name: user.name,
+        email: user.email,
+        image: profileImage,
       );
+      await _localCache.saveUser(fetched);
+      return right(fetched);
     } on AppwriteException catch (e) {
+      if (isNetworkException(e)) {
+        final cached = _localCache.getCachedUser();
+        if (cached != null) return right(cached);
+      }
       return left(Failure(e.message ?? 'خطای سرور Appwrite'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {
+      if (isNetworkException(e)) {
+        final cached = _localCache.getCachedUser();
+        if (cached != null) return right(cached);
+      }
       return left(Failure('خطای نامشخص: ${e.toString()}'));
     }
   }
@@ -89,12 +107,40 @@ class ProfileRepository {
     String? currentImageUrl,
     File? newImageFile,
   }) async {
+    final String trimmedName = name.trim();
+    final String userId =
+        (_storageService.getValue(StorageKey.userId) as String?) ?? '';
+
+    Future<UserModel> saveOfflineAndQueue() async {
+      final offlineUser = UserModel(
+        name: trimmedName,
+        email: email,
+        image: currentImageUrl,
+      );
+      await _localCache.saveUser(offlineUser);
+      await _syncService.enqueue(
+        SyncOperationModel(
+          opId: ID.unique(),
+          type: SyncOperationType.updateProfile,
+          entityId: userId,
+          payload: {
+            'name': trimmedName,
+            'email': email,
+            'currentImageUrl': currentImageUrl,
+            'localImagePath': newImageFile?.path,
+          },
+          createdAt: DateTime.now().toIso8601String(),
+        ),
+      );
+      return offlineUser;
+    }
+
     try {
       if (!await _connectionChecker.hasConnection) {
-        return left(Failure('لطفاً اتصال اینترنت خود را بررسی کنید'));
+        final offlineUser = await saveOfflineAndQueue();
+        return right(offlineUser);
       }
 
-      final String trimmedName = name.trim();
       String? finalImageUrl = currentImageUrl;
 
       if (newImageFile != null) {
@@ -109,12 +155,8 @@ class ProfileRepository {
       final appwrite_models.User updatedAccount =
           await _appwrite.account!.updateName(name: trimmedName);
 
-      final String userId =
-          (_storageService.getValue(StorageKey.userId) as String?)
-                      ?.isNotEmpty ==
-                  true
-              ? _storageService.getValue(StorageKey.userId) as String
-              : updatedAccount.$id;
+      final String resolvedUserId =
+          userId.isNotEmpty ? userId : updatedAccount.$id;
 
       final List<String> nameParts = trimmedName.split(RegExp(r'\s+'));
       final String firstName = nameParts.first;
@@ -133,7 +175,7 @@ class ProfileRepository {
         await _appwrite.databases!.updateDocument(
           databaseId: AppwriteConfig.databaseId,
           collectionId: AppwriteConfig.userCollectionId,
-          documentId: userId,
+          documentId: resolvedUserId,
           data: docData,
         );
       } on AppwriteException catch (e) {
@@ -141,9 +183,9 @@ class ProfileRepository {
           await _appwrite.databases!.createDocument(
             databaseId: AppwriteConfig.databaseId,
             collectionId: AppwriteConfig.userCollectionId,
-            documentId: userId,
+            documentId: resolvedUserId,
             data: {
-              'id': userId,
+              'id': resolvedUserId,
               'email': email,
               'first_name': firstName,
               'last_name': lastName,
@@ -157,18 +199,26 @@ class ProfileRepository {
         }
       }
 
-      return right(
-        UserModel(
-          name: updatedAccount.name,
-          email: updatedAccount.email,
-          image: finalImageUrl,
-        ),
+      final updatedUser = UserModel(
+        name: updatedAccount.name,
+        email: updatedAccount.email,
+        image: finalImageUrl,
       );
+      await _localCache.saveUser(updatedUser);
+      return right(updatedUser);
     } on AppwriteException catch (e) {
+      if (isNetworkException(e)) {
+        final offlineUser = await saveOfflineAndQueue();
+        return right(offlineUser);
+      }
       return left(Failure(e.message ?? 'خطا در به‌روزرسانی پروفایل'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {
+      if (isNetworkException(e)) {
+        final offlineUser = await saveOfflineAndQueue();
+        return right(offlineUser);
+      }
       return left(Failure('خطای نامشخص: ${e.toString()}'));
     }
   }

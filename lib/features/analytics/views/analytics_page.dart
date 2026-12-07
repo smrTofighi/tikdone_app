@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:tikdone_app/core/utils/persian_number.dart';
 import 'package:tikdone_app/core/values/colors.dart';
+import 'package:tikdone_app/core/widgets/offline_status_icon.dart';
 import 'package:tikdone_app/core/widgets/shimmer_loading.dart';
 
 import '../view_model/analytics_view_model.dart';
@@ -127,15 +128,23 @@ class AnalyticsPage extends GetView<AnalyticsViewModel> {
                     TextStyle(fontSize: 12, color: context.appMutedTextColor)),
           ],
         ),
-        Container(
-          decoration: BoxDecoration(
-              color: context.appCardColor,
-              borderRadius: BorderRadius.circular(16)),
-          child: IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: AppColors.primary),
-            onPressed: () => controller.fetchAnalyticsData(),
-            tooltip: 'به‌روزرسانی آمار',
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const OfflineStatusIcon(compact: true),
+            const SizedBox(width: 8),
+            Container(
+              decoration: BoxDecoration(
+                  color: context.appCardColor,
+                  borderRadius: BorderRadius.circular(16)),
+              child: IconButton(
+                icon:
+                    const Icon(Icons.refresh_rounded, color: AppColors.primary),
+                onPressed: () => controller.fetchAnalyticsData(),
+                tooltip: 'به‌روزرسانی آمار',
+              ),
+            ),
+          ],
         )
       ],
     );
