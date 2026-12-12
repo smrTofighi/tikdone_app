@@ -12,13 +12,13 @@ import 'package:tikdone_app/data/services/offline_sync_service.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 import 'package:tikdone_app/core/utils/custom_snackbar.dart';
 import 'package:tikdone_app/data/models/user_model.dart';
-import 'package:tikdone_app/features/auth/model/auth_model.dart';
+import 'package:tikdone_app/features/auth/repository/auth_repository.dart';
 
 class AuthViewModel extends GetxController {
-  late AuthModel _model;
-  AuthModel get model => _model;
+  late AuthRepository _repository;
+  AuthRepository get repository => _repository;
   AuthViewModel() {
-    _model = AuthModel();
+    _repository = AuthRepository();
   }
   RxBool isLoading = RxBool(false);
   final RxBool isGoogleLoading = false.obs;
@@ -31,23 +31,23 @@ class AuthViewModel extends GetxController {
   }
 
   void updateCurrentUser(UserModel updatedUser) {
-    _model.userModel = updatedUser;
+    _repository.userModel = updatedUser;
     currentUser.value = updatedUser;
   }
 
   void clearSessionState() {
     final fallbackUser = UserModel(name: 'کاربر تیک‌دان', email: '');
-    _model.userModel = fallbackUser;
+    _repository.userModel = fallbackUser;
     currentUser.value = null;
   }
 
   void _enterOfflineMode() {
     final cachedUser = locator<LocalCacheService>().getCachedUser();
     if (cachedUser != null) {
-      _model.userModel = cachedUser;
+      _repository.userModel = cachedUser;
       currentUser.value = cachedUser;
     } else {
-      currentUser.value = _model.userModel;
+      currentUser.value = _repository.userModel;
     }
     Get.offNamed(AppPages.main);
   }
@@ -80,7 +80,7 @@ class AuthViewModel extends GetxController {
     }
 
     // حالت آنلاین با سشن ذخیره‌شده
-    final res = await _model.checkSession();
+    final res = await _repository.checkSession();
     await res.fold<Future<void>>(
       (failure) async {
         log(failure.message);
@@ -96,7 +96,7 @@ class AuthViewModel extends GetxController {
       },
       (session) async {
         userSession = session;
-        currentUser.value = _model.userModel;
+        currentUser.value = _repository.userModel;
         // قبل از باز شدن صفحه اصلی، تمام تغییرات آفلاین قبلی به سرور ارسال شوند
         await locator<OfflineSyncService>()
             .syncPendingOperations(refreshUI: false);
@@ -113,7 +113,7 @@ class AuthViewModel extends GetxController {
     required BuildContext context,
   }) async {
     isLoading(true);
-    var res = await _model.signInUser(
+    var res = await _repository.signInUser(
       email: email,
       password: password,
       firstName: firstName,
@@ -142,7 +142,7 @@ class AuthViewModel extends GetxController {
     required BuildContext context,
   }) async {
     isLoading(true);
-    var res = await _model.logInUser(email: email, password: password);
+    var res = await _repository.logInUser(email: email, password: password);
     res.fold(
       (failure) {
         log(failure.message);
@@ -152,7 +152,7 @@ class AuthViewModel extends GetxController {
       (session) {
         isLoading(false);
         userSession = session;
-        currentUser.value = _model.userModel;
+        currentUser.value = _repository.userModel;
         Get.offNamed(AppPages.main);
         CustomSnackbar.showSuccess(context, session.userId);
       },
@@ -162,7 +162,7 @@ class AuthViewModel extends GetxController {
   Future<void> logInWithGoogle(BuildContext context) async {
     if (isLoading.value || isGoogleLoading.value) return;
     isGoogleLoading(true);
-    final res = await _model.logInWithGoogle();
+    final res = await _repository.logInWithGoogle();
     res.fold(
       (failure) {
         log(failure.message);
@@ -174,11 +174,11 @@ class AuthViewModel extends GetxController {
       (session) {
         isGoogleLoading(false);
         userSession = session;
-        currentUser.value = _model.userModel;
+        currentUser.value = _repository.userModel;
         if (context.mounted) {
           CustomSnackbar.showSuccess(
             context,
-            'خوش آمدید ${_model.userModel.name}',
+            'خوش آمدید ${_repository.userModel.name}',
           );
         }
         Get.offNamed(AppPages.main);

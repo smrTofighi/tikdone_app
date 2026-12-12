@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:get/get.dart';
-import 'package:tikdone_app/features/analytics/views/analytics_page.dart';
+import 'package:tikdone_app/features/analytics/views/pages/analytics_page.dart';
 import 'package:tikdone_app/features/category/views/pages/categories_page.dart';
 import 'package:tikdone_app/features/home/views/home_page.dart';
 import 'package:tikdone_app/features/main/view_model/main_view_model.dart';

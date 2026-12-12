@@ -18,7 +18,7 @@ class SettingsViewModel extends GetxController {
   UserModel? get _currentUser {
     if (Get.isRegistered<AuthViewModel>()) {
       final authVM = Get.find<AuthViewModel>();
-      return authVM.currentUser.value ?? authVM.model.userModel;
+      return authVM.currentUser.value ?? authVM.repository.userModel;
     }
     return null;
   }

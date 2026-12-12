@@ -49,7 +49,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
     if (Get.isRegistered<AuthViewModel>()) {
       final authVM = Get.find<AuthViewModel>();
       final fullName =
-          authVM.currentUser.value?.name ?? authVM.model.userModel.name;
+          authVM.currentUser.value?.name ?? authVM.repository.userModel.name;
       return fullName.split(' ').first; // فقط نام کوچک را برمی‌گرداند
     }
     return 'کاربر';

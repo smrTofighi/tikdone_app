@@ -47,7 +47,7 @@ class ProfileViewModel extends GetxController {
   void _loadInitialUser() {
     if (Get.isRegistered<AuthViewModel>()) {
       final authVM = Get.find<AuthViewModel>();
-      final loadedUser = authVM.currentUser.value ?? authVM.model.userModel;
+      final loadedUser = authVM.currentUser.value ?? authVM.repository.userModel;
       _applyUser(loadedUser);
     } else {
       fetchProfile();

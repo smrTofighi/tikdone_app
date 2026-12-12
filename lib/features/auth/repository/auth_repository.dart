@@ -16,29 +16,13 @@ import 'package:tikdone_app/data/providers/appwrite_provider.dart';
 import 'package:tikdone_app/data/services/local_cache_service.dart';
 import 'package:tikdone_app/data/services/storage_service.dart';
 
-class AuthModel {
+class AuthRepository {
   final _connectionChecker = locator<InternetConnectionChecker>();
   final _appwrite = locator<AppwriteProvider>();
   final _storageService = locator<StorageService>();
   final _localCache = locator<LocalCacheService>();
   UserModel userModel = UserModel(name: 'کاربر تیک‌دان', email: '');
 
-
-
-/// Attempts to log in a user with the provided email and password.
-/// 
-/// This function checks for an internet connection before proceeding to create
-/// an email-password session using the Appwrite account service. If successful,
-/// it stores the userId and sessionId in the storage service.
-/// 
-/// It also retrieves and updates the user's profile information, including
-/// their name, email, and profile image from the user document.
-/// 
-/// Returns a `Future` that resolves to an `Either` containing a `Session` on
-/// success or a `Failure` with an error message on failure.
-/// 
-/// Possible failure reasons include lack of internet connection or exceptions
-/// from Appwrite services.
 
   Future<Either<Failure, Session>> logInUser(
       {required String email, required String password}) async {
@@ -137,7 +121,6 @@ class AuthModel {
     );
     await _localCache.saveUser(userModel);
   }
-
 
   /// Creates a new user and signs them in.
   ///
