@@ -160,7 +160,7 @@ class GreetingBanner extends GetView<HomeViewModel> {
                               color: AppColors.primary,
                             ),
                           ),
-                          const TextSpan(text: ' تسک انجام شده از '),
+                          const TextSpan(text: ' کار انجام شده از '),
                           TextSpan(
                             text: toPersianNumber(
                                 '${controller.totalTasksCount} کار امروز'),

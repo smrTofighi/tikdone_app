@@ -43,7 +43,7 @@ class CompletedTasksSection extends GetView<HomeViewModel> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'تسک‌های انجام‌شده امروز',
+                        'کارهای انجام‌شده امروز',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,

@@ -103,8 +103,8 @@ class CreateCategoryViewModel extends GetxController {
         (document) {
           final updatedCategory = CategoryModel.fromJson(document.data);
 
-          // نکته طلایی: انتقال تسک‌های لوکال از مدل قدیمی به مدل آپدیت شده
-          // تا تعداد تسک‌های فعال در UI صفر نشود!
+          // نکته طلایی: انتقال کارهای لوکال از مدل قدیمی به مدل آپدیت شده
+          // تا تعداد کارهای فعال در UI صفر نشود!
           updatedCategory.activeTodos = existingCategory?.activeTodos;
           updatedCategory.unActiveTodos = existingCategory?.unActiveTodos;
           updatedCategory.totalTodos = existingCategory?.totalTodos ?? 0;

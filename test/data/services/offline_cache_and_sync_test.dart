@@ -285,7 +285,7 @@ void main() {
       syncService: syncService,
     );
 
-    // ساخت دسته و تسک در حالت آفلاین
+    // ساخت دسته و کار در حالت آفلاین
     final addCatRes = await catRepo.addCategory(
       userId: 'user_1',
       title: 'خرید',
@@ -306,7 +306,7 @@ void main() {
     expect(addTaskRes.isRight(), isTrue);
     final taskId = addTaskRes.getOrElse((_) => throw '').$id;
 
-    // ویرایش و تغییر وضعیت تسک در حالت آفلاین
+    // ویرایش و تغییر وضعیت کار در حالت آفلاین
     await taskRepo.updateTask(
       id: taskId,
       title: 'شیر تازه',
@@ -322,7 +322,7 @@ void main() {
     expect(cachedTasks.first.title, 'شیر تازه');
     expect(cachedTasks.first.completed, isTrue);
 
-    // هر دو عملیات ویرایش و تیک روی تسکِ آفلاین باید داخل createTask ادغام شده باشند
+    // هر دو عملیات ویرایش و تیک روی کارِ آفلاین باید داخل createTask ادغام شده باشند
     final ops = localCache.getPendingOperations();
     expect(ops.length, 2);
     expect(ops[0].type, SyncOperationType.createCategory);
@@ -351,7 +351,7 @@ void main() {
       syncService: syncService,
     );
 
-    // ذخیره یک تسک از قبل در کش
+    // ذخیره یک کار از قبل در کش
     await localCache.saveAllTasks([
       TaskModel(
         id: 'existing_task',
@@ -364,7 +364,7 @@ void main() {
 
     // تغییر وضعیت و حذف در حالت آفلاین قبل از بستن اپ
     final createdRes = await taskRepo.createTask(
-      title: 'تسک آفلاین',
+      title: 'کار آفلاین',
       description: '',
       categoryId: 'cat_1',
       priority: 0,
@@ -372,7 +372,7 @@ void main() {
     );
     final createdId = createdRes.getOrElse((_) => throw '').$id;
     await taskRepo.updateCompleted(id: 'existing_task', completed: true);
-    await taskRepo.deleteTask(id: createdId); // تسک آفلاین حذف شد پس نباید درخواست ایجاد برود
+    await taskRepo.deleteTask(id: createdId); // کار آفلاین حذف شد پس نباید درخواست ایجاد برود
 
     expect(localCache.getPendingOperations().length, 1);
     expect(

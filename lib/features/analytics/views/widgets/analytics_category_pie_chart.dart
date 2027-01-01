@@ -63,7 +63,7 @@ class AnalyticsCategoryPieChart extends GetView<AnalyticsViewModel> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 32),
                 child: Text(
-                  'در این بازه زمانی تسکی برای نمایش وجود ندارد.',
+                  'در این بازه زمانی کاری برای نمایش وجود ندارد.',
                   style: TextStyle(
                     fontSize: 12,
                     color: context.appMutedTextColor,
@@ -103,7 +103,7 @@ class AnalyticsCategoryPieChart extends GetView<AnalyticsViewModel> {
                             ),
                           ),
                           Text(
-                            'کل تسک‌های بازه',
+                            'کل کارهای بازه',
                             style: TextStyle(
                               fontSize: 10,
                               color: context.appMutedTextColor,
@@ -165,7 +165,7 @@ class AnalyticsCategoryPieChart extends GetView<AnalyticsViewModel> {
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     Text(
-                                      toPersianNumber('${item['tasks']} تسک'),
+                                      toPersianNumber('${item['tasks']} کار'),
                                       style: TextStyle(
                                         fontSize: 9,
                                         color: context.appMutedTextColor,

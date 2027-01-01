@@ -96,7 +96,7 @@ class AnalyticsHeroCard extends GetView<AnalyticsViewModel> {
                           ),
                           Text(
                             toPersianNumber(
-                              '${controller.completedTasks.value} تسک از '
+                              '${controller.completedTasks.value} کار از '
                               '${controller.totalTasks.value} کل',
                             ),
                             style: TextStyle(
@@ -193,7 +193,7 @@ class AnalyticsHeroCard extends GetView<AnalyticsViewModel> {
                                 Text(
                                   controller.currentStreak.value > 0
                                       ? 'عالی، روی دور افتادی! 🔥'
-                                      : 'امروز اولین تسک رو تیک بزن!',
+                                      : 'امروز اولین کار رو تیک بزن!',
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: context.appMutedTextColor,

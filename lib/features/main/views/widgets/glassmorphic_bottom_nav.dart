@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:tikdone_app/core/routes/pages.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
 import 'package:tikdone_app/core/values/colors.dart';
 import 'package:tikdone_app/features/main/view_model/main_view_model.dart';
@@ -75,35 +74,57 @@ class GlassmorphicBottomNav extends StatelessWidget {
               child: Transform.translate(
                 offset: const Offset(0, -20),
                 child: GestureDetector(
-                  onTap: () => Get.toNamed(AppPages.createCategory),
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [
-                          AppColors.primary,
-                          AppColors.primary,
-                          AppColors.secondary
-                        ],
-                        begin: Alignment.topRight,
-                        end: Alignment.bottomLeft,
+                  onTap: controller.toggleCreateMenu,
+                  child: Obx(() {
+                    final isOpen = controller.isCreateMenuOpen.value;
+                    return AnimatedScale(
+                      scale: isOpen ? 1.06 : 1.0,
+                      duration: const Duration(milliseconds: 280),
+                      curve: Curves.easeOutBack,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 280),
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            colors: isOpen
+                                ? const [
+                                    AppColors.secondary,
+                                    AppColors.tertiary,
+                                  ]
+                                : const [
+                                    AppColors.primary,
+                                    AppColors.primary,
+                                    AppColors.secondary,
+                                  ],
+                            begin: Alignment.topRight,
+                            end: Alignment.bottomLeft,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: (isOpen
+                                      ? AppColors.tertiary
+                                      : AppColors.primary)
+                                  .withValues(alpha: isOpen ? 0.45 : 0.4),
+                              blurRadius: isOpen ? 28 : 24,
+                              offset: const Offset(0, 10),
+                            )
+                          ],
+                        ),
+                        child: AnimatedRotation(
+                          turns: isOpen ? 0.125 : 0.0,
+                          duration: const Duration(milliseconds: 280),
+                          curve: Curves.easeOutBack,
+                          child: const Icon(
+                            Icons.add_rounded,
+                            color: Colors.white,
+                            size: 32,
+                          ),
+                        ),
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.4),
-                          blurRadius: 24,
-                          offset: const Offset(0, 10),
-                        )
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.add_rounded,
-                      color: Colors.white,
-                      size: 32,
-                    ),
-                  ),
+                    );
+                  }),
                 ),
               ),
             ),

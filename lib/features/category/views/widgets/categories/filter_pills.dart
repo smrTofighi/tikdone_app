@@ -10,7 +10,7 @@ class FilterPills extends GetView<CategoriesViewModel> {
 
   final filters = [
     {'key': 'all', 'label': 'همه'},
-    {'key': 'active', 'label': 'دارای تسک فعال'},
+    {'key': 'active', 'label': 'دارای کار فعال'},
     {'key': 'high-priority', 'label': 'پراولویت'},
     {'key': 'completed', 'label': 'تکمیل‌شده'},
   ];

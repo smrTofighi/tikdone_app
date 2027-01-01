@@ -140,7 +140,7 @@ class TaskRepository {
         return right(_buildLocalDocument(documentId, data));
       }
       await _localCache.removeTask(documentId);
-      return left(Failure(e.message ?? 'خطا در ایجاد تسک'));
+      return left(Failure(e.message ?? 'خطا در ایجاد کار'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {
@@ -157,7 +157,7 @@ class TaskRepository {
   }
 
   // ==========================================
-  // متد واکشی تسک‌های فقط امروز (برای صفحه خانه)
+  // متد واکشی کارهای فقط امروز (برای صفحه خانه)
   // ==========================================
   Future<Either<Failure, List<TaskModel>>> getTodayTasks() async {
     try {
@@ -254,7 +254,7 @@ class TaskRepository {
         return right(_buildLocalDocument(id, docData));
       }
       await _localCache.saveAllTasks(previousTasks);
-      return left(Failure(e.message ?? 'خطا در تغییر وضعیت تسک'));
+      return left(Failure(e.message ?? 'خطا در تغییر وضعیت کار'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {
@@ -320,7 +320,7 @@ class TaskRepository {
   }
 
   // ==========================================
-  // متد ویرایش تسک (بدون تغییر وضعیت completed)
+  // متد ویرایش کار (بدون تغییر وضعیت completed)
   // ==========================================
   Future<Either<Failure, Document>> updateTask({
     required String id,
@@ -381,7 +381,7 @@ class TaskRepository {
         return right(_buildLocalDocument(id, docData));
       }
       await _localCache.saveAllTasks(previousTasks);
-      return left(Failure(e.message ?? 'خطا در ویرایش تسک'));
+      return left(Failure(e.message ?? 'خطا در ویرایش کار'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {
@@ -398,7 +398,7 @@ class TaskRepository {
   }
 
   // ==========================================
-  // متد حذف تک تسک (برای دکمه سطل زباله در TaskItem)
+  // متد حذف تک کار (برای دکمه سطل زباله در TaskItem)
   // ==========================================
   Future<Either<Failure, void>> deleteTask({required String id}) async {
     final previousTasks = _localCache.getCachedTasks();
@@ -433,7 +433,7 @@ class TaskRepository {
         return right(null);
       }
       await _localCache.saveAllTasks(previousTasks);
-      return left(Failure(e.message ?? 'خطا در حذف تسک'));
+      return left(Failure(e.message ?? 'خطا در حذف کار'));
     } on ServerException catch (e) {
       return left(Failure(e.message));
     } catch (e) {

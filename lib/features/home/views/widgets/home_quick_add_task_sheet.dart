@@ -196,7 +196,7 @@ class _HomeQuickAddTaskSheetState extends State<HomeQuickAddTaskSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'افزودن تسک جدید برای امروز',
+                'افزودن کار جدید برای امروز',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -758,7 +758,7 @@ class _HomeQuickAddTaskSheetState extends State<HomeQuickAddTaskSheet> {
           Overlay.maybeOf(targetCtx) != null) {
         CustomSnackbar.showSuccess(
           targetCtx,
-          'تسک جدید برای امروز با موفقیت ثبت شد.',
+          'کار جدید برای امروز با موفقیت ثبت شد.',
         );
       }
     }
@@ -799,7 +799,7 @@ class _HomeQuickAddTaskSheetState extends State<HomeQuickAddTaskSheet> {
                       Icon(Icons.task_alt_rounded, color: Colors.white),
                       SizedBox(width: 8),
                       Text(
-                        'ثبت و ذخیره تسک',
+                        'ثبت و ذخیره کار',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

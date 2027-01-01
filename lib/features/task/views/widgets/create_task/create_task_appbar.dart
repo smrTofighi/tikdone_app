@@ -19,7 +19,7 @@ class CreateTaskAppBar extends GetView<CreateTaskViewModel> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // تغییر هوشمند عنوان
-                  Text(controller.isEditing ? 'ویرایش تسک' : 'افزودن تسک جدید',
+                  Text(controller.isEditing ? 'ویرایش کار' : 'افزودن کار جدید',
                       style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -27,7 +27,7 @@ class CreateTaskAppBar extends GetView<CreateTaskViewModel> {
                   // تغییر هوشمند زیرنویس
                   Text(
                       controller.isEditing
-                          ? 'جزئیات تسک رو به‌روزرسانی کن!'
+                          ? 'جزئیات کار رو به‌روزرسانی کن!'
                           : 'انجامش بده و ذهنت رو آزاد کن!',
                       style: TextStyle(
                           fontSize: 11, color: context.appMutedTextColor)),

@@ -66,7 +66,7 @@ class DueDateTaskCard extends GetView<CreateTaskViewModel> {
                 children: [
                   Icon(Icons.calendar_today_rounded, size: 18, color: color),
                   const SizedBox(width: 6),
-                  Text('موعد انجام تسک',
+                  Text('موعد انجام کار',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,

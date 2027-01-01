@@ -37,7 +37,7 @@ class QuickAddTask extends GetView<CategoryWorkspaceViewModel> {
             child: TextField(
               controller: controller.taskController,
               decoration: const InputDecoration(
-                hintText: 'افزودن سریع تسک...',
+                hintText: 'افزودن سریع کار...',
                 hintStyle: TextStyle(fontSize: 13, color: Colors.grey),
                 border: InputBorder.none,
               ),

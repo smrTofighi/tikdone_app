@@ -78,7 +78,7 @@ class CreateTaskViewModel extends GetxController {
     if (val && (!pickDateEnabled.value || dueDate.value == null)) {
       // اگر کاربر خواست یادآور رو روشن کنه ولی تاریخی نبود، جلوش رو می‌گیریم
       Get.snackbar('توجه',
-          'برای تنظیم یادآور، ابتدا باید "موعد انجام تسک" را فعال کنید.',
+          'برای تنظیم یادآور، ابتدا باید "موعد انجام کار" را فعال کنید.',
           backgroundColor: Colors.orange.withValues(alpha: 0.9),
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,
@@ -168,7 +168,7 @@ class CreateTaskViewModel extends GetxController {
   void saveTask() async {
     final title = titleController.text.trim();
     if (title.isEmpty) {
-      Get.snackbar('خطا', 'لطفاً عنوان تسک را وارد کنید.');
+      Get.snackbar('خطا', 'لطفاً عنوان کار را وارد کنید.');
       return;
     }
 
@@ -218,7 +218,7 @@ class CreateTaskViewModel extends GetxController {
             Get.find<CategoryWorkspaceViewModel>().updateTodoLocal(updatedTodo);
           }
           Get.back();
-          Get.snackbar('موفق', 'تسک با موفقیت ویرایش شد',
+          Get.snackbar('موفق', 'کار با موفقیت ویرایش شد',
               backgroundColor: Colors.green, colorText: Colors.white);
         },
       );
@@ -248,7 +248,7 @@ class CreateTaskViewModel extends GetxController {
             Get.find<CategoryWorkspaceViewModel>().addTodoLocal(newTodo);
           }
           Get.back();
-          Get.snackbar('موفق', 'تسک با موفقیت ذخیره شد',
+          Get.snackbar('موفق', 'کار با موفقیت ذخیره شد',
               backgroundColor: Colors.green, colorText: Colors.white);
         },
       );

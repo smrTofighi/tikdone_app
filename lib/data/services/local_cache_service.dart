@@ -115,7 +115,7 @@ class LocalCacheService {
         .map((e) => CategoryModel.fromJson(Map<String, dynamic>.from(e)))
         .toList();
 
-    // همگام‌سازی شمارنده‌های دسته‌بندی با تسک‌های کش‌شده (در صورت وجود)
+    // همگام‌سازی شمارنده‌های دسته‌بندی با کارهای کش‌شده (در صورت وجود)
     if (hasCachedTasks()) {
       final tasks = getCachedTasks();
       for (final category in categories) {
@@ -166,7 +166,7 @@ class LocalCacheService {
   }
 
   // ==========================================
-  // کش تسک‌ها
+  // کش کارها
   // ==========================================
 
   Future<void> saveAllTasks(List<TaskModel> tasks) async {
@@ -306,7 +306,7 @@ class LocalCacheService {
     final existing = getCachedTasks();
     final serverIds = serverTodayTasks.map((t) => t.id).toSet();
 
-    // حفظ تسک‌های روزهای دیگر و تسک‌های در انتظار همگام‌سازی
+    // حفظ کارهای روزهای دیگر و کارهای در انتظار همگام‌سازی
     final kept = existing.where((t) {
       if (protectedTaskIds.contains(t.id) && !serverIds.contains(t.id)) {
         return true;
@@ -446,7 +446,7 @@ class LocalCacheService {
                 e.type == SyncOperationType.updateCategory ||
                 e.type == SyncOperationType.updateCategoryPin) &&
             e.entityId == op.entityId);
-        // حذف عملیات تسک‌های متعلق به این دسته‌بندی که هنوز سینک نشده‌اند
+        // حذف عملیات کارهای متعلق به این دسته‌بندی که هنوز سینک نشده‌اند
         ops.removeWhere((e) =>
             e.type == SyncOperationType.createTask &&
             e.payload['categoryId'] == op.entityId);

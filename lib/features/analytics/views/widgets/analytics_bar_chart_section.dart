@@ -60,7 +60,7 @@ class AnalyticsBarChartSection extends GetView<AnalyticsViewModel> {
                   ),
                   child: Text(
                     toPersianNumber(
-                      'میانگین: ${controller.averageTasksPerDay.value} تسک',
+                      'میانگین: ${controller.averageTasksPerDay.value} کار',
                     ),
                     style: TextStyle(
                       fontSize: 10,
@@ -83,7 +83,7 @@ class AnalyticsBarChartSection extends GetView<AnalyticsViewModel> {
                       getTooltipColor: (_) => AppColors.primary,
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
                         return BarTooltipItem(
-                          toPersianNumber('${rod.toY.toInt()} تسک'),
+                          toPersianNumber('${rod.toY.toInt()} کار'),
                           const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,

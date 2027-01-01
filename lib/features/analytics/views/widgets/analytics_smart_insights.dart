@@ -47,7 +47,7 @@ class AnalyticsSmartInsights extends GetView<AnalyticsViewModel> {
             description: controller.currentStreak.value > 0
                 ? toPersianNumber(
                     'شما ${controller.currentStreak.value} روز متوالی است که '
-                    'تسک‌هایتان را پیش می‌برید.',
+                    'کارهایتان را پیش می‌برید.',
                   )
                 : 'با تکمیل منظم کارهای روزانه، زنجیره موفقیت خود را بسازید.',
             color: Colors.amber,

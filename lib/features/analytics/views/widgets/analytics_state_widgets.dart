@@ -66,7 +66,7 @@ class AnalyticsEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'با ساخت و تکمیل اولین تسک‌ها، نمودارهای پیشرفتت اینجا ظاهر میشن.',
+            'با ساخت و تکمیل اولین کارها، نمودارهای پیشرفتت اینجا ظاهر میشن.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,

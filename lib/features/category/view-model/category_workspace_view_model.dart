@@ -10,7 +10,7 @@ import 'package:tikdone_app/features/task/repository/task_repository.dart';
 
 import '../../../data/models/category_model.dart';
 import '../../../data/models/task_model.dart';
-// import 'package:tikdone_app/data/models/todo_model.dart'; // مدل تسک‌های شما
+// import 'package:tikdone_app/data/models/todo_model.dart'; // مدل کارهای شما
 
 class CategoryWorkspaceViewModel extends GetxController
     with StateMixin<List<TaskModel>> {
@@ -37,18 +37,18 @@ class CategoryWorkspaceViewModel extends GetxController
     }
     return null;
   }
-  // استخراج تسک‌ها بر اساس فیلتر انتخاب شده
+  // استخراج کارها بر اساس فیلتر انتخاب شده
   final RxList<TaskModel> allTasks = <TaskModel>[].obs;
 
-  // استخراج تسک‌ها بر اساس فیلتر انتخاب شده همراه با مرتب‌سازی هوشمند
+  // استخراج کارها بر اساس فیلتر انتخاب شده همراه با مرتب‌سازی هوشمند
   List<TaskModel> get filteredTasks {
     List<TaskModel> result;
 
     if (activeFilter.value == 'in_progress') {
-      // فقط تسک‌های ناتمام
+      // فقط کارهای ناتمام
       result = allTasks.where((task) => !task.completed).toList();
     } else if (activeFilter.value == 'completed') {
-      // فقط تسک‌های تمام‌شده
+      // فقط کارهای تمام‌شده
       result = allTasks.where((task) => task.completed).toList();
     } else {
       // حالت 'all' (همه موارد)
@@ -113,7 +113,7 @@ class CategoryWorkspaceViewModel extends GetxController
 
     // TODO: ارسال به Appwrite و سپس آپدیت لوکال لیست
     taskController.clear();
-    Get.snackbar('موفق', 'تسک جدید به ${category.value.title} اضافه شد');
+    Get.snackbar('موفق', 'کار جدید به ${category.value.title} اضافه شد');
   }
 
   void deleteCategory() {
@@ -122,7 +122,7 @@ class CategoryWorkspaceViewModel extends GetxController
       titleStyle:
           const TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
       middleText:
-          'آیا از حذف «${category.value.title}» و تمام تسک‌های آن مطمئن هستید؟',
+          'آیا از حذف «${category.value.title}» و تمام کارهای آن مطمئن هستید؟',
       textConfirm: 'بله، حذف کن',
       textCancel: 'انصراف',
       confirmTextColor: Colors.white,
@@ -181,7 +181,7 @@ class CategoryWorkspaceViewModel extends GetxController
     super.onClose();
   }
 
-// تغییر وضعیت تسک (Optimistic Update)
+// تغییر وضعیت کار (Optimistic Update)
   void toggleTaskStatus(TaskModel task) async {
     // ۱. ذخیره وضعیت قبلی برای حالت خطا (Rollback)
     final bool originalStatus = task.completed;
@@ -189,7 +189,7 @@ class CategoryWorkspaceViewModel extends GetxController
     // ۲. تغییر خوش‌بینانه در استیتِ لوکال
     task.completed = !originalStatus;
 
-    // ۳. جابجایی تسک بین لیست‌ها و آپدیت عدد پیشرفت
+    // ۳. جابجایی کار بین لیست‌ها و آپدیت عدد پیشرفت
     category.update((val) {
       if (val == null) return;
 
@@ -198,13 +198,13 @@ class CategoryWorkspaceViewModel extends GetxController
       val.unActiveTodos ??= [];
 
       if (task.completed) {
-        // تسک تیک خورده: از لیست فعال حذف، به غیرفعال (تکمیل‌شده) اضافه
+        // کار تیک خورده: از لیست فعال حذف، به غیرفعال (تکمیل‌شده) اضافه
         val.activeTodos!.removeWhere((element) => element.id == task.id);
         val.unActiveTodos!.add(task);
         // آپدیت شمارنده
         val.completedTodos += 1;
       } else {
-        // تیک تسک برداشته شده: از غیرفعال حذف، به فعال اضافه
+        // تیک کار برداشته شده: از غیرفعال حذف، به فعال اضافه
         val.unActiveTodos!.removeWhere((element) => element.id == task.id);
         val.activeTodos!.add(task);
         // آپدیت شمارنده
@@ -213,7 +213,7 @@ class CategoryWorkspaceViewModel extends GetxController
       }
     });
 
-    // ۴. اعمال تغییرات در لیست تسک‌ها به صورت آنی
+    // ۴. اعمال تغییرات در لیست کارها به صورت آنی
     allTasks.refresh();
     _syncWithMainCategories();
     _syncHomeTaskToggled(task);
@@ -235,12 +235,12 @@ class CategoryWorkspaceViewModel extends GetxController
           val.unActiveTodos ??= [];
 
           if (originalStatus) {
-            // در واقع تسک تکمیل‌شده بود، پس برش می‌گردونیم
+            // در واقع کار تکمیل‌شده بود، پس برش می‌گردونیم
             val.activeTodos!.removeWhere((element) => element.id == task.id);
             val.unActiveTodos!.add(task);
             val.completedTodos += 1;
           } else {
-            // در واقع تسک فعال بود
+            // در واقع کار فعال بود
             val.unActiveTodos!.removeWhere((element) => element.id == task.id);
             val.activeTodos!.add(task);
             val.completedTodos =
@@ -255,7 +255,7 @@ class CategoryWorkspaceViewModel extends GetxController
         // نمایش اخطار به کاربر
         Get.snackbar(
           'خطا در ارتباط',
-          'وضعیت تسک در سرور ذخیره نشد. لطفاً اینترنت را بررسی کنید.',
+          'وضعیت کار در سرور ذخیره نشد. لطفاً اینترنت را بررسی کنید.',
           backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,
@@ -290,11 +290,11 @@ class CategoryWorkspaceViewModel extends GetxController
       val.totalTodos += 1;
     });
 
-    // ۲. اضافه کردن تسک به لیست برای رندر شدن در UI
+    // ۲. اضافه کردن کار به لیست برای رندر شدن در UI
     allTasks.insert(0, newTodo);
 
     // ۳. رفع باگ اول: اگر صفحه روی حالت "خالی" (Empty) بود،
-    // حالا که تسک داریم باید وضعیت صفحه را به "موفقیت" (Success) تغییر دهیم
+    // حالا که کار داریم باید وضعیت صفحه را به "موفقیت" (Success) تغییر دهیم
     if (status.isEmpty) {
       change(allTasks, status: RxStatus.success());
     }
@@ -305,7 +305,7 @@ class CategoryWorkspaceViewModel extends GetxController
     _refreshAnalyticsIfActive();
   }
 
-  // آپدیت زنده تسکِ ویرایش شده در رابط کاربری
+  // آپدیت زنده کارِ ویرایش شده در رابط کاربری
   void updateTodoLocal(TaskModel updatedTask) {
     // ۱. آپدیت در لیست اصلی (برای رندر شدن سریع در UI)
     final index = allTasks.indexWhere((t) => t.id == updatedTask.id);
@@ -334,11 +334,11 @@ class CategoryWorkspaceViewModel extends GetxController
   }
 
   // ==========================================
-  // متدهای حذف تسک (Optimistic Delete)
+  // متدهای حذف کار (Optimistic Delete)
   // ==========================================
   void deleteTask(TaskModel task) {
     Get.defaultDialog(
-      title: 'حذف تسک',
+      title: 'حذف کار',
       titleStyle:
           const TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
       middleText: 'آیا از حذف "${task.title}" مطمئن هستید؟',
@@ -380,7 +380,7 @@ class CategoryWorkspaceViewModel extends GetxController
     _syncWithMainCategories();
     _syncHomeTaskDeleted(task.id);
 
-    // ۵. مدیریت حالت Empty (اگر آخرین تسک را پاک کردیم، صفحه باید پیام خالی بودن بدهد)
+    // ۵. مدیریت حالت Empty (اگر آخرین کار را پاک کردیم، صفحه باید پیام خالی بودن بدهد)
     if (allTasks.isEmpty) {
       change(allTasks, status: RxStatus.empty());
     }
@@ -418,7 +418,7 @@ class CategoryWorkspaceViewModel extends GetxController
 
         Get.snackbar(
           'خطا در حذف',
-          'ارتباط با سرور برقرار نشد و تسک برگردانده شد.',
+          'ارتباط با سرور برقرار نشد و کار برگردانده شد.',
           backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,

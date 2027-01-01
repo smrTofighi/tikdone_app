@@ -131,7 +131,7 @@ class CategoryCard extends StatelessWidget {
                                       const SizedBox(width: 4),
                                       Text(
                                           toPersianNumber(
-                                              '${category.activeTasks} تسک فعال'),
+                                              '${category.activeTasks} کار فعال'),
                                           style: TextStyle(
                                               fontSize: 10,
                                               color: color,

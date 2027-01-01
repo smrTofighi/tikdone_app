@@ -6,6 +6,7 @@ import 'package:tikdone_app/features/category/views/pages/categories_page.dart';
 import 'package:tikdone_app/features/home/views/home_page.dart';
 import 'package:tikdone_app/features/main/view_model/main_view_model.dart';
 import 'package:tikdone_app/features/settings/views/settings_page.dart';
+import 'widgets/create_action_menu_overlay.dart';
 import 'widgets/glassmorphic_bottom_nav.dart';
 
 class MainPage extends StatelessWidget {
@@ -20,11 +21,26 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.appBackgroundColor,
-      extendBody: true,
-      body: Obx(() => pages[controller.selectedIndex.value]),
-      bottomNavigationBar: const GlassmorphicBottomNav(),
+    return Obx(
+      () => PopScope(
+        canPop: !controller.isCreateMenuOpen.value,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && controller.isCreateMenuOpen.value) {
+            controller.closeCreateMenu();
+          }
+        },
+        child: Scaffold(
+          backgroundColor: context.appBackgroundColor,
+          extendBody: true,
+          body: Stack(
+            children: [
+              pages[controller.selectedIndex.value],
+              CreateActionMenuOverlay(controller: controller),
+            ],
+          ),
+          bottomNavigationBar: const GlassmorphicBottomNav(),
+        ),
+      ),
     );
   }
 }

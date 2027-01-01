@@ -82,7 +82,7 @@ class HomeCategoryCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        toPersianNumber('${category.activeTasks} تسک فعال'),
+                        toPersianNumber('${category.activeTasks} کار فعال'),
                         style: TextStyle(
                           fontSize: 10,
                           color: context.appMutedTextColor,

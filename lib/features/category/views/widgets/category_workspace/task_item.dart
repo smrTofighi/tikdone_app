@@ -105,7 +105,7 @@ class _TaskItemState extends State<TaskItem> {
                   ),
                   const SizedBox(width: 12),
 
-                  // عنوان و تاریخ تسک
+                  // عنوان و تاریخ کار
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +255,7 @@ class _TaskItemState extends State<TaskItem> {
                         size: 20, color: Colors.redAccent),
                     visualDensity: VisualDensity.compact,
                     onPressed: () {
-                      // اتصال به متد حذف تسک در کنترلر
+                      // اتصال به متد حذف کار در کنترلر
                       controller.deleteTask(widget.task);
                     },
                   ),

@@ -40,7 +40,7 @@ class NotificationService {
   }
 
   // ==========================================
-  // زمان‌بندی نوتیفیکیشن برای یک تسک
+  // زمان‌بندی نوتیفیکیشن برای یک کار
   // ==========================================
   Future<void> scheduleTaskNotification({
     required String taskId,
@@ -57,8 +57,8 @@ class NotificationService {
     const NotificationDetails details = NotificationDetails(
       android: AndroidNotificationDetails(
         'tikdone_reminders',
-        'یادآور تسک‌ها',
-        channelDescription: 'اعلان‌های مربوط به سررسید تسک‌های تیک‌دان',
+        'یادآور کارها',
+        channelDescription: 'اعلان‌های مربوط به سررسید کارهای تیک‌دان',
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
@@ -80,7 +80,7 @@ class NotificationService {
       await _notificationsPlugin.zonedSchedule(
         id: notificationId,
         title: title,
-        body: body.isEmpty ? 'زمان انجام تسک فرا رسیده است!' : body,
+        body: body.isEmpty ? 'زمان انجام کار فرا رسیده است!' : body,
         scheduledDate: tzScheduledDate,
         notificationDetails: details,
         androidScheduleMode: scheduleMode,
@@ -92,7 +92,7 @@ class NotificationService {
           await _notificationsPlugin.zonedSchedule(
             id: notificationId,
             title: title,
-            body: body.isEmpty ? 'زمان انجام تسک فرا رسیده است!' : body,
+            body: body.isEmpty ? 'زمان انجام کار فرا رسیده است!' : body,
             scheduledDate: tzScheduledDate,
             notificationDetails: details,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -107,7 +107,7 @@ class NotificationService {
   }
 
   // ==========================================
-  // لغو نوتیفیکیشن (وقتی تسک حذف یا تکمیل شد)
+  // لغو نوتیفیکیشن (وقتی کار حذف یا تکمیل شد)
   // ==========================================
   Future<void> cancelTaskNotification(String taskId) async {
     try {

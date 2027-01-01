@@ -34,7 +34,7 @@ class CategoryModel {
   // درصد پیشرفت (صحیح - برای نمایش در UI)
   int get progressPercent => (percentage * 100).toInt();
 
-  // تعداد تسک‌های فعال
+  // تعداد کارهای فعال
   int get activeTasks =>
       totalTodos > completedTodos ? totalTodos - completedTodos : 0;
 

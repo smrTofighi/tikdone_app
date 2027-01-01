@@ -167,7 +167,7 @@ class CategoryRepository {
             .map((e) => CategoryModel.fromJson(e.data))
             .toList();
 
-        // ۲. دریافت همه تسک‌های کاربر برای محاسبه دقیق پیشرفت و بروزرسانی کش تسک‌ها
+        // ۲. دریافت همه کارهای کاربر برای محاسبه دقیق پیشرفت و بروزرسانی کش کارها
         DocumentList todoDocs =
             await _appwriteProvider.databases!.listDocuments(
           databaseId: AppwriteConfig.databaseId,

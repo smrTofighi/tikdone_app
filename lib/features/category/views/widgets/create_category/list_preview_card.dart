@@ -122,7 +122,7 @@ class LivePreviewCard extends StatelessWidget {
                                             color: color,
                                             shape: BoxShape.circle)),
                                     const SizedBox(width: 4),
-                                    Text('۰ تسک فعال',
+                                    Text('۰ کار فعال',
                                         style: TextStyle(
                                             fontSize: 11,
                                             color: context.appMutedTextColor)),

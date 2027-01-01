@@ -57,7 +57,7 @@ class SummaryRibbon extends GetView<CategoriesViewModel> {
                 // حذف .value چون totalActiveTasksCount یک Getter است
                 Obx(() => Text(
                       toPersianNumber(
-                          '${controller.totalActiveTasksCount} تسک در جریان'),
+                          '${controller.totalActiveTasksCount} کار در جریان'),
                       style: TextStyle(
                         fontSize: 12,
                         color: context.appMutedTextColor,

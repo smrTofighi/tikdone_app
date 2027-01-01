@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:tikdone_app/core/themes/app_theme_colors.dart';
-import 'package:tikdone_app/core/values/colors.dart';
-import 'package:tikdone_app/features/home/views/widgets/home_quick_add_task_sheet.dart';
 
 /// Empty-state view displayed when there are no tasks scheduled for today.
 class HomeEmptyState extends StatelessWidget {
@@ -16,7 +14,7 @@ class HomeEmptyState extends StatelessWidget {
           const Text('🎉', style: TextStyle(fontSize: 48)),
           const SizedBox(height: 16),
           Text(
-            'هیچ تسکی برای امروز نداری!',
+            'هیچ کاری برای امروز نداری!',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,
@@ -25,22 +23,12 @@ class HomeEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'میتونی استراحت کنی یا یک کار جدید تعریف کنی.',
+            'میتونی استراحت کنی یا با دکمه + یک کار جدید اضافه کنی.',
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
               color: context.appMutedTextColor,
             ),
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () => HomeQuickAddTaskSheet.show(context),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: const Text('ایجاد تسک جدید'),
           ),
         ],
       ),

@@ -175,7 +175,7 @@ class AnalyticsViewModel extends GetxController with StateMixin {
     DateTime checkDate =
         DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
 
-    // اگر امروز هنوز تسکی تیک نخورده، بررسی را از دیروز شروع کن تا زنجیره نپرد
+    // اگر امروز هنوز کاری تیک نخورده، بررسی را از دیروز شروع کن تا زنجیره نپرد
     if (!completedWithDate.contains(checkDate)) {
       checkDate = checkDate.subtract(const Duration(days: 1));
     }
@@ -187,7 +187,7 @@ class AnalyticsViewModel extends GetxController with StateMixin {
 
     currentStreak.value = streak;
 
-    // محاسبه سطح کاربر (مثلاً به ازای هر ۱۰ تسک تکمیل‌شده، ۱ سطح بالا می‌رود)
+    // محاسبه سطح کاربر (مثلاً به ازای هر ۱۰ کار تکمیل‌شده، ۱ سطح بالا می‌رود)
     final totalAllTimeCompleted = allTasks.where((t) => t.completed).length;
     currentLevel.value = (totalAllTimeCompleted ~/ 10) + 1;
   }

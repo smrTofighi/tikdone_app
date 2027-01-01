@@ -52,7 +52,7 @@ class CreateTaskButtonActions extends GetView<CreateTaskViewModel> {
                               Text(
                                   controller.isEditing
                                       ? 'ذخیره تغییرات'
-                                      : 'ثبت و ذخیره تسک',
+                                      : 'ثبت و ذخیره کار',
                                   style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,

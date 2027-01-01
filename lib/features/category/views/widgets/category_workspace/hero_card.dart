@@ -66,7 +66,7 @@ class HeroCard extends GetView<CategoryWorkspaceViewModel> {
                               borderRadius: BorderRadius.circular(12)),
                           child: Text(
                               toPersianNumber(
-                                  '${cat.value.activeTasks} تسک فعال'),
+                                  '${cat.value.activeTasks} کار فعال'),
                               style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,

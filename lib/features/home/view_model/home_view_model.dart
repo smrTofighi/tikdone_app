@@ -36,7 +36,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
 
   final RxBool isCreatingQuickTask = false.obs;
 
-  // لیست زنده تسک‌های امروز
+  // لیست زنده کارهای امروز
   final RxList<TaskModel> todayTasks = <TaskModel>[].obs;
 
   @override
@@ -134,7 +134,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
   }) async {
     final trimmedTitle = title.trim();
     if (trimmedTitle.isEmpty) {
-      _showSafeError(context, 'لطفاً عنوان تسک را وارد کنید.');
+      _showSafeError(context, 'لطفاً عنوان کار را وارد کنید.');
       return false;
     }
     if (categoryId.isEmpty) {
@@ -242,7 +242,7 @@ class HomeViewModel extends GetxController with StateMixin<List<TaskModel>> {
 
         Get.snackbar(
           'خطا در ارتباط',
-          'وضعیت تسک ذخیره نشد. لطفاً اینترنت را بررسی کنید.',
+          'وضعیت کار ذخیره نشد. لطفاً اینترنت را بررسی کنید.',
           backgroundColor: Colors.redAccent.withValues(alpha: 0.9),
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,

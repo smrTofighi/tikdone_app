@@ -52,7 +52,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
                         ),
                       ),
 
-                      // لیست تسک‌ها با مدیریت State
+                      // لیست کارها با مدیریت State
                       SliverPadding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         sliver: controller.obx(
@@ -68,7 +68,7 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
                                     context, activeFilter);
                               }
 
-                              // نمایش لیست تسک‌ها
+                              // نمایش لیست کارها
                               return SliverList(
                                 delegate: SliverChildBuilderDelegate(
                                   (context, index) =>
@@ -123,18 +123,18 @@ class CategoryWorkspacePage extends GetView<CategoryWorkspaceViewModel> {
       case 'in_progress':
         emoji = '🎉';
         title = 'همه‌چیز مرتبه!';
-        subtitle = 'هیچ تسکِ در انتظاری نداری، خسته نباشی.';
+        subtitle = 'هیچ کارِ در انتظاری نداری، خسته نباشی.';
         break;
       case 'completed':
         emoji = '🚀';
         title = 'هنوز اول راهیم!';
-        subtitle = 'هیچ تسکی رو تکمیل نکردی. وقت شروع کردنه!';
+        subtitle = 'هیچ کاری رو تکمیل نکردی. وقت شروع کردنه!';
         break;
       case 'all':
       default:
         emoji = '📭';
         title = 'اینجا خیلی خلوته!';
-        subtitle = 'هنوز هیچ تسکی توی این دسته ثبت نکردی.';
+        subtitle = 'هنوز هیچ کاری توی این دسته ثبت نکردی.';
         break;
     }
 

@@ -1,6 +1,6 @@
 class PersianStrings {
   //? regiter module
-  static const String doIt = 'تاسک بینهایت';
+  static const String doIt = 'کار بینهایت';
   static const String welcomeBack = 'باز هم خوش آمدید';
   static const String enterYourDetailsBelow = 'مشخصات خود را در زیر وارد کنید';
   static const String email = 'ایمیل';
